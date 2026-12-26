@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local s='' for _,n in ipairs({'fx_energyLeChuckA','fx_energyLeChuckB','fx_energyLeChuckMonkey'}) do local a=AgentFind(n) local p=AgentGetProperties(a) local w=AgentGetWorldPos(a) local P=AgentGetParent(a) s=s..string.format(' %s h=%s par %s %.2f %.2f %.2f sc %s a %s',n,tostring(AgentIsHidden(a)),P and AgentGetName(P) or 'none',w.x,w.y,w.z,tostring(PropertyGet(p,'Render Global Scale')),tostring(PropertyGet(p,'Render Constant Alpha'))) end AgentFind('EN'..s)
+9030 local s='' for _,n in ipairs({'fx_energyLeChuckA','fx_energyLeChuckB','fx_energyLeChuckMonkey'}) do local a=AgentFind(n) local p=AgentGetProperties(a) local w=AgentGetWorldPos(a) local P=AgentGetParent(a) s=s..string.format(' %s h=%s par %s %.2f %.2f %.2f sc %s a %s',n,tostring(AgentIsHidden(a)),P and AgentGetName(P) or 'none',w.x,w.y,w.z,tostring(PropertyGet(p,'Render Global Scale')),tostring(PropertyGet(p,'Render Constant Alpha'))) end AgentFind('EN'..s)
+9100 ThreadStart(EngineQuit)

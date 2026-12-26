@@ -1,0 +1,5 @@
+# cam_fx_overlay (the vignette's camera): world position, rotation, forward, parent; the real draw's matrix has it looking along -z from z ~14.8
+offscreen
+1200 ThreadStart(Game_New)
+2700 local c=AgentFind('cam_fx_overlay') local p=AgentGetWorldPos(c) local r=AgentGetWorldRot(c) local f=AgentGetForwardVec(c) local q=AgentGetParent(c) local l=AgentGetPos(c) AgentFind(string.format('CF pos %.3f %.3f %.3f rot %.2f %.2f %.2f fwd %.3f %.3f %.3f local %.3f %.3f %.3f parent %s',p.x,p.y,p.z,r.x,r.y,r.z,f.x,f.y,f.z,l.x,l.y,l.z,q and AgentGetName(q) or '-'))
+2710 ThreadStart(EngineQuit)

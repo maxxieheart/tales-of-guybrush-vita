@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+2000 local p=AgentGetProperties('obj_islandRockOfGelato') local v=PropertyGet(p,'Render LightMap Overrides') local n=ContainerGetNumElements(v) local t={} for i=0,n-1 do t[#t+1]=tostring(ContainerGetElementName(v,i))..'->'..tostring(ContainerGetElement(v,i)) end AgentFind('LM 2000 n='..tostring(n)..' '..table.concat(t,' '))
+9000 local p=AgentGetProperties('obj_islandRockOfGelato') local v=PropertyGet(p,'Render LightMap Overrides') local n=ContainerGetNumElements(v) local t={} for i=0,n-1 do t[#t+1]=tostring(ContainerGetElementName(v,i))..'->'..tostring(ContainerGetElement(v,i)) end AgentFind('LM 9000 n='..tostring(n)..' '..table.concat(t,' '))
+9100 ThreadStart(EngineQuit)

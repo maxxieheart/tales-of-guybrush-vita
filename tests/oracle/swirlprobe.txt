@@ -1,0 +1,12 @@
+# LeChuck's voodoo swirl on the deck: its place, scales, parent, and the camera (is the port's swirl too big?)
+offscreen
+1200 ThreadStart(Game_New)
+1300 function SV(v) return v and string.format("%.3f %.3f %.3f",v.x,v.y,v.z) or "nil" end
+1301 function SWa(t,out) local a=AgentFind("fx_voodooswirl") local p=a and AgentGetParent(a) out("SWA "..t.." pos "..SV(a and AgentGetWorldPos(a)).." rot "..SV(a and AgentGetWorldRot(a)).." par "..tostring(p and AgentGetName(p))) end
+1302 function SWb(t,out) local a=AgentFind("fx_voodooswirl") out("SWB "..t.." gs "..tostring(a and AgentGetProperty(a,"Render Global Scale")).." as "..SV(a and AgentGetProperty(a,"Render Axis Scale")).." vis "..tostring(a and AgentIsVisible and AgentIsVisible(a))) end
+1303 function SWc(t,out) local cam=SceneGetCamera(Game_GetScene()) local a=AgentFind("fx_voodooswirl") out("SWC "..t.." cam "..tostring(cam and AgentGetName(cam)).." cpos "..SV(cam and AgentGetWorldPos(cam)).." fov "..tostring(cam and CameraGetFOV(cam)).." scr "..SV(cam and a and CameraGetScreenPosFromWorldPos(cam,AgentGetWorldPos(a)))) end
+1304 function SW(t,out) SWa(t,out) SWb(t,out) SWc(t,out) end
+1305 function SWloop(out) local k=0 while k<40 do SW(k,out) k=k+1 local s=GetFrameTime and 0 for i=1,150 do Yield() end end end
+4000 ThreadStart(SWloop,AgentFind)
+12000 AgentFind('SW end')
+12010 ThreadStart(EngineQuit)

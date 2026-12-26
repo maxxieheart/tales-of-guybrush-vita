@@ -1,0 +1,9 @@
+# fx_rain_parent's local rotation over time on the deck (frozen at the camera change?) and the camera's world rotation at the change (8254) and later
+offscreen
+1200 ThreadStart(Game_New)
+8256 local r=AgentGetRot(AgentFind('fx_rain_parent')) local q=AgentGetWorldRot(AgentFind('cam_nav_wobbleAnimation')) AgentFind(string.format('RL 8256 local %.2f %.2f %.2f cam %.2f %.2f %.2f',r.x,r.y,r.z,q.x,q.y,q.z))
+8400 local r=AgentGetRot(AgentFind('fx_rain_parent')) local q=AgentGetWorldRot(AgentFind('cam_nav_wobbleAnimation')) AgentFind(string.format('RL 8400 local %.2f %.2f %.2f cam %.2f %.2f %.2f',r.x,r.y,r.z,q.x,q.y,q.z))
+8682 local r=AgentGetRot(AgentFind('fx_rain_parent')) local q=AgentGetWorldRot(AgentFind('cam_nav_wobbleAnimation')) AgentFind(string.format('RL 8682 local %.2f %.2f %.2f cam %.2f %.2f %.2f',r.x,r.y,r.z,q.x,q.y,q.z))
+9000 local r=AgentGetRot(AgentFind('fx_rain_parent')) local q=AgentGetWorldRot(AgentFind('cam_nav_wobbleAnimation')) AgentFind(string.format('RL 9000 local %.2f %.2f %.2f cam %.2f %.2f %.2f',r.x,r.y,r.z,q.x,q.y,q.z))
+9010 AgentFind('RL end')
+9020 ThreadStart(EngineQuit)

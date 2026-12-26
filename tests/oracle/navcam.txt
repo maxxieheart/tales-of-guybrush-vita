@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local p=AgentGetProperties('cam_nav_wobblePosition') local t={} for _,k in ipairs({'Mode','Target Agent','Target Offset','Dampen','Always Active'}) do local v=PropertyGet(p,'NavCam - '..k) if type(v)=='table' then v=(v.x and string.format('(%.2f %.2f %.2f)',v.x,v.y,v.z)) or (v.mVal and tostring(v.mVal)) or tostring(v) end t[#t+1]=k..'='..tostring(v) end AgentFind('NV 9000a '..table.concat(t,'; '))
+9000 local p=AgentGetProperties('cam_nav_wobblePosition') local t={} for _,k in ipairs({'Reset On Activate','Animation Time','Trigger Horizontal Percentage','Trigger Vertical Percentage'}) do local v=PropertyGet(p,'NavCam - '..k) if type(v)=='table' then v=(v.x and string.format('(%.2f %.2f %.2f)',v.x,v.y,v.z)) or (v.mVal and tostring(v.mVal)) or tostring(v) end t[#t+1]=k..'='..tostring(v) end AgentFind('NV 9000b '..table.concat(t,'; '))
+9200 ThreadStart(EngineQuit)

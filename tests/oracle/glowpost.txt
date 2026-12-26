@@ -1,0 +1,8 @@
+# The post effect at the end of the deck frame (draws 780 - 793: small render targets, then a
+# full-screen composite): shaders and constants of the two-triangle draws.
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 868
+shot 9119
+9130 AgentFind('GP 9130 end')
+9170 ThreadStart(EngineQuit)

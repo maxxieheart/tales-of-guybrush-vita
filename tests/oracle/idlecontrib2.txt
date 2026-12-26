@@ -1,0 +1,8 @@
+# LeChuck's plain body idle (sk14_idle_leChuckDemon.anm) in the opening's monkey close-up (real
+# 4120): under the original's per-resource priorities it would share priority 1 with holdmonkey
+# and turn his body; the real pose shows no sign of it. Its controllers, contributions, parents.
+offscreen
+1200 ThreadStart(Game_New)
+4121 for _,n in ipairs({'sk14_idle_leChuckDemon.anm','sk14_idle_lechuckdemon.chore','sk14_idle_holdMonkey.anm','sk14_idle_leChuckDemonDevilish.anm'}) do local c=ControllerFind(n) local s='IC2 '..n if c then s=s..string.format(' w %.3f t %.2f',ControllerGetContribution(c),ControllerGetTime(c)) else s=s..' none' end AgentFind(s) end
+4130 AgentFind('IC2 4130 end')
+4135 ThreadStart(EngineQuit)

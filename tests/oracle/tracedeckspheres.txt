@@ -1,0 +1,7 @@
+# deck frame after the opening (real ~8680): the glow spheres (fx_infectedhand_sphere: 162 + 72 triangles) - where each is, its texture and constants
+offscreen
+1200 ThreadStart(Game_New)
+
+trace 8680 162 72
+8690 AgentFind('TD end')
+8700 ThreadStart(EngineQuit)

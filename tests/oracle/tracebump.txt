@@ -1,0 +1,6 @@
+# Draw trace: bump-mapped parts with different bump heights (the deck ship's 1950 / 714 / 518 / 128 / 95 / 470, ropes 234 / 473).
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 84 169 767 691 336 1372
+9130 AgentFind('TB 9130 end')
+9170 ThreadStart(EngineQuit)

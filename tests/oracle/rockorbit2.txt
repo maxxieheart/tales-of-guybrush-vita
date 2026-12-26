@@ -1,0 +1,10 @@
+# The rock island in its orbit: normal / hidden (for the mask) / shown with the island lights off.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9119
+9120 AgentHide('obj_islandRockOfGelato',true) AgentFind('RO 9120 hidden')
+shot 9123
+9124 AgentHide('obj_islandRockOfGelato',false) for _,n in ipairs({'light_islandDirectional','light_islandFill','light_islandKey','light_islandFill2'}) do PropertySet(AgentGetProperties(n),'Light Intensity',0) end AgentFind('RO 9124 off')
+shot 9127
+9130 AgentFind('RO 9130 end')
+9170 ThreadStart(EngineQuit)

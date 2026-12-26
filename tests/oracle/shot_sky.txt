@@ -1,0 +1,5 @@
+# One real frame of the opening's dark sky (17 s after New Game), to measure the vignette.
+offscreen
+1200 ThreadStart(Game_New)
+shot 2200
+2300 ThreadStart(EngineQuit)

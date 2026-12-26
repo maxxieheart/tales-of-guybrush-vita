@@ -1,0 +1,8 @@
+# Is bg_flotsamtowndock_winslowblocker.chore (Guybrush looks up at Winslow, a 5 s loop) playing during flotsamDock_guybrush_winslow.dlg in the real game? (the port plays it: Guybrush's head turns ~20 deg the real one does not)
+offscreen
+1200 LoadScript('Dock.lua')
+1700 local k=ControllerFind('bg_flotsamtowndock_winslowblocker.chore') AgentFind(string.format('WB 1700 %s %s %.2f %.2f',tostring(k~=nil),tostring(k and ControllerIsPlaying(k)),k and ControllerGetContribution(k) or -1,k and ControllerGetTime(k) or -1))
+1800 ThreadStart(function() Dialog_Run('flotsamDock_guybrush_winslow.dlg','Winslow') end)
+1890 local k=ControllerFind('bg_flotsamtowndock_winslowblocker.chore') AgentFind(string.format('WB 1890 %s %s %.2f %.2f',tostring(k~=nil),tostring(k and ControllerIsPlaying(k)),k and ControllerGetContribution(k) or -1,k and ControllerGetTime(k) or -1))
+2100 local k=ControllerFind('bg_flotsamtowndock_winslowblocker.chore') AgentFind(string.format('WB 2100 %s %s %.2f %.2f',tostring(k~=nil),tostring(k and ControllerIsPlaying(k)),k and ControllerGetContribution(k) or -1,k and ControllerGetTime(k) or -1))
+2110 AgentFind('WB end')

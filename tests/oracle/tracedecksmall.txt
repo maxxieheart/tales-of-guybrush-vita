@@ -1,0 +1,7 @@
+# deck frame after the opening (real ~8680): the small draws after the scene (9 x 6 triangles, quads) and the swirl's 868-triangle parts - vertices, textures, constants; a shot of the frame
+offscreen
+1200 ThreadStart(Game_New)
+shot 8680
+trace 8680 6 2 868
+8690 AgentFind('TD end')
+8700 ThreadStart(EngineQuit)

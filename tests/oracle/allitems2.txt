@@ -1,0 +1,13 @@
+# The last 21 items of demo.dlg (from use_cutlass_elaine on; allitems.txt stopped there) in turn on the deck: at each item's start and end Guybrush's position, the camera, the mode (the log's ms column gives the times)
+offscreen
+1200 ThreadStart(Game_New)
+8680 TomiItems={}
+8681 for _,n in ipairs({'use_cutlass_elaine','use_cutlass_grog','use_cutlass_jacques','use_cutlass_leChuck','use_doorHoldGuybrush','use_doorHoldGuybrush1'}) do table.insert(TomiItems,n) end
+8682 for _,n in ipairs({'use_doorHoldLeChuck','use_doorQuartersGuybrush','use_doorQuartersLeChuck','use_grog','use_grogPuddle','use_gunpowder'}) do table.insert(TomiItems,n) end
+8683 for _,n in ipairs({'use_jacques','use_leChuck','use_monkeyCoffin','use_monkeyCoffin_jacques','use_rockOfGelato','use_rope'}) do table.insert(TomiItems,n) end
+8684 for _,n in ipairs({'use_shipWheel','use_voodooRecipe'}) do table.insert(TomiItems,n) end
+8690 function TomiSt(tag) local g=AgentGetWorldPos(AgentFind('Guybrush')) local k=SceneGetCamera('adv_ocean_demo') AgentFind(string.format('IT %s %.2f %.2f %.2f %s %s',tag,g.x,g.y,g.z,k and AgentGetName(k) or '-',tostring(Game_GetMode()))) end
+8691 TomiRun=function() for _,n in ipairs(TomiItems) do TomiSt('begin '..n) Game_RunSceneDialog(n) Sleep(0.5) local w=0 while Game_GetMode()==eModeDialog and w<3000 do Yield() w=w+1 end Sleep(1) TomiSt('end '..n) end AgentFind('IT done') EngineQuit() end
+8700 ThreadStart(TomiRun)
+60000 AgentFind('IT timeout')
+60010 ThreadStart(EngineQuit)

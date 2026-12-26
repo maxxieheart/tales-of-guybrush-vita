@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local p=AgentGetProperties('obj_islandRockOfGelato') local t={} for _,k in ipairs({'Fog Override settings','Fog Mesh Enabled','Fog Mesh Color','Fog Mesh Near Plane','Fog Mesh Far Plane'}) do local v=PropertyGet(p,k) if type(v)=='table' and v.r then v=string.format('(%.3f %.3f %.3f %.3f)',v.r,v.g,v.b,v.a) end t[#t+1]=k..'='..tostring(v) end AgentFind('RF 9000 '..table.concat(t,'; '))
+9100 ThreadStart(EngineQuit)

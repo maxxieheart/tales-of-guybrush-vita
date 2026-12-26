@@ -1,0 +1,28 @@
+# Beach arrival 15-22 s: the pirate's legs walking past Guybrush - the port shows them from 15.5 s, the real 16.7 s shot had none: a shot every 30 frames
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Beach')
+1401 function TomiS(f) local c=ControllerFind('env_flotsamtownbeach_cs_welcometoflotsam_e1_4.chore') AgentFind(string.format('BL %d %.3f',f,c and ControllerGetTime(c) or -1)) end
+2339 TomiS(2340)
+shot 2340
+2369 TomiS(2370)
+shot 2370
+2399 TomiS(2400)
+shot 2400
+2429 TomiS(2430)
+shot 2430
+2459 TomiS(2460)
+shot 2460
+2489 TomiS(2490)
+shot 2490
+2519 TomiS(2520)
+shot 2520
+2549 TomiS(2550)
+shot 2550
+2579 TomiS(2580)
+shot 2580
+2609 TomiS(2610)
+shot 2610
+2639 TomiS(2640)
+shot 2640
+2650 AgentFind('BL end')

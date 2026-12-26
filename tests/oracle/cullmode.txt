@@ -1,0 +1,7 @@
+# The cull mode (D3DRS_CULLMODE: 1 none, 2 clockwise, 3 counter-clockwise) of the deck frame's draws:
+# rain spheres (696 triangles), sky domes (347 100 98 160), cloud domes (63 61 60).
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 0
+9130 AgentFind('CM 9130 end')
+9170 ThreadStart(EngineQuit)

@@ -1,0 +1,10 @@
+# fx_rain_parent's local position: around the camera change (8254), and after setting it to 0 - does something put (0.110, 0.054, 0) back?
+offscreen
+1200 ThreadStart(Game_New)
+8250 local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RLP 8250 %.3f %.3f %.3f',l.x,l.y,l.z))
+8256 local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RLP 8256 %.3f %.3f %.3f',l.x,l.y,l.z))
+9000 local a=AgentFind('fx_rain_parent') AgentSetPos(a,Vector(0,0,0)) local l=AgentGetPos(a) AgentFind(string.format('RLP 9000 set0 %.3f %.3f %.3f',l.x,l.y,l.z))
+9001 local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RLP 9001 %.3f %.3f %.3f',l.x,l.y,l.z))
+9005 local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RLP 9005 %.3f %.3f %.3f',l.x,l.y,l.z))
+9010 AgentFind("RLP end")
+9020 ThreadStart(EngineQuit)

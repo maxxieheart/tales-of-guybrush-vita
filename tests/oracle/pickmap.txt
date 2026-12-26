@@ -1,0 +1,7 @@
+# What a tap hits on the deck (port: render_shot -f 4400, AgentAtScreenPos over a 48 x 24 grid): the port's obj_islandRockOfGelato covers the whole upper deck behind Guybrush; the same map in the real game
+offscreen
+1200 ThreadStart(Game_New)
+8790 TomiK={} TomiN=0 TomiC=function(a) if not a then return '.' end local n=AgentGetName(a) if not TomiK[n] then TomiN=TomiN+1 TomiK[n]=string.char(64+TomiN) AgentFind('TAG KEY '..TomiK[n]..' '..n) end return TomiK[n] end
+8791 TomiRow=function(y) local r='' for x=0,47 do r=r..TomiC(AgentAtScreenPos({x=(x+0.5)/48,y=(y+0.5)/24})) end AgentFind('TAG ROW '..r) end
+8800 for y=0,23 do TomiRow(y) end AgentFind('TAG cam '..AgentGetName(SceneGetCamera('adv_ocean_demo')))
+shot 8801

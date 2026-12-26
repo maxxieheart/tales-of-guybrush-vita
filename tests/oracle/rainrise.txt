@@ -1,0 +1,12 @@
+# The rain as the camera rises to the island after the logos (port ~1290-1350: thick white streaks; report: 'the rain is very white and then it returns to normal').
+offscreen
+1200 ThreadStart(Game_New)
+shot 2900
+shot 2940
+shot 2980
+shot 3020
+shot 3060
+shot 3100
+shot 3140
+3141 AgentFind('RN end')
+3145 ThreadStart(EngineQuit)

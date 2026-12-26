@@ -1,0 +1,18 @@
+# Elaine's line over LeChuck's shoulder (port 2070-2115): the held monkey's pose and colour.
+offscreen
+1200 ThreadStart(Game_New)
+shot 4380
+shot 4410
+shot 4440
+shot 4470
+shot 4500
+shot 4530
+shot 4560
+shot 4590
+shot 4620
+shot 4650
+shot 4680
+shot 4710
+shot 4740
+4741 AgentFind('EM end')
+4745 ThreadStart(EngineQuit)

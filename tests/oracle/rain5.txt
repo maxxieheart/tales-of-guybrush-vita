@@ -1,0 +1,9 @@
+# The real game's rain spheres 1-5 at 45 s: hidden, parent, scale.
+offscreen
+1200 ThreadStart(Game_New)
+3900 local a=AgentFind("fx_sphererain1") if a then local p=AgentGetParent(a) AgentFind("R5 1 "..tostring(AgentIsHidden(a)).." "..(p and AgentGetName(p) or "-").." "..tostring(PropertyGet(AgentGetProperties(a),"Render Global Scale"))) else AgentFind("R5 1 none") end
+3900 local a=AgentFind("fx_sphererain2") if a then local p=AgentGetParent(a) AgentFind("R5 2 "..tostring(AgentIsHidden(a)).." "..(p and AgentGetName(p) or "-").." "..tostring(PropertyGet(AgentGetProperties(a),"Render Global Scale"))) else AgentFind("R5 2 none") end
+3900 local a=AgentFind("fx_sphererain3") if a then local p=AgentGetParent(a) AgentFind("R5 3 "..tostring(AgentIsHidden(a)).." "..(p and AgentGetName(p) or "-").." "..tostring(PropertyGet(AgentGetProperties(a),"Render Global Scale"))) else AgentFind("R5 3 none") end
+3900 local a=AgentFind("fx_sphererain4") if a then local p=AgentGetParent(a) AgentFind("R5 4 "..tostring(AgentIsHidden(a)).." "..(p and AgentGetName(p) or "-").." "..tostring(PropertyGet(AgentGetProperties(a),"Render Global Scale"))) else AgentFind("R5 4 none") end
+3900 local a=AgentFind("fx_sphererain5") if a then local p=AgentGetParent(a) AgentFind("R5 5 "..tostring(AgentIsHidden(a)).." "..(p and AgentGetName(p) or "-").." "..tostring(PropertyGet(AgentGetProperties(a),"Render Global Scale"))) else AgentFind("R5 5 none") end
+4000 ThreadStart(EngineQuit)

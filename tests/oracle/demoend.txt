@@ -1,0 +1,13 @@
+# The end cut-scene (cs_demoEnd, started on the deck at 8700 as Game_RunDialog would after Guybrush strikes LeChuck): shots and the view camera's field of view, to compare the close-ups (port: render_shot -x "4300:ThreadStart(function() Game_RunDialog('cs_demoEnd') end)" -f 4420 / 4500 / 4600 / 4800)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+shot 8820
+shot 8900
+shot 9000
+shot 9200
+8820 local c=SceneGetCamera('adv_ocean_demo.scene') AgentFind('DE 8820 '..tostring(c and AgentGetName(c))..' fov '..tostring(c and CameraGetFOV and CameraGetFOV(c)))
+8900 local c=SceneGetCamera('adv_ocean_demo.scene') AgentFind('DE 8900 '..tostring(c and AgentGetName(c))..' fov '..tostring(c and CameraGetFOV and CameraGetFOV(c)))
+9000 local c=SceneGetCamera('adv_ocean_demo.scene') AgentFind('DE 9000 '..tostring(c and AgentGetName(c))..' fov '..tostring(c and CameraGetFOV and CameraGetFOV(c)))
+9200 local c=SceneGetCamera('adv_ocean_demo.scene') AgentFind('DE 9200 '..tostring(c and AgentGetName(c))..' fov '..tostring(c and CameraGetFOV and CameraGetFOV(c)))
+9210 AgentFind('DE end')

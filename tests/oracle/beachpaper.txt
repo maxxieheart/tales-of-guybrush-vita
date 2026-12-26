@@ -1,0 +1,14 @@
+# The beach's paper (obj_paper, obj_paper2) after the chapter card flies away: where the real game puts them and whether they show; Nipperkin's choices picked by a thread
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Beach')
+3000 ThreadStart(function() while true do local id=DialogGetCurrentID() if id and id~=-1 and DialogGetNumChoices(id)>0 then Sleep(1) DialogSelectChoice(id,DialogGetNumChoices(id)) end Sleep(0.5) end end)
+14000 AgentFind('BP mode '..tostring(Game_GetMode())..' dlg '..tostring(DialogIsRunning()))
+14010 AgentFind('BP p1 '..tostring(AgentExists('obj_paper') and AgentIsHidden and AgentIsHidden('obj_paper'))..' pos '..tostring(AgentExists('obj_paper') and AgentGetWorldPos('obj_paper').x)..','..tostring(AgentExists('obj_paper') and AgentGetWorldPos('obj_paper').y)..','..tostring(AgentExists('obj_paper') and AgentGetWorldPos('obj_paper').z))
+14020 AgentFind('BP p2 '..tostring(AgentExists('obj_paper2') and AgentIsHidden and AgentIsHidden('obj_paper2'))..' pos '..tostring(AgentExists('obj_paper2') and AgentGetWorldPos('obj_paper2').x)..','..tostring(AgentExists('obj_paper2') and AgentGetWorldPos('obj_paper2').y)..','..tostring(AgentExists('obj_paper2') and AgentGetWorldPos('obj_paper2').z))
+shot 12000
+shot 13000
+shot 14000
+shot 15000
+15010 AgentFind('BP end')
+15020 ThreadStart(EngineQuit)

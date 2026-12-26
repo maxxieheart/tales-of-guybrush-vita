@@ -1,0 +1,8 @@
+# Draw trace: the cabin door (obj_doorshippirate, parts of 289 / 320 triangles) in the "Behold" deck
+# wide shot (port frame 1650 = real 3750): the real game's light constants for the door.
+offscreen
+1200 ThreadStart(Game_New)
+shot 3750
+trace 3750 289 320
+3760 AgentFind('TD 3760 end')
+3800 ThreadStart(EngineQuit)

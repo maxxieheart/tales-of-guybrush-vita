@@ -1,0 +1,7 @@
+# The real game's fog settings on the opening's scene and cameras at 45 s.
+offscreen
+1200 ThreadStart(Game_New)
+3900 local a=AgentFind("adv_ocean_demo.scene") if a then local p=AgentGetProperties(a) local c=PropertyGet(p,"Fog Color") AgentFind(string.format("FOG adv_ocean_demo.scene en %s near %s far %s col %s",tostring(PropertyGet(p,"Fog Enabled")),tostring(PropertyGet(p,"Fog Near Plane")),tostring(PropertyGet(p,"Fog Far Plane")), c and string.format("%.2f %.2f %.2f %.2f",c.r,c.g,c.b,c.a) or "nil")) end
+3900 local a=AgentFind("cam_cutscene_shipPirateA") if a then local p=AgentGetProperties(a) local c=PropertyGet(p,"Fog Color") AgentFind(string.format("FOG cam_cutscene_shipPirateA en %s near %s far %s col %s",tostring(PropertyGet(p,"Fog Enabled")),tostring(PropertyGet(p,"Fog Near Plane")),tostring(PropertyGet(p,"Fog Far Plane")), c and string.format("%.2f %.2f %.2f %.2f",c.r,c.g,c.b,c.a) or "nil")) end
+3900 local a=AgentFind("cam_cutsceneChore") if a then local p=AgentGetProperties(a) local c=PropertyGet(p,"Fog Color") AgentFind(string.format("FOG cam_cutsceneChore en %s near %s far %s col %s",tostring(PropertyGet(p,"Fog Enabled")),tostring(PropertyGet(p,"Fog Near Plane")),tostring(PropertyGet(p,"Fog Far Plane")), c and string.format("%.2f %.2f %.2f %.2f",c.r,c.g,c.b,c.a) or "nil")) end
+4000 ThreadStart(EngineQuit)

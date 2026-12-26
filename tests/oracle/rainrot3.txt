@@ -1,0 +1,6 @@
+# Euler round trip: AgentSetRot then AgentGetRot on fx_rain_parent (on the deck) - does the real game give back what was set?
+offscreen
+1200 ThreadStart(Game_New)
+9000 local a=AgentFind("fx_rain_parent") for _,v in ipairs({{10,20,30},{1.6,110.84,-4.52},{7.45,91.6,0.03}}) do AgentSetRot(a,Vector(v[1],v[2],v[3])) local r=AgentGetRot(a) AgentFind(string.format("RC set %.2f %.2f %.2f get %.2f %.2f %.2f",v[1],v[2],v[3],r.x,r.y,r.z)) end
+9010 AgentFind("RC end")
+9020 ThreadStart(EngineQuit)

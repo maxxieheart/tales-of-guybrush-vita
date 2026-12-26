@@ -1,0 +1,7 @@
+# The real game on the deck: LeChuck and the monkey at 135 / 150 s after New Game.
+offscreen
+1200 ThreadStart(Game_New)
+9300 local L=AgentFind("LeChuckDemon") local M=AgentFind("MonkeyA") local p=AgentGetWorldPos(L) local f=AgentGetForwardVec(L) local mp=AgentGetParent(M) local m=AgentGetWorldPos(M) AgentFind(string.format("DECK lechuck %.2f %.2f %.2f fwd %.2f %.2f monkey parent %s at %.2f %.2f %.2f",p.x,p.y,p.z,f.x,f.z,mp and AgentGetName(mp) or "-",m.x,m.y,m.z))
+10200 local L=AgentFind("LeChuckDemon") local M=AgentFind("MonkeyA") local p=AgentGetWorldPos(L) local f=AgentGetForwardVec(L) local mp=AgentGetParent(M) local m=AgentGetWorldPos(M) AgentFind(string.format("DECK lechuck %.2f %.2f %.2f fwd %.2f %.2f monkey parent %s at %.2f %.2f %.2f",p.x,p.y,p.z,f.x,f.z,mp and AgentGetName(mp) or "-",m.x,m.y,m.z))
+shot 10200
+10400 ThreadStart(EngineQuit)

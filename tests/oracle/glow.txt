@@ -1,0 +1,54 @@
+# The real game: light_ShipAGlowLeChuck's intensity every 2 s, 0-100 s after New Game.
+offscreen
+1200 ThreadStart(Game_New)
+1320 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+1440 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+1560 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+1680 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+1800 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+1920 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2040 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2160 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2280 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2400 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2520 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2640 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2760 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+2880 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3000 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3120 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3240 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3360 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3480 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3600 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3720 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3840 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+3960 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4080 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4200 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4320 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4440 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4560 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4680 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4800 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+4920 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5040 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5160 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5280 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5400 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5520 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5640 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5760 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+5880 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6000 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6120 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6240 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6360 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6480 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6600 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6720 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6840 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+6960 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+7080 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+7200 local a=AgentFind("light_ShipAGlowLeChuck") if a then AgentFind("GLOW "..tostring(PropertyGet(AgentGetProperties(a),"Light Intensity"))) end
+7300 ThreadStart(EngineQuit)

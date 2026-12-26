@@ -1,0 +1,11 @@
+# MonkeyB's left wrist against the opening chore's time (real 3650-3850): the new mix raises his left hand out of the grate at port frame 1650 where the old did not.
+offscreen
+1200 ThreadStart(Game_New)
+3600 local B=AgentFind('MonkeyB') local a=AgentCreate('probe_mbw','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,B,'wrist_L',false)
+3650 local c=DialogGetCurPlaybackController and DialogGetCurPlaybackController() local w=AgentGetWorldPos(AgentFind('probe_mbw')) AgentFind('MB '..string.format('t %.3f wrist %.3f %.3f %.3f', c and ControllerGetTime(c) or -1, w.x,w.y,w.z))
+3700 local c=DialogGetCurPlaybackController and DialogGetCurPlaybackController() local w=AgentGetWorldPos(AgentFind('probe_mbw')) AgentFind('MB '..string.format('t %.3f wrist %.3f %.3f %.3f', c and ControllerGetTime(c) or -1, w.x,w.y,w.z))
+3750 local c=DialogGetCurPlaybackController and DialogGetCurPlaybackController() local w=AgentGetWorldPos(AgentFind('probe_mbw')) AgentFind('MB '..string.format('t %.3f wrist %.3f %.3f %.3f', c and ControllerGetTime(c) or -1, w.x,w.y,w.z))
+3800 local c=DialogGetCurPlaybackController and DialogGetCurPlaybackController() local w=AgentGetWorldPos(AgentFind('probe_mbw')) AgentFind('MB '..string.format('t %.3f wrist %.3f %.3f %.3f', c and ControllerGetTime(c) or -1, w.x,w.y,w.z))
+3850 local c=DialogGetCurPlaybackController and DialogGetCurPlaybackController() local w=AgentGetWorldPos(AgentFind('probe_mbw')) AgentFind('MB '..string.format('t %.3f wrist %.3f %.3f %.3f', c and ControllerGetTime(c) or -1, w.x,w.y,w.z))
+3855 AgentFind('MB end')
+3860 ThreadStart(EngineQuit)

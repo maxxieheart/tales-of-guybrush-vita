@@ -1,0 +1,23 @@
+# grate chore (adv_demo_monkeysinhold) priority test HPB: set to  at ; MonkeyB left wrist 3650-3900, MonkeyA wrists 4560-4680
+offscreen
+1200 ThreadStart(Game_New)
+3590 local A=AgentFind('MonkeyA') local B=AgentFind('MonkeyB') for _,p in ipairs({{A,'wrist_L','aL'},{A,'wrist_R','aR'},{B,'wrist_L','bL'}}) do local a=AgentCreate('probe_'..p[3],'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,p[1],p[2],false) end
+3650 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3650, w.x,w.y,w.z))
+3700 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3700, w.x,w.y,w.z))
+3750 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3750, w.x,w.y,w.z))
+3800 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3800, w.x,w.y,w.z))
+3850 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3850, w.x,w.y,w.z))
+3900 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HPB '..string.format('%d bL %.3f %.3f %.3f', 3900, w.x,w.y,w.z))
+4560 local w=AgentGetWorldPos(AgentFind('probe_aL')) AgentFind('HPB '..string.format('%d aL %.3f %.3f %.3f', 4560, w.x,w.y,w.z))
+4561 local w=AgentGetWorldPos(AgentFind('probe_aR')) AgentFind('HPB '..string.format('%d aR %.3f %.3f %.3f', 4561, w.x,w.y,w.z))
+4590 local w=AgentGetWorldPos(AgentFind('probe_aL')) AgentFind('HPB '..string.format('%d aL %.3f %.3f %.3f', 4590, w.x,w.y,w.z))
+4591 local w=AgentGetWorldPos(AgentFind('probe_aR')) AgentFind('HPB '..string.format('%d aR %.3f %.3f %.3f', 4591, w.x,w.y,w.z))
+4620 local w=AgentGetWorldPos(AgentFind('probe_aL')) AgentFind('HPB '..string.format('%d aL %.3f %.3f %.3f', 4620, w.x,w.y,w.z))
+4621 local w=AgentGetWorldPos(AgentFind('probe_aR')) AgentFind('HPB '..string.format('%d aR %.3f %.3f %.3f', 4621, w.x,w.y,w.z))
+4650 local w=AgentGetWorldPos(AgentFind('probe_aL')) AgentFind('HPB '..string.format('%d aL %.3f %.3f %.3f', 4650, w.x,w.y,w.z))
+4651 local w=AgentGetWorldPos(AgentFind('probe_aR')) AgentFind('HPB '..string.format('%d aR %.3f %.3f %.3f', 4651, w.x,w.y,w.z))
+4680 local w=AgentGetWorldPos(AgentFind('probe_aL')) AgentFind('HPB '..string.format('%d aL %.3f %.3f %.3f', 4680, w.x,w.y,w.z))
+4681 local w=AgentGetWorldPos(AgentFind('probe_aR')) AgentFind('HPB '..string.format('%d aR %.3f %.3f %.3f', 4681, w.x,w.y,w.z))
+shot 4620
+4690 AgentFind('HPB end')
+4695 ThreadStart(EngineQuit)

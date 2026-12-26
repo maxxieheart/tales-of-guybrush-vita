@@ -1,0 +1,12 @@
+# Which effect makes the big green glow over the rock island? Hide the swirl, then the energy effects, then the glow balls.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9119
+9120 AgentHide('fx_voodooSwirl',true) AgentFind('GS 9120 swirl')
+shot 9123
+9124 for _,n in ipairs({'fx_energyLeChuckA','fx_energyLeChuckB','fx_energyLeChuckMonkey'}) do AgentHide(n,true) end AgentFind('GS 9124 energy')
+shot 9127
+9128 for _,c in ipairs({'A','B','C','D','E','F','G'}) do AgentHide('fx_voodooGlowBall'..c,true) end AgentFind('GS 9128 balls')
+shot 9131
+9132 AgentFind('GS 9132 end')
+9170 ThreadStart(EngineQuit)

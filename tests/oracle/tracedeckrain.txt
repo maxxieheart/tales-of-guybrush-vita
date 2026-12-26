@@ -1,0 +1,6 @@
+# draw list of a deck frame after the opening (real ~8680): the rain spheres (696 triangles, additive): count, and with "trace 8680 696" their constants
+offscreen
+1200 ThreadStart(Game_New)
+trace 8680 549
+8690 AgentFind('TD end')
+8700 ThreadStart(EngineQuit)

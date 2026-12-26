@@ -1,0 +1,19 @@
+# MonkeyA-C hidden? and the grate idle's clock, 20-45 s of the opening (the real idle restarts ~29.8 s, the port's ~38 s). Thread after NewGame (repeated).
+offscreen
+1200 ThreadStart(Game_New)
+1262 function TomiQ(o) local s=string.format('MH %.2f',o) for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC'}) do s=s..' '..n..'='..tostring(AgentIsHidden(AgentFind(n))) end local h=ControllerFind('adv_demo_monkeysinhold.chore') s=s..' hold '..(h and string.format('%.2f',ControllerGetTime(h)) or '-') AgentFind(s) end
+1263 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=20 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>45 then break end Yield() end end
+1264 ThreadStart(TomiT)
+1400 function TomiQ(o) local s=string.format('MH %.2f',o) for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC'}) do s=s..' '..n..'='..tostring(AgentIsHidden(AgentFind(n))) end local h=ControllerFind('adv_demo_monkeysinhold.chore') s=s..' hold '..(h and string.format('%.2f',ControllerGetTime(h)) or '-') AgentFind(s) end
+1401 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=20 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>45 then break end Yield() end end
+1402 ThreadStart(TomiT)
+1550 function TomiQ(o) local s=string.format('MH %.2f',o) for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC'}) do s=s..' '..n..'='..tostring(AgentIsHidden(AgentFind(n))) end local h=ControllerFind('adv_demo_monkeysinhold.chore') s=s..' hold '..(h and string.format('%.2f',ControllerGetTime(h)) or '-') AgentFind(s) end
+1551 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=20 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>45 then break end Yield() end end
+1552 ThreadStart(TomiT)
+1700 function TomiQ(o) local s=string.format('MH %.2f',o) for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC'}) do s=s..' '..n..'='..tostring(AgentIsHidden(AgentFind(n))) end local h=ControllerFind('adv_demo_monkeysinhold.chore') s=s..' hold '..(h and string.format('%.2f',ControllerGetTime(h)) or '-') AgentFind(s) end
+1701 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=20 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>45 then break end Yield() end end
+1702 ThreadStart(TomiT)
+2000 function TomiQ(o) local s=string.format('MH %.2f',o) for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC'}) do s=s..' '..n..'='..tostring(AgentIsHidden(AgentFind(n))) end local h=ControllerFind('adv_demo_monkeysinhold.chore') s=s..' hold '..(h and string.format('%.2f',ControllerGetTime(h)) or '-') AgentFind(s) end
+2001 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=20 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>45 then break end Yield() end end
+2002 ThreadStart(TomiT)
+4500 ThreadStart(EngineQuit)

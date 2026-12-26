@@ -1,0 +1,10 @@
+# The pirate ship's rope after cs_breakBottle has really ended (its closing script calls AgentRestore('obj_ropeShipPirate', 1) in the port): rope position right after the scene and later, then the Elaine conversation (port: render_shot -f 5800, cs_breakBottle at 4300, Dialog_Run at 5600)
+offscreen
+1200 ThreadStart(Game_New)
+8690 TomiP=function(n) local p=AgentGetWorldPos(AgentFind(n)) AgentFind(string.format('TAG %s %.3f %.3f %.3f',n,p.x,p.y,p.z)) end
+8700 ThreadStart(function() Game_RunSceneDialog('cs_breakBottle') AgentFind('TAG scene over') TomiP('obj_ropeShipPirate') TomiP('Elaine') end)
+11990 TomiP('obj_ropeShipPirate') TomiP('Elaine') AgentFind('TAG cam '..AgentGetName(SceneGetCamera('adv_ocean_demo')))
+12000 ThreadStart(function() Dialog_Run('demo_guybrush_elaine.dlg','Elaine') end)
+shot 12300
+shot 12400
+12401 TomiP('obj_ropeShipPirate') AgentFind('TAG cam '..AgentGetName(SceneGetCamera('adv_ocean_demo')))

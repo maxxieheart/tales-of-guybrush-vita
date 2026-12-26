@@ -1,0 +1,59 @@
+# --- Game data and anything derived from it: NEVER commit ---
+/disc/
+/exe/
+/pc/
+/ghidra/
+/third_party/
+/Tales of Monkey Island*/
+/dolphin-*/
+*.ipa
+*.7z
+*.bin
+/setup_*.exe
+*.ttarch
+*.TTARCH
+*.dol
+*.wad
+*.lua
+!/tests/port/player*.lua
+*.lenc
+*.scene
+*.prop
+*.dlog
+*.chore
+*.anm
+*.skl
+*.d3dmesh
+*.d3dtx
+*.landb
+*.wbox
+*.imap
+*.ogg
+*.wav
+*.aud
+*.bank
+/for-vita/
+/from-vita/
+
+# --- Build output ---
+/build/
+/build-*/
+/out/
+*.o
+*.obj
+*.velf
+*.vpk
+*.self
+
+# --- Local tool output, scratch ---
+/tmp/
+/tools/ghidra/out/
+/tools/formats/out/
+__pycache__/
+*.pyc
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

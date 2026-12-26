@@ -1,0 +1,11 @@
+# grate chore switched off (contribution 0) during Elaine's line: does the held MonkeyA change? (baseline: heldanchor.txt, holdprio_HPB.txt)
+offscreen
+1200 ThreadStart(Game_New)
+4500 local A=AgentFind('MonkeyA') for _,p in ipairs({{'wrist_L','aL'},{'wrist_R','aR'},{'root','aRoot'},{'head','aHead'}}) do local a=AgentCreate('probe_'..p[2],'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,A,p[1],false) end local c=ControllerFind('adv_demo_monkeysinhold.chore') ControllerSetContribution(c,0) AgentFind('HZ set '..tostring(c))
+4560 local s='4560' for _,n in ipairs({'aL','aR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.3f %.3f %.3f',n,w.x,w.y,w.z) end AgentFind('HZ '..s)
+4590 local s='4590' for _,n in ipairs({'aL','aR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.3f %.3f %.3f',n,w.x,w.y,w.z) end AgentFind('HZ '..s)
+4620 local s='4620' for _,n in ipairs({'aL','aR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.3f %.3f %.3f',n,w.x,w.y,w.z) end AgentFind('HZ '..s)
+4650 local s='4650' for _,n in ipairs({'aL','aR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.3f %.3f %.3f',n,w.x,w.y,w.z) end AgentFind('HZ '..s)
+4680 local s='4680' for _,n in ipairs({'aL','aR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.3f %.3f %.3f',n,w.x,w.y,w.z) end AgentFind('HZ '..s)
+shot 4620
+4690 ThreadStart(EngineQuit)

@@ -1,0 +1,12 @@
+# Does a dialog keep running after a location change in the middle of it? Game_EndScene('Dock') during the opening's first lines, then DialogIsRunning and the playing dialog's state over 20 s
+offscreen
+1200 ThreadStart(Game_New)
+1400 AgentFind('EM before '..tostring(DialogIsRunning and DialogIsRunning()))
+1410 Game_EndScene('Dock')
+1700 AgentFind('EM t5 '..tostring(DialogIsRunning and DialogIsRunning())..' mode '..tostring(Game_GetMode and Game_GetMode()))
+2000 AgentFind('EM t10 '..tostring(DialogIsRunning and DialogIsRunning()))
+2600 AgentFind('EM t20 '..tostring(DialogIsRunning and DialogIsRunning()))
+shot 1700
+shot 2600
+2610 AgentFind('EM end')
+2620 ThreadStart(EngineQuit)

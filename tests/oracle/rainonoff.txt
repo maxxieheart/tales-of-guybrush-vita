@@ -1,0 +1,10 @@
+# the deck's rain alone: two shots with the six rain spheres shown, then one with them hidden, on consecutive frames (the on-on difference is the motion alone)
+offscreen
+1200 ThreadStart(Game_New)
+shot 8679
+shot 8680
+8681 for i=1,6 do AgentHide('fx_sphererain'..i,true) end AgentFind('RN hidden')
+shot 8681
+shot 8682
+8690 AgentFind('RN end')
+8700 ThreadStart(EngineQuit)

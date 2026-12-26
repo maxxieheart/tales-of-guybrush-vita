@@ -1,0 +1,12 @@
+# The monkey close-up after "Behold, the legendary Thirteenth Monkey" (port frame 1800; the port's
+# camera is inside LeChuck there): the real game's camera, LeChuck and monkey positions and shots.
+offscreen
+1200 ThreadStart(Game_New)
+shot 4000
+shot 4060
+shot 4120
+4001 local c=SceneGetCamera('adv_ocean_demo.scene') local s=AgentGetName(c) for _,n in ipairs({s,'LeChuckDemon','MonkeyA'}) do local p=AgentGetWorldPos(AgentFind(n)) s=s..string.format(' | %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('MK '..s)
+4061 local c=SceneGetCamera('adv_ocean_demo.scene') local s=AgentGetName(c) for _,n in ipairs({s,'LeChuckDemon','MonkeyA'}) do local p=AgentGetWorldPos(AgentFind(n)) s=s..string.format(' | %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('MK '..s)
+4121 local c=SceneGetCamera('adv_ocean_demo.scene') local s=AgentGetName(c) for _,n in ipairs({s,'LeChuckDemon','MonkeyA'}) do local p=AgentGetWorldPos(AgentFind(n)) s=s..string.format(' | %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('MK '..s)
+4130 AgentFind('MK 4130 end')
+4135 ThreadStart(EngineQuit)

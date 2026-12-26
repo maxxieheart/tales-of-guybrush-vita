@@ -1,0 +1,24 @@
+# real frames for port 3400 (opening ~102 s, Guybrush's hand) and 3900 (LeChuck): checking the walk-idle-under-chores rule
+offscreen
+1200 ThreadStart(Game_New)
+7280 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7280 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7280
+7310 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7310 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7310
+7340 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7340 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7340
+7370 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7370 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7370
+7400 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7400 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7400
+7430 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind('IR 7430 '..(c and string.format('%.2f',ControllerGetTime(c)) or '-'))
+shot 7430
+shot 8300
+shot 8340
+shot 8380
+shot 8420
+shot 8460
+shot 8500
+shot 8540
+8545 AgentFind('IR end')
+8550 ThreadStart(EngineQuit)

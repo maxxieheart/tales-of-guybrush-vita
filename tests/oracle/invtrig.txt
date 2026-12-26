@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+8294 FRAME=8294 OUT=AgentFind local t=AgentFind('ui_main_inventoryTrigger') local w=AgentGetWorldPos(t) local c=CursorGetPos() local P=AgentGetParent(t) OUT(string.format('TG %d under %s pos %.3f %.3f %.3f cursor %.3f %.3f mode %s parent %s',FRAME,tostring(AgentIsUnderCursor(t)),w.x,w.y,w.z,c.x,c.y,tostring(Game_GetMode()),tostring(P and AgentGetName(P))))
+9000 FRAME=9000 OUT=AgentFind local t=AgentFind('ui_main_inventoryTrigger') local w=AgentGetWorldPos(t) local c=CursorGetPos() local P=AgentGetParent(t) OUT(string.format('TG %d under %s pos %.3f %.3f %.3f cursor %.3f %.3f mode %s parent %s',FRAME,tostring(AgentIsUnderCursor(t)),w.x,w.y,w.z,c.x,c.y,tostring(Game_GetMode()),tostring(P and AgentGetName(P))))
+9100 ThreadStart(EngineQuit)

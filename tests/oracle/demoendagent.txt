@@ -1,0 +1,8 @@
+# LeChuckDemon's agent place and rotation in the end cut-scene before, at and after the grab's end (chore ~15.0 / 16.5 / 18.7 s = real 9600 / 9690 / 9810): does the real game move the agent to where the grab animation left his root?
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+9600 local a=AgentFind('LeChuckDemon') local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local q=AgentGetPos(a) AgentFind(string.format('LA 9600 world %.3f %.3f %.3f rot %.1f %.1f %.1f local %.3f %.3f %.3f',p.x,p.y,p.z,r.x,r.y,r.z,q.x,q.y,q.z))
+9690 local a=AgentFind('LeChuckDemon') local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local q=AgentGetPos(a) AgentFind(string.format('LA 9690 world %.3f %.3f %.3f rot %.1f %.1f %.1f local %.3f %.3f %.3f',p.x,p.y,p.z,r.x,r.y,r.z,q.x,q.y,q.z))
+9810 local a=AgentFind('LeChuckDemon') local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local q=AgentGetPos(a) AgentFind(string.format('LA 9810 world %.3f %.3f %.3f rot %.1f %.1f %.1f local %.3f %.3f %.3f',p.x,p.y,p.z,r.x,r.y,r.z,q.x,q.y,q.z))
+9820 AgentFind('LA end')

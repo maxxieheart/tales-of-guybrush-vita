@@ -1,0 +1,10 @@
+# Where the sky domes, the camera and the island are in the "Deep in the Caribbean" shot (port frame
+# 1500 = real 3600): the port's camera is outside the 249 m domes there, the real game shows the sky.
+# Values are logged as the text of AgentFind calls (the oracle log records those, not print).
+offscreen
+1200 ThreadStart(Game_New)
+3601 for _,n in ipairs({'obj_skyDomeOcean','obj_skydomeClouds','obj_skydomeClouds3'}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind('SD '..n..' '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z)) end
+3602 local p=AgentGetWorldPos(AgentFind('cam_cutsceneChore')) AgentFind('SD cam '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z)) local i=AgentGetWorldPos(AgentFind('obj_islandRockOfGelato')) AgentFind('SD island '..string.format('%.2f %.2f %.2f',i.x,i.y,i.z))
+3603 local c=SceneGetCamera and SceneGetCamera('adv_ocean_demo.scene') AgentFind('SD viewcam '..tostring(c and AgentGetName(c)))
+3610 AgentFind('SD 3610 end')
+3650 ThreadStart(EngineQuit)

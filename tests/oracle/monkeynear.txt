@@ -1,0 +1,7 @@
+# The camera's clip planes in the monkey close-up (real 4120; the port's camera there is inside
+# LeChuck's head and draws it as a black wedge): near / far / fov.
+offscreen
+1200 ThreadStart(Game_New)
+4121 local c=SceneGetCamera('adv_ocean_demo.scene') local p=AgentGetProperties(c) AgentFind('NC '..AgentGetName(c)..' near '..tostring(PropertyGet(p,'Clip Plane - Near'))..' far '..tostring(PropertyGet(p,'Clip Plane - Far'))..' fov '..tostring(PropertyGet(p,'Field of View')))
+4130 AgentFind('NC 4130 end')
+4135 ThreadStart(EngineQuit)

@@ -1,0 +1,7 @@
+# Draw trace of the deck frame: the sky domes' draws (ocean 347/100/98/160, clouds 63/61/60, stars 549).
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 347 100 98 160 63 61 60 549
+shot 9119
+9130 AgentFind('TS 9130 end')
+9170 ThreadStart(EngineQuit)

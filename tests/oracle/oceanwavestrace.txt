@@ -1,0 +1,7 @@
+# obj_oceanWaves (obj_oceanwaves.d3dmesh, 3022 triangles) in the monkey close-up (real 4121): its
+# draw state and constants (the port's sea there is brighter and greener than the real).
+offscreen
+1200 ThreadStart(Game_New)
+trace 4121 3022 55
+4130 AgentFind('OWT 4130 end')
+4135 ThreadStart(EngineQuit)

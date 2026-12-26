@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local function d(n) local a=AgentFind(n) local P=AgentGetParent(a) local l=AgentGetPos(a) local w=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) return string.format('%s par %s local %.3f %.3f %.3f world %.3f %.3f %.3f fwd %.3f %.3f %.3f',n,P and AgentGetName(P) or 'none',l.x,l.y,l.z,w.x,w.y,w.z,f.x,f.y,f.z) end AgentFind('CQ 9000 '..d('cam_nav_wobblePosition')..' | '..d('Guybrush'))
+9200 ThreadStart(EngineQuit)

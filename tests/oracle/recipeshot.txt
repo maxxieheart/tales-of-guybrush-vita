@@ -1,0 +1,8 @@
+# Taking the voodoo recipe: a shot ~11 s after Game_RunSceneDialog('use_voodooRecipe') (the examine view?)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Game_RunSceneDialog,'use_voodooRecipe')
+shot 9000
+shot 9280
+9300 AgentFind('RS end')
+9310 ThreadStart(EngineQuit)

@@ -1,0 +1,38 @@
+# The recipe close-up: shots every 40 frames after Game_RunSceneDialog('use_voodooRecipe') at 8700 (are Guybrush's lines subtitled?), and the subtitle scene's state
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Game_RunSceneDialog,'use_voodooRecipe')
+shot 8900
+8900 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 8900 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 8940
+8940 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 8940 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 8980
+8980 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 8980 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9020
+9020 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9020 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9060
+9060 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9060 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9100
+9100 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9100 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9140
+9140 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9140 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9180
+9180 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9180 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9220
+9220 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9220 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9260
+9260 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9260 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9300
+9300 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9300 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9340
+9340 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9340 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9380
+9380 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9380 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9420
+9420 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9420 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9460
+9460 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9460 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+shot 9500
+9500 local s=SceneFind('ui_subtitle') AgentFind(string.format('SB 9500 hidden %s mode %s', tostring(s and SceneIsHidden and SceneIsHidden(s)), tostring(Game_GetMode())))
+9510 AgentFind('SB end')
+9520 ThreadStart(EngineQuit)

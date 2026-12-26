@@ -1,0 +1,8 @@
+# fx_rain_parent's world rotation right after AgentSetWorldRot(0, 0, 0) and on the next frames; the camera's world rotation and parent
+offscreen
+1200 ThreadStart(Game_New)
+8680 local a=AgentFind('fx_rain_parent') AgentSetWorldRot(a,Vector(0,0,0)) local r=AgentGetWorldRot(a) local c=AgentFind('cam_nav_wobbleAnimation') local q=AgentGetWorldRot(c) local p=AgentGetParent(c) AgentFind(string.format('RR set %.1f %.1f %.1f cam %.1f %.1f %.1f camparent %s',r.x,r.y,r.z,q.x,q.y,q.z,p and AgentGetName(p) or '-'))
+8681 local r=AgentGetWorldRot(AgentFind('fx_rain_parent')) local q=AgentGetWorldRot(AgentFind('cam_nav_wobbleAnimation')) AgentFind(string.format('RR next %.1f %.1f %.1f cam %.1f %.1f %.1f',r.x,r.y,r.z,q.x,q.y,q.z))
+8682 local r=AgentGetRot(AgentFind('fx_rain_parent')) AgentFind(string.format('RR local %.1f %.1f %.1f',r.x,r.y,r.z))
+8690 AgentFind('RR end')
+8700 ThreadStart(EngineQuit)

@@ -1,0 +1,17 @@
+# The end cut-scene every 3 s of chore time (3 - 36 s; real frames from demoendcam.txt's timeline) - shots to compare with the port at the same chore times (port frame = 4300 + 30 t + 1)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+shot 8880
+shot 9058
+shot 9235
+shot 9413
+shot 9591
+shot 9770
+shot 9948
+shot 10116
+shot 10294
+shot 10474
+shot 10654
+shot 10834
+10844 AgentFind('ES end')

@@ -1,0 +1,22 @@
+# which agents the real game shows on the deck after the opening (~8680) that the port hides: one line per agent, H=AgentIsHidden
+offscreen
+1200 ThreadStart(Game_New)
+8671 for _,n in ipairs({'GuybrushCredits','GuybrushCredits_shadow','LeChuck','LeChuckBlue','LeChuck_shadow','Seagull'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8672 for _,n in ipairs({'fx_bubbleA','fx_bubbleB','fx_bubbleC','fx_bubbleD','fx_bubbleE','fx_bubbleF'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8673 for _,n in ipairs({'fx_bubbleG','fx_bubbleH','fx_canonSparks','fx_cloudedEyes_monkeyA','fx_fireMonkeyA','fx_fireMonkeyAA'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8674 for _,n in ipairs({'fx_fireMonkeyAB','fx_fireMonkeyAC','fx_fireMonkeyB','fx_fireMonkeyC','fx_fireMonkeyD','fx_fireMonkeyE'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8675 for _,n in ipairs({'fx_fireMonkeyF','fx_fireMonkeyG','fx_fireMonkeyH','fx_fireMonkeyI','fx_fireMonkeyIA','fx_fireMonkeyIB'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8676 for _,n in ipairs({'fx_fireMonkeyJ','fx_fireMonkeyK','fx_fireMonkeyL','fx_fireMonkeyM','fx_fireMonkeyN','fx_fireMonkeyO'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8677 for _,n in ipairs({'fx_fireMonkeyP','fx_fireMonkeyPA','fx_fireMonkeyPB','fx_fireMonkeyQ','fx_fireMonkeyR','fx_fireMonkeyS'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8678 for _,n in ipairs({'fx_fireMonkeyT','fx_fireMonkeyU','fx_fireMonkeyV','fx_fireMonkeyW','fx_fireMonkeyX','fx_fireMonkeyY'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8679 for _,n in ipairs({'fx_fireMonkeyZ','fx_glowBlue','fx_glowBlueBottle','fx_glowBlueBottleDropped','fx_glowBlueGrog','fx_glowShipHatch'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8680 for _,n in ipairs({'fx_glowShipHatchB','fx_lightShaftA','fx_lightShaftB','fx_lightShaftC','fx_lightShaftD','fx_lightningMonkeyLeChuck'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8681 for _,n in ipairs({'fx_overlayHole','fx_screenWipeCircular','fx_shotHit','fx_smokewaveb','fx_smokewavebocean4','fx_spyglass_overlay'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8682 for _,n in ipairs({'fx_swordEnchanted','fx_swordEnchantedCannon','fx_waterSplashA','fx_waterrippleTitleCard','obj_bottleRootBeer','obj_bottleRootBeerDropped'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8683 for _,n in ipairs({'obj_breathMintsGuybrush','obj_laEspongaPage','obj_paper','obj_paperB','obj_pieceShipPirateA','obj_pieceShipPirateAA'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8684 for _,n in ipairs({'obj_pieceShipPirateAB','obj_pieceShipPirateAC','obj_pieceShipPirateAD','obj_puddleGrog','obj_recipeVoodooLady','obj_recipeVoodooLadyCloseUp'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8685 for _,n in ipairs({'obj_rootsPlantChuckGuybrush','obj_ropeShipPirate','obj_shipPirateBboomShipPirate','obj_sun','obj_sun_fx','obj_swordEnchanted'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8686 for _,n in ipairs({'obj_swordEnchantedCannon','ui_main_messageBackground','ui_titlecard_logo','ui_titlecard_logoGlow','ui_titlecard_logotype','ui_titlecard_logotypeGlow'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8687 for _,n in ipairs({'ui_titlecards_deepinthecaribbean','ui_titlecards_gelatoflourish','ui_titlecards_monkeyislandlogo','ui_titlecards_rockofgelato','ui_titlecards_skyfake','ui_titlecards_talesofbanner'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8688 for _,n in ipairs({'ui_titlecards_talesofbannerTitle','ui_treasuremap_mapTitleCard','ui_treasuremap_mapcolorTitleCard'}) do local a=AgentFind(n) if a then AgentFind('HV '..n..' H='..tostring(AgentIsHidden(a))) end end
+8760 ThreadStart(EngineQuit)

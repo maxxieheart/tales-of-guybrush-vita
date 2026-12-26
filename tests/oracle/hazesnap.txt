@@ -1,0 +1,9 @@
+# The rock island's haze: every draw of frame 9119 traced; render target 0 saved before chosen draws
+# (snap: draw numbers, set after a first run lists them).
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 150
+snap
+shot 9119
+9130 AgentFind('HZ 9130 end')
+9170 ThreadStart(EngineQuit)

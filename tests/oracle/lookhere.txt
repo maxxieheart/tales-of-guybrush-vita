@@ -1,0 +1,5 @@
+# MonkeyA's / LeChuck's / Elaine's 'Look-at Target Node Name' and 'Position' (the look-at's target node, an additional skeleton node)
+offscreen
+1200 ThreadStart(Game_New)
+4000 local s='' for _,n in ipairs({'MonkeyA','LeChuckDemon','Elaine','Guybrush'}) do local p=AgentGetProperties(AgentFind(n)) local nm=PropertyGet(p,'Look-at Target Node Name') local v=PropertyGet(p,'Look-at Target Node Position') local pn=PropertyGet(p,'Look-at Target Node Parent') s=s..' '..n..' '..tostring(nm)..' '..(v and string.format('%.3f,%.3f,%.3f',v.x,v.y,v.z) or '-')..' parent '..tostring(pn) end AgentFind('LT'..s)
+4005 ThreadStart(EngineQuit)

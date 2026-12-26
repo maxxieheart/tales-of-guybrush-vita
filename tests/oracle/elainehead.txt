@@ -1,0 +1,11 @@
+# Elaine's head orientation while she looks at LeChuck (opening chore look-at 49.1-101.6 s; real
+# 4449 = port ~1960): probes on her 'head' bone at its origin and 0.3 along x, y, z; and LeChuck's
+# look-at target node (the point she looks at).
+offscreen
+1200 ThreadStart(Game_New)
+4400 local E=AgentFind('Elaine') for i,v in ipairs({Vector(0,0,0),Vector(0.3,0,0),Vector(0,0.3,0),Vector(0,0,0.3)}) do local a=AgentCreate('probe_e'..i,'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,E,'head',false) AgentSetPos(a,v) end
+4449 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_e'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EH '..s..string.format(' cam %.2f %.2f %.2f',c.x,c.y,c.z))
+4450 local p=AgentGetProperties(AgentFind('LeChuckDemon')) local n=PropertyGet(p,'Look-at Target Node Name') local v=PropertyGet(p,'Look-at Target Node Position') local w=AgentGetWorldPos(AgentFind('LeChuckDemon')) AgentFind('EH lechuck '..tostring(n)..' '..(v and string.format('%.2f %.2f %.2f',v.x,v.y,v.z) or 'nil')..string.format(' root %.2f %.2f %.2f',w.x,w.y,w.z))
+4500 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_e'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EH '..s..string.format(' cam %.2f %.2f %.2f',c.x,c.y,c.z))
+4510 AgentFind('EH 4510 end')
+4515 ThreadStart(EngineQuit)

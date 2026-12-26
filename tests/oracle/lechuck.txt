@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local function d(n) local p=AgentGetProperties(n) local function g(k) local v=PropertyGet(p,k) return tostring(v) end AgentFind(string.format('ID 9000 %s idle=%s fwd=%s',n,g('Walk Animation - Idle'),g('Walk Animation - Forward'))) end d('MonkeyA') d('obj_shipPirateA') d('obj_shipPirateA_blocking') d('LeChuckDemon')
+9100 ThreadStart(EngineQuit)

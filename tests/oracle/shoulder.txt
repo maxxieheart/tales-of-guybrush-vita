@@ -1,0 +1,11 @@
+# The over-the-shoulder view toward Elaine (real ~4650-4720; port ~2100): shots and camera.
+offscreen
+1200 ThreadStart(Game_New)
+4670 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('SH 4670 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+shot 4670
+4700 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('SH 4700 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+shot 4700
+4730 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('SH 4730 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+shot 4730
+4740 AgentFind('SH 4740 end')
+4745 ThreadStart(EngineQuit)

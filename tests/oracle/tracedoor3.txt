@@ -1,0 +1,11 @@
+# The cabin door's lights with light_ShipAAmbient and light_ShipADirectional turned off (real 3750):
+# does the real game then take the group's other ambient / directional (light_ShipANightLightSails,
+# light_ShipANightLightDirectional, both "Dynamic on LightMap"), or none?
+offscreen
+1200 ThreadStart(Game_New)
+3700 PropertySet(AgentGetProperties('light_ShipAAmbient'),'Light Turned On',false) PropertySet(AgentGetProperties('light_ShipADirectional'),'Light Turned On',false)
+3740 local p=AgentGetProperties('light_ShipAAmbient') local q=AgentGetProperties('light_ShipADirectional') AgentFind(string.format('TD3 amb on %s dir on %s',tostring(PropertyGet(p,'Light Turned On')),tostring(PropertyGet(q,'Light Turned On'))))
+shot 3750
+trace 3750 289 320
+3760 AgentFind('TD3 3760 end')
+3800 ThreadStart(EngineQuit)

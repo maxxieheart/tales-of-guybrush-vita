@@ -1,0 +1,7 @@
+# The hotspot dim (F4 / the Vita's L): Game_OnButtonDimmerPress at 8700 on the deck, shots at 8740 and 8770 (port: render_shot -f 4340 with InputMapperQueueEvent(115,0) at 4300)
+offscreen
+1200 ThreadStart(Game_New)
+shot 8695
+8700 ThreadStart(Game_OnButtonDimmerPress, {type=0})
+shot 8740
+shot 8770

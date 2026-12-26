@@ -1,0 +1,6 @@
+# Camera Push of the opening scene's cameras right after it opens (real: no view camera for ~20 frames)
+offscreen
+1200 ThreadStart(Game_New)
+1224 for _,n in ipairs({'cam_nav_wobbleAnimation','cam_cutsceneChore'}) do local p=AgentGetProperties(AgentFind(n)) AgentFind('CP2 '..n..' '..tostring(PropertyGet(p,'Camera Push'))) end
+1226 AgentFind('CP2 end')
+1230 ThreadStart(EngineQuit)

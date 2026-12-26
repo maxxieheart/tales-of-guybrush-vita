@@ -1,0 +1,6 @@
+offscreen
+1200 ThreadStart(Game_New)
+3000 FRAME=3000 OUT=AgentFind local m=AgentGetProperties('MonkeyA') local g=AgentGetProperties('light_ShipAGlowLeChuck') OUT(string.format('KR %d monkey vis %s hid %s glow int %s dim %s',FRAME,tostring(PropertyGet(m,'Runtime: Visible')),tostring(AgentIsHidden(AgentFind('MonkeyA'))),tostring(PropertyGet(g,'Light Intensity')),tostring(PropertyGet(g,'Light Dimmer'))))
+8200 FRAME=8200 OUT=AgentFind local m=AgentGetProperties('MonkeyA') local g=AgentGetProperties('light_ShipAGlowLeChuck') OUT(string.format('KR %d monkey vis %s hid %s glow int %s dim %s',FRAME,tostring(PropertyGet(m,'Runtime: Visible')),tostring(AgentIsHidden(AgentFind('MonkeyA'))),tostring(PropertyGet(g,'Light Intensity')),tostring(PropertyGet(g,'Light Dimmer'))))
+8400 FRAME=8400 OUT=AgentFind local m=AgentGetProperties('MonkeyA') local g=AgentGetProperties('light_ShipAGlowLeChuck') OUT(string.format('KR %d monkey vis %s hid %s glow int %s dim %s',FRAME,tostring(PropertyGet(m,'Runtime: Visible')),tostring(AgentIsHidden(AgentFind('MonkeyA'))),tostring(PropertyGet(g,'Light Intensity')),tostring(PropertyGet(g,'Light Dimmer'))))
+8500 ThreadStart(EngineQuit)

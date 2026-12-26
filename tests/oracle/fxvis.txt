@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local s='' for _,n in ipairs({'fx_voodooSwirl','fx_voodooGlowBallA','fx_voodooGlowBallG'}) do local a=AgentFind(n) local p=AgentGetProperties(a) local w=AgentGetWorldPos(a) local P=AgentGetParent(a) s=s..string.format(' %s par %s %.2f %.2f %.2f sc %s a %s',n,P and AgentGetName(P) or 'none',w.x,w.y,w.z,tostring(PropertyGet(p,'Render Global Scale')),tostring(PropertyGet(p,'Render Constant Alpha'))) end AgentFind('VP'..s)
+9100 ThreadStart(EngineQuit)

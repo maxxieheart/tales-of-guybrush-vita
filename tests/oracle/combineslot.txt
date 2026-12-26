@@ -1,0 +1,9 @@
+# An item in the inventory's top combine circle (items vanished there): the inventory opened at 8700, the breath mints picked (8730) and put in the top circle (8760); at 8830 a shot and a trace of the 2-triangle draws (the icon quads: their matrices - ui_inventory_combine_itemTop has "Camera Facing", the camera is turned 180 deg about y)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Inventory_Open)
+8730 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_item_01'),type=kEventBegin})
+8760 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_combine_containerTop'),type=kEventBegin})
+shot 8830
+trace 8830 2
+8840 AgentFind('CS end')

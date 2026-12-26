@@ -1,0 +1,12 @@
+# Camera versus LeChuck's head over the monkey close-up (real 4100-4140): is the port's camera move
+# in step with LeChuck's animation? (A probe agent on his head bone.)
+offscreen
+1200 ThreadStart(Game_New)
+4090 local L=AgentFind('LeChuckDemon') local a=AgentCreate('probe_head','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,L,'head',false)
+4101 local h=AgentGetWorldPos(AgentFind('probe_head')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('LH2 4101 '..string.format('head %.3f %.3f %.3f cam %.3f %.3f %.3f',h.x,h.y,h.z,c.x,c.y,c.z))
+4111 local h=AgentGetWorldPos(AgentFind('probe_head')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('LH2 4111 '..string.format('head %.3f %.3f %.3f cam %.3f %.3f %.3f',h.x,h.y,h.z,c.x,c.y,c.z))
+4121 local h=AgentGetWorldPos(AgentFind('probe_head')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('LH2 4121 '..string.format('head %.3f %.3f %.3f cam %.3f %.3f %.3f',h.x,h.y,h.z,c.x,c.y,c.z))
+4131 local h=AgentGetWorldPos(AgentFind('probe_head')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('LH2 4131 '..string.format('head %.3f %.3f %.3f cam %.3f %.3f %.3f',h.x,h.y,h.z,c.x,c.y,c.z))
+4141 local h=AgentGetWorldPos(AgentFind('probe_head')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('LH2 4141 '..string.format('head %.3f %.3f %.3f cam %.3f %.3f %.3f',h.x,h.y,h.z,c.x,c.y,c.z))
+4145 AgentFind('LH2 4145 end')
+4150 ThreadStart(EngineQuit)

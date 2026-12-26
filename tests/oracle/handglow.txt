@@ -1,0 +1,10 @@
+# The deck in play: the poxed hand's glow spheres (fx_energyLeChuck*) - place, parent, scale - against the port's
+offscreen
+300 ThreadStart(Game_New)
+1400 GN={"fx_energyLeChuckA","fx_energyLeChuckB","fx_energyLeChuckMonkey","LeChuckDemon","light_ShipAGlowLeChuck"}
+1401 function GS(a) local pa=AgentGetParent(a) return (pa and AgentGetName(pa) or "-").." hid "..tostring(AgentIsHidden(a)).." sc "..tostring(AgentGetProperty(a,"Render Global Scale")) end
+1402 function GQ(f) for _,n in ipairs(GN) do local a=AgentFind(n) if a then local p=AgentGetWorldPos(a) AgentFind(string.format("GQ %d %s %.2f %.2f %.2f par %s",f,n,p.x,p.y,p.z,GS(a))) end end end
+7000 GQ(7000)
+7300 GQ(7300)
+7600 GQ(7600)
+shot 7601

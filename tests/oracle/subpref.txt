@@ -1,0 +1,6 @@
+# the real game's subtitle preference (Enable Subtitles) and logic_subtitle's force-off
+offscreen
+1200 ThreadStart(Game_New)
+1300 AgentFind('ES '..tostring(PropertyGet(GetPreferences(),'Enable Subtitles'))..' forceoff '..tostring(PropertyGet(AgentGetProperties('logic_subtitle'),'Subtitles - Force Off')))
+1310 AgentFind('ES end')
+1320 ThreadStart(EngineQuit)

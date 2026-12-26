@@ -1,0 +1,12 @@
+# fx_rain_parent's local position through the opening (its own blocking keys (0.110, -7, 10) from 34.24 s, fading out by 40.44 s; the prologue's camera changes set 0)
+offscreen
+1200 ThreadStart(Game_New)
+2900 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+3100 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+3300 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+3500 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+3700 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+3900 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+4100 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local l=AgentGetPos(AgentFind('fx_rain_parent')) AgentFind(string.format('RO t %.2f local %.3f %.3f %.3f',ControllerGetTime(c),l.x,l.y,l.z))
+4110 AgentFind("RO end")
+4120 ThreadStart(EngineQuit)

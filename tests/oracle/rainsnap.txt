@@ -1,0 +1,7 @@
+# the deck's rain alone in one frame: the render target before each draw around the six rain spheres (696 triangles) - before the first minus after the last is the rain
+offscreen
+1200 ThreadStart(Game_New)
+trace 8680 696
+snap 732 733 734 735 736 737 738 739 740 741 742 743 744 745 746 747 748 749 750
+8690 AgentFind('RS end')
+8700 ThreadStart(EngineQuit)

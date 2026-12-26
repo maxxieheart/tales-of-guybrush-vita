@@ -1,0 +1,9 @@
+# Fog calibration on the real game: light_fog white, fully fogged (0 - 0.001), then 0 - 20 m.
+offscreen
+1200 ThreadStart(Game_New)
+9000 local p=AgentGetProperties('light_fog') PropertySet(p,'Light Color',Color(1,1,1,1)) PropertySet(p,'Light Min Distance',0) PropertySet(p,'Light Max Distance',0.001) AgentFind('FC 9000 set1')
+shot 9030
+9040 local p=AgentGetProperties('light_fog') PropertySet(p,'Light Max Distance',20) AgentFind('FC 9040 set2')
+shot 9070
+9080 local c=AgentGetWorldPos(AgentFind('cam_nav_wobbleAnimation')) local g=AgentGetWorldPos(AgentFind('Guybrush')) AgentFind(string.format('FC 9080 cam %.3f %.3f %.3f gb %.3f %.3f %.3f',c.x,c.y,c.z,g.x,g.y,g.z))
+9100 ThreadStart(EngineQuit)

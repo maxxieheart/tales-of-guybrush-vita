@@ -1,0 +1,9 @@
+# The credits' line spacing in the real game (the port's lines overlap at Text Leading 0.5): Credits(true) from the main menu's state after New Game, shots as the text scrolls
+offscreen
+1200 ThreadStart(Game_New)
+1500 ThreadStart(Credits, true)
+shot 1800
+shot 2100
+shot 2400
+shot 2700
+2750 ThreadStart(EngineQuit)

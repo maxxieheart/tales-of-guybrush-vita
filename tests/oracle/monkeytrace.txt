@@ -1,0 +1,7 @@
+# The monkey close-up (real 4120): does the real game draw LeChuck (his parts: 404 hat, 813 / 698
+# body, 678 beard triangles) and with which cull mode? The port's camera there is inside his head.
+offscreen
+1200 ThreadStart(Game_New)
+trace 4121 404 813 698 678 396
+4130 AgentFind('MT 4130 end')
+4135 ThreadStart(EngineQuit)

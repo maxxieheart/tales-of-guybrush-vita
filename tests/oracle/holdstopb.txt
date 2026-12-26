@@ -1,0 +1,12 @@
+# positive control for holdoff.txt: grate chore stopped (ControllerStop) at 3600 - does MonkeyB's left hand go up (the opening's wave)?
+offscreen
+1200 ThreadStart(Game_New)
+3590 local a=AgentCreate('probe_bL','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,AgentFind('MonkeyB'),'wrist_L',false)
+3600 local c=ControllerFind('adv_demo_monkeysinhold.chore') ControllerStop(c) local d=ControllerFind('adv_demo_monkeysinhold.chore') if d then ControllerStop(d) end AgentFind('HS set '..tostring(c))
+3700 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HS '..string.format('3700 bL %.3f %.3f %.3f',w.x,w.y,w.z))
+3750 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HS '..string.format('3750 bL %.3f %.3f %.3f',w.x,w.y,w.z))
+3800 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HS '..string.format('3800 bL %.3f %.3f %.3f',w.x,w.y,w.z))
+3850 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HS '..string.format('3850 bL %.3f %.3f %.3f',w.x,w.y,w.z))
+3900 local w=AgentGetWorldPos(AgentFind('probe_bL')) AgentFind('HS '..string.format('3900 bL %.3f %.3f %.3f',w.x,w.y,w.z))
+shot 3850
+3910 ThreadStart(EngineQuit)

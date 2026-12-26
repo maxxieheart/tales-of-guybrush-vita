@@ -1,0 +1,10 @@
+# The "Behold, the legendary Thirteenth Monkey" line (port frame 1650 = real 3750): the real game's
+# shot and camera, to compare with the port (reference: a monkey close-up at 0:55 of a video).
+offscreen
+1200 ThreadStart(Game_New)
+shot 3700
+shot 3750
+shot 3800
+3751 local c=SceneGetCamera('adv_ocean_demo.scene') local p=AgentGetWorldPos(c) AgentFind('BH cam '..AgentGetName(c)..string.format(' %.2f %.2f %.2f',p.x,p.y,p.z))
+3760 AgentFind('BH 3760 end')
+3800 ThreadStart(EngineQuit)

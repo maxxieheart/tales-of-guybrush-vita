@@ -1,0 +1,11 @@
+# light_lightningShips around the monkey close-up (real 4100-4140; port ~1760-1790): its intensity,
+# dimmer and on/off (the port lights the sea with it there; the real sea is darker).
+offscreen
+1200 ThreadStart(Game_New)
+4100 local p=AgentGetProperties(AgentFind("light_lightningShips")) AgentFind("LL 4100 "..tostring(PropertyGet(p,"Light Intensity")).." "..tostring(PropertyGet(p,"Light Dimmer")).." "..tostring(PropertyGet(p,"Light Turned On")))
+4110 local p=AgentGetProperties(AgentFind("light_lightningShips")) AgentFind("LL 4110 "..tostring(PropertyGet(p,"Light Intensity")).." "..tostring(PropertyGet(p,"Light Dimmer")).." "..tostring(PropertyGet(p,"Light Turned On")))
+4121 local p=AgentGetProperties(AgentFind("light_lightningShips")) AgentFind("LL 4121 "..tostring(PropertyGet(p,"Light Intensity")).." "..tostring(PropertyGet(p,"Light Dimmer")).." "..tostring(PropertyGet(p,"Light Turned On")))
+4130 local p=AgentGetProperties(AgentFind("light_lightningShips")) AgentFind("LL 4130 "..tostring(PropertyGet(p,"Light Intensity")).." "..tostring(PropertyGet(p,"Light Dimmer")).." "..tostring(PropertyGet(p,"Light Turned On")))
+4140 local p=AgentGetProperties(AgentFind("light_lightningShips")) AgentFind("LL 4140 "..tostring(PropertyGet(p,"Light Intensity")).." "..tostring(PropertyGet(p,"Light Dimmer")).." "..tostring(PropertyGet(p,"Light Turned On")))
+4145 AgentFind('LL 4145 end')
+4150 ThreadStart(EngineQuit)

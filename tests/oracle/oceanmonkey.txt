@@ -1,0 +1,5 @@
+# The finale's sea plane obj_oceanMonkey (Finale.lua at 1200): hidden or not at 4795 and its alpha (the port draws its far part black along the horizon; the real horizon looks like the sky dome's sea alone)
+offscreen
+1200 LoadScript('Finale.lua')
+4795 local a=AgentFind('obj_oceanMonkey') local p=AgentGetProperties(a) AgentFind('OM hidden '..tostring(AgentIsHidden(a))..' alpha '..tostring(PropertyGet(p,'Render Constant Alpha'))..' vis '..tostring(PropertyGet(p,'Runtime: Visible'))..' scenehidden '..tostring(SceneIsHidden(AgentGetScene(a))))
+4800 AgentFind('OM done')

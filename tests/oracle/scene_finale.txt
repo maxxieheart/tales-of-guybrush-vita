@@ -1,0 +1,6 @@
+# Finale.lua loaded at 1200: real frames at 4800 and 6000, to compare with render_shot -x "1200:LoadScript('Finale.lua')" -f 4800 / 6000
+offscreen
+1200 LoadScript('Finale.lua')
+shot 4800
+shot 6000
+6010 AgentFind('SC finale done')

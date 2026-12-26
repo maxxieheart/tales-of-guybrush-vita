@@ -1,0 +1,17 @@
+# The inventory's combine (report: "the combine option in the inventory does not work correctly"): root beer added, the inventory opened at 8700, the mints to the top circle, the root beer to the bottom one, the combine button; shots at each step (port: render_shot with the same steps at -4400: Inventory_AddItem at 4290, open at 4300, ...)
+offscreen
+1200 ThreadStart(Game_New)
+8690 Inventory_AddItem(kItemRootBeer)
+8700 ThreadStart(Inventory_Open)
+8730 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_item_01'),type=kEventBegin})
+shot 8740
+8760 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_combine_containerTop'),type=kEventBegin})
+shot 8790
+8800 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_item_02'),type=kEventBegin})
+8830 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_combine_containerBottom'),type=kEventBegin})
+shot 8860
+8870 ThreadStart(Inventory_OnMouseL,{agent=AgentFind('ui_inventory_combine_button'),type=kEventBegin})
+shot 8880
+shot 8900
+shot 8960
+shot 9100

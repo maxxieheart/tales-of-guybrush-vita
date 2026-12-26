@@ -1,0 +1,6 @@
+# fx_sphererain1-6, fx_rain_parent and the view camera: world positions at opening ~25 s
+offscreen
+1200 ThreadStart(Game_New)
+2700 local s='' for _,n in ipairs({'fx_rain_parent','fx_sphererain1','fx_sphererain2','fx_sphererain3','fx_sphererain4','fx_sphererain5','fx_sphererain6'}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) local q=AgentGetParent(a) s=s..string.format(' %s %.2f %.2f %.2f (%s)',string.gsub(n,'fx_sphere',''),p.x,p.y,p.z,q and AgentGetName(q) or '-') end AgentFind('RP'..s)
+2701 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('RP cam %s %.2f %.2f %.2f op %.2f',AgentGetName(k),p.x,p.y,p.z,ControllerGetTime(c)))
+2710 ThreadStart(EngineQuit)

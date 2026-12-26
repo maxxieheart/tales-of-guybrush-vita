@@ -1,0 +1,12 @@
+# What veils the rock island? Hide cloud domes 3 / 4, then 1 / 2, then the stars dome.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9119
+9120 AgentHide('obj_skydomeClouds3',true) AgentHide('obj_skydomeClouds4',true) AgentFind('VL 9120 c34')
+shot 9123
+9124 AgentHide('obj_skydomeClouds',true) AgentHide('obj_skydomeClouds2',true) AgentFind('VL 9124 c12')
+shot 9127
+9128 AgentHide('obj_skyDomeStars',true) AgentFind('VL 9128 stars')
+shot 9131
+9132 AgentFind('VL 9132 end')
+9170 ThreadStart(EngineQuit)

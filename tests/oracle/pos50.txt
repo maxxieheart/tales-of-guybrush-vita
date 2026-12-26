@@ -1,0 +1,12 @@
+# The real game: LeChuck / Elaine / the monkey positions at 46-60 s after New Game.
+offscreen
+1200 ThreadStart(Game_New)
+3960 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4080 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4200 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4320 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4440 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4560 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4680 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4800 for _,n in ipairs({"LeChuckDemon","Elaine","MonkeyA"}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) AgentFind(string.format("POS %s %.2f %.2f %.2f",n,p.x,p.y,p.z)) end
+4900 ThreadStart(EngineQuit)

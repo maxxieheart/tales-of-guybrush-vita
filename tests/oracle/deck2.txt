@@ -1,0 +1,6 @@
+# The real game on the deck: Guybrush and LeChuck (130 / 135 s).
+offscreen
+1200 ThreadStart(Game_New)
+9000 local g=AgentGetWorldPos(AgentFind("Guybrush")) local L=AgentFind("LeChuckDemon") local p=AgentGetWorldPos(L) local f=AgentGetForwardVec(L) AgentFind(string.format("D2 guybrush %.2f %.2f %.2f lechuck %.2f %.2f %.2f fwd %.2f %.2f",g.x,g.y,g.z,p.x,p.y,p.z,f.x,f.z))
+9300 local g=AgentGetWorldPos(AgentFind("Guybrush")) local L=AgentFind("LeChuckDemon") local p=AgentGetWorldPos(L) local f=AgentGetForwardVec(L) AgentFind(string.format("D2 guybrush %.2f %.2f %.2f lechuck %.2f %.2f %.2f fwd %.2f %.2f",g.x,g.y,g.z,p.x,p.y,p.z,f.x,f.z))
+9400 ThreadStart(EngineQuit)

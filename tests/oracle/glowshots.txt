@@ -1,0 +1,8 @@
+offscreen
+1200 ThreadStart(Game_New)
+shot 9000
+shot 9030
+shot 9060
+shot 9090
+shot 9120
+9200 ThreadStart(EngineQuit)

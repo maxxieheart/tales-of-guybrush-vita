@@ -1,0 +1,8 @@
+# Beach arrival 13-23 s: Marshall's place and visibility (the port shows his legs walking past Guybrush from 15.5 s, the real game shows none up to 17.6 s)
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Beach')
+1401 function TomiP(n) local a=AgentFind(n) local p=AgentGetWorldPos(a) return string.format(' %s %.3f %.3f %.3f hid %s vis %s',n,p.x,p.y,p.z,tostring(AgentIsHidden(a)),tostring(AgentGetProperty(a,'Runtime: Visible'))) end
+1402 function TomiT() while true do local c=ControllerFind('env_flotsamtownbeach_cs_welcometoflotsam_e1_4.chore') local t=c and ControllerGetTime(c) or -1 if t>13 and GetFrameNumber()%15==0 then AgentFind(string.format('MA %.3f',t)..TomiP('Marshall')) end if t>23 then break end Yield() end end
+1410 ThreadStart(TomiT)
+4000 AgentFind('MA end')

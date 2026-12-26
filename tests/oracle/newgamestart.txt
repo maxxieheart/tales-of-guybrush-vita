@@ -1,0 +1,12 @@
+# What the real game shows in the first frames after New Game (the port draws the ship scene with
+# Guybrush in T-pose while it loads, before the opening cutscene starts).
+offscreen
+1200 ThreadStart(Game_New)
+shot 1203
+shot 1206
+shot 1210
+shot 1220
+shot 1240
+shot 1270
+1271 AgentFind('NG 1271 end')
+1275 ThreadStart(EngineQuit)

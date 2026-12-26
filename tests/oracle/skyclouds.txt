@@ -1,0 +1,13 @@
+# obj_skydomeClouds / Clouds2 and Guybrush local positions through the opening and on the deck (blocking tracks with flag bit 0)
+offscreen
+1200 ThreadStart(Game_New)
+1500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 1500'..s)
+2500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 2500'..s)
+3500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 3500'..s)
+4500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 4500'..s)
+5500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 5500'..s)
+6500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 6500'..s)
+7500 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 7500'..s)
+8700 local s='' for _,n in ipairs({'obj_skydomeClouds','obj_skydomeClouds2','Guybrush'}) do local p=AgentGetPos(AgentFind(n)) s=s..string.format(' %s %.2f %.2f %.2f',n,p.x,p.y,p.z) end AgentFind('SK 8700'..s)
+8710 AgentFind('SK end')
+8720 ThreadStart(EngineQuit)

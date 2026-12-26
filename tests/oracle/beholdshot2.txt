@@ -1,0 +1,10 @@
+# The monkey close-up during "Behold, the legendary Thirteenth Monkey" (port frames 1720-1880): the
+# real game's shots and camera; the port shows a black wedge over the monkey at 1800.
+offscreen
+1200 ThreadStart(Game_New)
+shot 3820
+shot 3900
+shot 3980
+3901 local c=SceneGetCamera('adv_ocean_demo.scene') local p=AgentGetWorldPos(c) AgentFind('BH2 cam '..AgentGetName(c)..string.format(' %.2f %.2f %.2f',p.x,p.y,p.z))
+3910 AgentFind('BH2 3910 end')
+3985 ThreadStart(EngineQuit)

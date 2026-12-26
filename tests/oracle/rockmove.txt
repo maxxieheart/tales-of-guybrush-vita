@@ -1,0 +1,9 @@
+# Is the rock island's haze distance-dependent? Pause its idle, move it to 60 m, then 30 m.
+offscreen
+1200 ThreadStart(Game_New)
+9000 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') if c then ControllerKill(c) end PropertySet(AgentGetProperties('obj_islandRockOfGelato'),'Walk Animation - Idle',nil) AgentSetPos(AgentFind('obj_islandRockOfGelato'),Vector(-60,-3.3,-25)) AgentFind('RM 9000 60')
+shot 9020
+9030 AgentSetPos(AgentFind('obj_islandRockOfGelato'),Vector(-30,-3.3,-15)) AgentFind('RM 9030 30')
+shot 9050
+9060 local w=AgentGetWorldPos(AgentFind('obj_islandRockOfGelato')) AgentFind(string.format('RM 9060 at %.1f %.1f %.1f',w.x,w.y,w.z))
+9100 ThreadStart(EngineQuit)

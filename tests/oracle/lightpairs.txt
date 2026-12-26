@@ -1,0 +1,124 @@
+# lighting pairs: 60 real shots over the opening, each with the opening clock and the view camera's position (the port's frames are paired by camera position: render_shot TOMI_SCAN_CAMPOS=1)
+offscreen
+1200 ThreadStart(Game_New)
+2300 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2300 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2300
+2355 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2355 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2355
+2410 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2410 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2410
+2465 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2465 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2465
+2520 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2520 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2520
+2575 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2575 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2575
+2630 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2630 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2630
+2685 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2685 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2685
+2740 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2740 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2740
+2795 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2795 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2795
+2850 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2850 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2850
+2905 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2905 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2905
+2960 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('2960 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 2960
+3015 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3015 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3015
+3070 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3070 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3070
+3125 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3125 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3125
+3180 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3180 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3180
+3235 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3235 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3235
+3290 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3290 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3290
+3345 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3345 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3345
+3400 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3400 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3400
+3455 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3455 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3455
+3510 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3510 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3510
+3565 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3565 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3565
+3620 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3620 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3620
+3675 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3675 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3675
+3730 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3730 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3730
+3785 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3785 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3785
+3840 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3840 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3840
+3895 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3895 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3895
+3950 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('3950 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 3950
+4005 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4005 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4005
+4060 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4060 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4060
+4115 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4115 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4115
+4170 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4170 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4170
+4225 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4225 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4225
+4280 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4280 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4280
+4335 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4335 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4335
+4390 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4390 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4390
+4445 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4445 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4445
+4500 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4500 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4500
+4555 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4555 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4555
+4610 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4610 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4610
+4665 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4665 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4665
+4720 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4720 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4720
+4775 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4775 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4775
+4830 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4830 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4830
+4885 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4885 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4885
+4940 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4940 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4940
+4995 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('4995 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 4995
+5050 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5050 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5050
+5105 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5105 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5105
+5160 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5160 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5160
+5215 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5215 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5215
+5270 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5270 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5270
+5325 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5325 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5325
+5380 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5380 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5380
+5435 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5435 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5435
+5490 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5490 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5490
+5545 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') local p=k and AgentGetWorldPos(k) AgentFind('LP '..string.format('5545 %.3f ',c and ControllerGetTime(c) or -1)..(k and string.format('%s %.3f %.3f %.3f',AgentGetName(k),p.x,p.y,p.z) or '-'))
+shot 5545
+5560 ThreadStart(EngineQuit)

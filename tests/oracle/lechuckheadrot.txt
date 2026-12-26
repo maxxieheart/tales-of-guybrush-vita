@@ -1,0 +1,10 @@
+# LeChuck's head orientation in the monkey close-up (real 4110-4130): probe agents attached to the
+# 'head' bone at its origin and 0.3 along its local x, y, z (AgentSetPos after AgentAttachToNode).
+offscreen
+1200 ThreadStart(Game_New)
+4090 local L=AgentFind('LeChuckDemon') for i,v in ipairs({Vector(0,0,0),Vector(0.3,0,0),Vector(0,0.3,0),Vector(0,0,0.3)}) do local a=AgentCreate('probe_h'..i,'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,L,'head',false) AgentSetPos(a,v) end
+4111 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_h'..i)) s=s..string.format(' %.2f %.2f %.2f',p.x,p.y,p.z) end local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('HR '..s..string.format(' cam %.3f %.3f %.3f',c.x,c.y,c.z))
+4121 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_h'..i)) s=s..string.format(' %.2f %.2f %.2f',p.x,p.y,p.z) end local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('HR '..s..string.format(' cam %.3f %.3f %.3f',c.x,c.y,c.z))
+4131 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_h'..i)) s=s..string.format(' %.2f %.2f %.2f',p.x,p.y,p.z) end local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('HR '..s..string.format(' cam %.3f %.3f %.3f',c.x,c.y,c.z))
+4135 AgentFind('HR 4135 end')
+4140 ThreadStart(EngineQuit)

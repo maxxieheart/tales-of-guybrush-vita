@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 OUT=AgentFind local s='' local k=0 for _,a in ipairs(SceneGetAgents('adv_ocean_demo.scene') or {}) do if not AgentIsHidden(a) then s=s..AgentGetName(a)..' ' if #s>220 then k=k+1 OUT('VA '..k..' '..s) s='' end end end k=k+1 OUT('VA '..k..' '..s..' END')
+9100 ThreadStart(EngineQuit)

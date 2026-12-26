@@ -1,0 +1,8 @@
+# LeChuck's head and left wrist in the monkey close-up (real 4120): a probe agent attached to each
+# bone. The port draws his hat in front of the camera there (port frame ~1770, same camera and root).
+offscreen
+1200 ThreadStart(Game_New)
+4100 local L=AgentFind('LeChuckDemon') local a=AgentCreate('probe_head','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,L,'head',false) local b=AgentCreate('probe_wrist','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(b,L,'wrist_L',false) AgentFind('LH made '..tostring(a)..' '..tostring(b))
+4121 local h=AgentGetWorldPos(AgentFind('probe_head')) local w=AgentGetWorldPos(AgentFind('probe_wrist')) local c=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) local r=AgentGetWorldPos(AgentFind('LeChuckDemon')) AgentFind('LH '..string.format('head %.2f %.2f %.2f wrist %.2f %.2f %.2f cam %.2f %.2f %.2f root %.2f %.2f %.2f',h.x,h.y,h.z,w.x,w.y,w.z,c.x,c.y,c.z,r.x,r.y,r.z))
+4130 AgentFind('LH 4130 end')
+4135 ThreadStart(EngineQuit)

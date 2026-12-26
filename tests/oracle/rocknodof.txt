@@ -1,0 +1,8 @@
+# Is the rock island's haze the depth of field? A screenshot, then the camera's depth of field off.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9110
+9120 PropertySet(AgentGetProperties('cam_nav_wobbleAnimation'),'Depth Of Field Enabled',false) AgentFind('ND 9120 off')
+shot 9150
+9160 AgentFind('ND 9160 end')
+9200 ThreadStart(EngineQuit)

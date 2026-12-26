@@ -1,0 +1,6 @@
+# The view camera of Finale.lua (loaded at 1200) at 4795 and 5995: name, position, forward, field of view (port: render_shot TOMI_CAM_LOG=1 -x "1200:LoadScript('Finale.lua')")
+offscreen
+1200 LoadScript('Finale.lua')
+4795 local c=SceneGetCamera(Game_GetScene()) local p=AgentGetWorldPos(c) local f=AgentGetForwardVec(c) AgentFind(string.format('CM %s %.2f %.2f %.2f f %.2f %.2f %.2f fov %s',AgentGetName(c),p.x,p.y,p.z,f.x,f.y,f.z,tostring(PropertyGet(AgentGetProperties(c),'Field of View'))))
+5995 local c=SceneGetCamera(Game_GetScene()) local p=AgentGetWorldPos(c) local f=AgentGetForwardVec(c) AgentFind(string.format('CM %s %.2f %.2f %.2f f %.2f %.2f %.2f fov %s',AgentGetName(c),p.x,p.y,p.z,f.x,f.y,f.z,tostring(PropertyGet(AgentGetProperties(c),'Field of View'))))
+6000 AgentFind('CM done')

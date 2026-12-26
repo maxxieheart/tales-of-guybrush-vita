@@ -1,0 +1,18 @@
+# cam_nav_dockFollow (NavCam mode 8, eDynamicConversationCamera: reference agent cam_nav_dock, distance 5, target Guybrush's LookHere + (0 -0.05 0.25), dampen 4): pushed as the view camera on the dock, Guybrush placed at four spots, the camera's place and forward 4 s after each (the port left it fixed: after the talk with Winslow the camera did not follow him)
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Dock')
+3990 function TomiP(n) local a=AgentFind(n) if not a then return ' '..n..' none' end local p=AgentGetWorldPos(a) return string.format(' %s %.3f %.3f %.3f',n,p.x,p.y,p.z) end
+3991 function TomiF(n) local a=AgentFind(n) local f=AgentGetForwardVec(a) return string.format(' fwd %.3f %.3f %.3f',f.x,f.y,f.z) end
+3992 function TomiQ(tag) local c=SceneGetCamera(Game_GetScene()) AgentFind('DF '..tag..' view '..(c and AgentGetName(c) or 'nil')..TomiP('Guybrush')..TomiP('cam_nav_dockFollow')..TomiF('cam_nav_dockFollow')..TomiP('cam_nav_dock')..' mode '..tostring(Game_GetMode())) end
+4000 TomiQ('before')
+4010 CameraPush('cam_nav_dockFollow')
+4020 AgentSetWorldPos(AgentFind('Guybrush'),Vector(-19.21,0,-0.65))
+4260 TomiQ('A')
+4270 AgentSetWorldPos(AgentFind('Guybrush'),Vector(-17.9,0,-1.2))
+4510 TomiQ('B')
+4520 AgentSetWorldPos(AgentFind('Guybrush'),Vector(-16.0,0,-3.0))
+4760 TomiQ('C')
+4770 AgentSetWorldPos(AgentFind('Guybrush'),Vector(-20.5,0,1.5))
+5010 TomiQ('D')
+5020 AgentFind('DF end')

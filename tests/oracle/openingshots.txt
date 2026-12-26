@@ -1,0 +1,6 @@
+# Two opening frames camera-matched to the port (RECON: real 3749 = port 1650, deck by the cabin door; real 4449 = port 1960, Elaine): to check the point lights' picking (distance less radius, 0x5f0f90)
+offscreen
+1200 ThreadStart(Game_New)
+shot 3750
+shot 4450
+4460 AgentFind('OS done')

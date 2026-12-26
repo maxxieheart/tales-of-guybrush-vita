@@ -1,0 +1,7 @@
+# the camera-held rain (fx_rain_parent, fx_sphererain1) against the camera on the deck: world positions, rotations, scale
+offscreen
+1200 ThreadStart(Game_New)
+8680 for _,n in ipairs({'cam_nav_wobbleAnimation','fx_rain_parent','fx_sphererain1','fx_sphererain4'}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) AgentFind(string.format('RP %s %.3f %.3f %.3f rot %.1f %.1f %.1f',n,p.x,p.y,p.z,r.x,r.y,r.z)) end
+8681 local a=AgentFind('fx_sphererain1') local p=AgentGetPos(a) AgentFind(string.format('RP local %.3f %.3f %.3f scale %s',p.x,p.y,p.z,tostring(AgentGetScale and AgentGetScale(a))))
+8690 AgentFind('RP end')
+8700 ThreadStart(EngineQuit)

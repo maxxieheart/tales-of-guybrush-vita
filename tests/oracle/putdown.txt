@@ -1,0 +1,86 @@
+# real shots with the opening clock around 76-84 s ('put down the monkey' line; port 2600-2850)
+offscreen
+1200 ThreadStart(Game_New)
+4900 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4900 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4900
+4910 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4910 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4910
+4920 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4920 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4920
+4930 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4930 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4930
+4940 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4940 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4940
+4950 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4950 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4950
+4960 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4960 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4960
+4970 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4970 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4970
+4980 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4980 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4980
+4990 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 4990 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 4990
+5000 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5000 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5000
+5010 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5010 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5010
+5020 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5020 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5020
+5030 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5030 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5030
+5040 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5040 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5040
+5050 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5050 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5050
+5060 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5060 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5060
+5070 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5070 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5070
+5080 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5080 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5080
+5090 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5090 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5090
+5100 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5100 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5100
+5110 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5110 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5110
+5120 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5120 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5120
+5130 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5130 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5130
+5140 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5140 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5140
+5150 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5150 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5150
+5160 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5160 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5160
+5170 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5170 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5170
+5180 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5180 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5180
+5190 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5190 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5190
+5200 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5200 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5200
+5210 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5210 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5210
+5220 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5220 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5220
+5230 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5230 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5230
+5240 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5240 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5240
+5250 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5250 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5250
+5260 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5260 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5260
+5270 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5270 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5270
+5280 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5280 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5280
+5290 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5290 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5290
+5300 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local k=SceneGetCamera('adv_ocean_demo') AgentFind('PD 5300 '..string.format('%.3f ',c and ControllerGetTime(c) or -1)..(k and AgentGetName(k) or '-'))
+shot 5300
+5305 ThreadStart(EngineQuit)

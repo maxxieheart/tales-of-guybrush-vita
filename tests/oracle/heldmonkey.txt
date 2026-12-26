@@ -1,0 +1,31 @@
+# LeChuck holding MonkeyA after the close-up (port 2370-2880): real frames to compare the monkey's pose (the port hangs it stiffly at his side).
+offscreen
+1200 ThreadStart(Game_New)
+shot 4600
+shot 4640
+shot 4680
+shot 4720
+shot 4760
+shot 4800
+shot 4840
+shot 4880
+shot 4920
+shot 4960
+shot 5000
+shot 5040
+shot 5080
+shot 5120
+shot 5160
+shot 5200
+shot 5240
+shot 5280
+shot 5320
+shot 5360
+shot 5400
+shot 5440
+shot 5480
+shot 5520
+shot 5560
+shot 5600
+5601 AgentFind('HM end')
+5605 ThreadStart(EngineQuit)

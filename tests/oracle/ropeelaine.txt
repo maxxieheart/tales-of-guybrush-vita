@@ -1,0 +1,8 @@
+# Elaine's rope (report: "the rope goes through elaine thighs"): the Elaine conversation started on the deck at 8700, shots at 8760, 8820, 8900, 9000 (port: render_shot -f 4360 / 4420 / 4500 / 4600 with Dialog_Run at 4300)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Dialog_Run('demo_guybrush_elaine.dlg','Elaine') end)
+shot 8760
+shot 8820
+shot 8900
+shot 9000

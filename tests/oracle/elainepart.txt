@@ -1,0 +1,31 @@
+# The opening's Elaine part (real 4150-4650; port ~1800-2250): camera positions every 25 frames and
+# shots, to line the two up by camera and compare the shots (an over-the-shoulder view at port 2100).
+offscreen
+1200 ThreadStart(Game_New)
+4150 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4150 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4175 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4175 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4200 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4200 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4225 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4225 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4250 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4250 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4275 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4275 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4300 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4300 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4325 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4325 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4350 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4350 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4375 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4375 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4400 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4400 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4425 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4425 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4450 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4450 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4475 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4475 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4500 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4500 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4525 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4525 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4550 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4550 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4575 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4575 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4600 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4600 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4625 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4625 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+4650 local p=AgentGetWorldPos(SceneGetCamera('adv_ocean_demo.scene')) AgentFind('EC 4650 '..string.format('%.2f %.2f %.2f',p.x,p.y,p.z))
+shot 4400
+shot 4450
+shot 4500
+shot 4550
+4660 AgentFind('EC 4660 end')
+4665 ThreadStart(EngineQuit)

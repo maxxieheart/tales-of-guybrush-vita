@@ -1,0 +1,9 @@
+# Beach arrival 13-23 s: Marshall's root and left heel (probes) - the port draws his legs in front of the camera at 15.5-20 s (his idle at his node), the real game shows none: where is his skeleton?
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Beach')
+1401 function TomiMk() local L=AgentFind('Marshall') local sc=AgentGetScene(L) local a=AgentCreate('pr_mroot','dummy',nil,nil,sc,true) AgentAttachToNode(a,L,'root',false) local b=AgentCreate('pr_mheel','dummy',nil,nil,sc,true) AgentAttachToNode(b,L,'heel_L',false) end
+1402 function TomiP(n) local p=AgentGetWorldPos(AgentFind(n)) return string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end
+1403 function TomiT() local made=false while true do local c=ControllerFind('env_flotsamtownbeach_cs_welcometoflotsam_e1_4.chore') local t=c and ControllerGetTime(c) or -1 if t>12 and not made then made=true TomiMk() end if made and t>13 and GetFrameNumber()%15==0 then AgentFind(string.format('MB %.3f',t)..' root'..TomiP('pr_mroot')..' heel'..TomiP('pr_mheel')) end if t>23 then break end Yield() end end
+1410 ThreadStart(TomiT)
+4000 AgentFind('MB end')

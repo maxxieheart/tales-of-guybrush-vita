@@ -1,0 +1,8 @@
+# The Telltale card's green glow (real ~2880; the port draws the glow layer, ui_titlecard_logoGlow
+# - an additive quad with the logo texture and a Symbol->Symbol texture map the port ignores - as
+# a white wash): the real draws of the two-triangle quads, their blend, textures and constants.
+offscreen
+1200 ThreadStart(Game_New)
+trace 2879 2
+2885 AgentFind('LT end')
+2890 ThreadStart(EngineQuit)

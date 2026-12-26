@@ -1,0 +1,12 @@
+# Haze vs distance: the rock island parked (rotation 0) along one line of sight at 60 / 120 / 200 m.
+offscreen
+1200 ThreadStart(Game_New)
+9000 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') if c then ControllerKill(c) end PropertySet(AgentGetProperties('obj_islandRockOfGelato'),'Walk Animation - Idle',nil) AgentFind('RD 9000 stopped')
+9010 local r=AgentFind('obj_islandRockOfGelato') AgentSetPos(r,Vector(-47.71,-3.30,-21.82)) AgentSetRot(r,Vector(0,0,0)) AgentFind('RD 9010 at 60')
+shot 9030
+9050 local r=AgentFind('obj_islandRockOfGelato') AgentSetPos(r,Vector(-103.24,-3.30,-43.18)) AgentSetRot(r,Vector(0,0,0)) AgentFind('RD 9050 at 120')
+shot 9070
+9090 local r=AgentFind('obj_islandRockOfGelato') AgentSetPos(r,Vector(-177.27,-3.30,-71.67)) AgentSetRot(r,Vector(0,0,0)) AgentFind('RD 9090 at 200')
+shot 9110
+9130 AgentFind('RD 9130 end')
+9170 ThreadStart(EngineQuit)

@@ -1,0 +1,7 @@
+# The opening's "I'm on it! One LeChuck-defeating Cursed Cutlass of Kaflu, coming up!" close-up (port frame 3600, real ~6089 by the offset 2489): Guybrush's pose, to check the held finished poses (mixer.cpp)
+offscreen
+1200 ThreadStart(Game_New)
+shot 6050
+shot 6089
+shot 6130
+6140 AgentFind('H3 end')

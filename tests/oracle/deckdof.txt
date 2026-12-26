@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 FRAME=9000 OUT=AgentFind local c=AgentGetCamera(AgentFind('Guybrush')) local p=AgentGetProperties(c) OUT(string.format('DF %d %s en %s near %s far %s fon %s fof %s',FRAME,AgentGetName(c),tostring(PropertyGet(p,'Depth Of Field Enabled')),tostring(PropertyGet(p,'Depth Of Field - Near')),tostring(PropertyGet(p,'Depth Of Field - Far')),tostring(PropertyGet(p,'Depth Of Field Fall Off - Near')),tostring(PropertyGet(p,'Depth Of Field Fall Off - Far'))))
+9100 ThreadStart(EngineQuit)

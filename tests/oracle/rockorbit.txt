@@ -1,0 +1,8 @@
+# The rock island in its orbit (~175 m): a picture, then the four island lights off.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9119
+9120 for _,n in ipairs({'light_islandDirectional','light_islandFill','light_islandKey','light_islandFill2'}) do PropertySet(AgentGetProperties(n),'Light Intensity',0) end AgentFind('RO 9120 off')
+shot 9122
+9130 AgentFind('RO 9130 end')
+9170 ThreadStart(EngineQuit)

@@ -1,0 +1,9 @@
+# The end cut-scene's close shots after the strike (port 4850 / 5000 = real ~9450 / 9600 (the real game runs ~200 frames behind the port here), cs_demoEnd started at 8700): shots, and where cam_cutsceneChore and LeChuckDemon are (the port's camera stands 0.9 m in front of LeChuck, inside him)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+shot 9450
+shot 9600
+9450 local c=AgentFind('cam_cutsceneChore') local p=AgentGetWorldPos(c) local l=AgentGetWorldPos(AgentFind('LeChuckDemon')) local f=AgentGetForwardVec(c) AgentFind(string.format('DE2 9450 cam %.2f %.2f %.2f fwd %.2f %.2f %.2f lc %.2f %.2f %.2f',p.x,p.y,p.z,f.x,f.y,f.z,l.x,l.y,l.z))
+9600 local c=AgentFind('cam_cutsceneChore') local p=AgentGetWorldPos(c) local l=AgentGetWorldPos(AgentFind('LeChuckDemon')) local f=AgentGetForwardVec(c) AgentFind(string.format('DE2 9600 cam %.2f %.2f %.2f fwd %.2f %.2f %.2f lc %.2f %.2f %.2f',p.x,p.y,p.z,f.x,f.y,f.z,l.x,l.y,l.z))
+9610 AgentFind('DE2 end')

@@ -1,0 +1,6 @@
+# LeChuckDemon's idle clock (adv_demo_lechuckvoodoomonkeysfaceguybrush, which also moves the FrontLeft wobble camera) at 8700
+offscreen
+1200 ThreadStart(Game_New)
+8700 local c=ControllerFind('adv_demo_lechuckvoodoomonkeysfaceguybrush.chore') AgentFind('IT '..tostring(c and ControllerGetTime(c)))
+8710 AgentFind('IT end')
+8720 ThreadStart(EngineQuit)

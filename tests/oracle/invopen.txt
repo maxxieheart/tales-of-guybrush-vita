@@ -1,0 +1,10 @@
+# the open inventory on the deck: ThreadStart(Inventory_Open) at 8700, shots after; is ui_inventory 'hidden' (SceneIsHidden) while it is drawn?
+offscreen
+1200 ThreadStart(Game_New)
+8690 local s=SceneFind('ui_inventory') AgentFind('IV before hidden '..tostring(SceneIsHidden(s)))
+8700 ThreadStart(Inventory_Open)
+shot 8760
+8761 local s=SceneFind('ui_inventory') AgentFind('IV open hidden '..tostring(SceneIsHidden(s))..' ui_main '..tostring(SceneIsHidden(SceneFind('ui_main')))..' ui_dialog '..tostring(SceneIsHidden(SceneFind('ui_dialog'))))
+shot 8820
+8830 AgentFind('IV end')
+8840 ThreadStart(EngineQuit)

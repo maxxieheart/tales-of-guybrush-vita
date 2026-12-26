@@ -1,0 +1,12 @@
+# The deck after the opening, Guybrush in control and standing: the view camera (name, place, forward) and the always-active nav cams it hangs from, with shots - a nav cam with dampen 0 now moves at once (dock follow camera fix); the port's deck view changed with it at gate frames 4000 / 4600
+offscreen
+1200 ThreadStart(Game_New)
+7990 function TomiP(a) local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a,true) return string.format(' %s %.3f %.3f %.3f fwd %.3f %.3f %.3f',AgentGetName(a),p.x,p.y,p.z,f.x,f.y,f.z) end
+7991 function TomiQ(tag) local c=SceneGetCamera(Game_GetScene()) local s='DK '..tag..' mode '..tostring(Game_GetMode()) if c then s=s..TomiP(c) local pa=AgentGetParent(c) while pa do s=s..' <'..TomiP(pa) pa=AgentGetParent(pa) end end AgentFind(s..' |'..TomiP(AgentFind('Guybrush'))) end
+8000 TomiQ('a')
+shot 8001
+8400 TomiQ('b')
+shot 8401
+8690 TomiQ('c')
+shot 8691
+8700 AgentFind('DK end')

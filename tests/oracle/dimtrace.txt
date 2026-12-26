@@ -1,0 +1,7 @@
+# The hotspot dim's mask: every draw of a dimmed deck frame (Game_OnButtonDimmerPress at 8700, traced at 8760) - the selectable agents' parts drawn into the glow picture (colour writes alpha only): the alpha they write, the blur passes, fx_dimselection's constants
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Game_OnButtonDimmerPress, {type=0})
+trace 8760 2 186
+shot 8760
+8770 AgentFind('DT end')

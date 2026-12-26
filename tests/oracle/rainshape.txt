@@ -1,0 +1,9 @@
+# The real game's rain spheres at 45 s: scale, world position / rotation; the rain parent.
+offscreen
+1200 ThreadStart(Game_New)
+3900 local a=AgentFind("fx_sphererain1") local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local pr=AgentGetProperties(a) AgentFind(string.format("RS fx_sphererain1 scale %s pos %.1f %.1f %.1f rot %.1f %.1f %.1f",tostring(PropertyGet(pr,"Render Global Scale")),p.x,p.y,p.z,r.x,r.y,r.z))
+3900 local a=AgentFind("fx_sphererain2") local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local pr=AgentGetProperties(a) AgentFind(string.format("RS fx_sphererain2 scale %s pos %.1f %.1f %.1f rot %.1f %.1f %.1f",tostring(PropertyGet(pr,"Render Global Scale")),p.x,p.y,p.z,r.x,r.y,r.z))
+3900 local a=AgentFind("fx_sphererain3") local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local pr=AgentGetProperties(a) AgentFind(string.format("RS fx_sphererain3 scale %s pos %.1f %.1f %.1f rot %.1f %.1f %.1f",tostring(PropertyGet(pr,"Render Global Scale")),p.x,p.y,p.z,r.x,r.y,r.z))
+3900 local a=AgentFind("fx_rain_parent") local p=AgentGetWorldPos(a) local r=AgentGetWorldRot(a) local pr=AgentGetProperties(a) AgentFind(string.format("RS fx_rain_parent scale %s pos %.1f %.1f %.1f rot %.1f %.1f %.1f",tostring(PropertyGet(pr,"Render Global Scale")),p.x,p.y,p.z,r.x,r.y,r.z))
+3900 local c=SceneGetCamera("adv_ocean_demo") local p=AgentGetWorldPos(c) AgentFind(string.format("RS camera %s pos %.1f %.1f %.1f",AgentGetName(c),p.x,p.y,p.z))
+4000 ThreadStart(EngineQuit)

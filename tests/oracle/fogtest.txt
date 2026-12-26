@@ -1,0 +1,7 @@
+offscreen
+1200 ThreadStart(Game_New)
+shot 9000
+9010 local p=AgentGetProperties('light_fog') PropertySet(p,'Light Color',Color(1,0,0,1)) AgentFind('FT 9010 set')
+shot 9040
+9050 AgentFind('FT 9050 done')
+9100 ThreadStart(EngineQuit)

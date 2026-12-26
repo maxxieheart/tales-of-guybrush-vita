@@ -1,0 +1,5 @@
+# 'Idle Scale Range' (WalkAnimator::SetIdleAnimation: the idle plays at a random speed within it) of the opening's characters
+offscreen
+1200 ThreadStart(Game_New)
+4000 local s='' for _,n in ipairs({'MonkeyC','MonkeyA','LeChuckDemon','Guybrush','Elaine'}) do local a=AgentFind(n) local v=a and PropertyGet(AgentGetProperties(a),'Idle Scale Range') local d='' if type(v)=='table' then for k,x in pairs(v) do d=d..tostring(k)..':'..tostring(x)..';' end else d=tostring(v) end s=s..' '..n..'='..d end AgentFind('IS'..s)
+4005 ThreadStart(EngineQuit)

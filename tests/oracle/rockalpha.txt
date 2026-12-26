@@ -1,0 +1,7 @@
+offscreen
+1200 ThreadStart(Game_New)
+3000 FRAME=3000 OUT=AgentFind local p=AgentGetProperties('obj_islandRockOfGelato') local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') OUT(string.format('RA %d alpha %s idle %s scale %s',FRAME,tostring(PropertyGet(p,'Render Constant Alpha')),c and string.format('%.2f',ControllerGetTime(c)) or '-',tostring(PropertyGet(p,'Render Global Scale'))))
+6000 FRAME=6000 OUT=AgentFind local p=AgentGetProperties('obj_islandRockOfGelato') local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') OUT(string.format('RA %d alpha %s idle %s scale %s',FRAME,tostring(PropertyGet(p,'Render Constant Alpha')),c and string.format('%.2f',ControllerGetTime(c)) or '-',tostring(PropertyGet(p,'Render Global Scale'))))
+9000 FRAME=9000 OUT=AgentFind local p=AgentGetProperties('obj_islandRockOfGelato') local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') OUT(string.format('RA %d alpha %s idle %s scale %s',FRAME,tostring(PropertyGet(p,'Render Constant Alpha')),c and string.format('%.2f',ControllerGetTime(c)) or '-',tostring(PropertyGet(p,'Render Global Scale'))))
+9119 FRAME=9119 OUT=AgentFind local p=AgentGetProperties('obj_islandRockOfGelato') local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') OUT(string.format('RA %d alpha %s idle %s scale %s',FRAME,tostring(PropertyGet(p,'Render Constant Alpha')),c and string.format('%.2f',ControllerGetTime(c)) or '-',tostring(PropertyGet(p,'Render Global Scale'))))
+9200 ThreadStart(EngineQuit)

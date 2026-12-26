@@ -1,0 +1,385 @@
+diff --git a/source/custom_shaders.c b/source/custom_shaders.c
+index e5b3d82..7ec8380 100644
+--- a/source/custom_shaders.c
++++ b/source/custom_shaders.c
+@@ -24,6 +24,8 @@
+ #define _GNU_SOURCE
+ #include <string.h>
+ #include "shared.h"
++#include "tomi_prof.h"
++#include "tomi_prof.h"
+ #include "utils/glsl_utils.h"
+ #include "utils/shacccg_paramquery.h"
+ #if defined(HAVE_SHADER_CACHE) || defined(HAVE_TEX_CACHE)
+@@ -609,6 +611,23 @@ void unserialize_shader(void *in, size_t sz, shader *s, GLboolean load_bindings)
+ 	}
+ }
+ 
++#ifdef HAVE_SHADER_CACHE
++/* tomi-vita: a cached shader too short to be one (an interrupted write) is removed and not loaded */
++static SceUID open_cached_shader(const char *fname) {
++	SceUID f = sceIoOpen(fname, SCE_O_RDONLY, 0777);
++	if (f < 0)
++		return f;
++	SceOff sz = sceIoLseek(f, 0, SCE_SEEK_END);
++	sceIoLseek(f, 0, SCE_SEEK_SET);
++	if (sz < 64) {
++		sceIoClose(f);
++		sceIoRemove(fname);
++		return -1;
++	}
++	return f;
++}
++#endif
++
+ #ifdef HAVE_SHADER_CACHE
+ #define vgl_compile_shader(shd, sv) compile_shader(shd, sv, fname)
+ static inline __attribute__((always_inline)) void compile_shader(shader *s, GLboolean save_bindings, const char *cache_fname) {
+@@ -657,11 +676,22 @@ static inline __attribute__((always_inline)) void compile_shader(shader *s, GLbo
+ #endif
+ 	shark_clear_output();
+ #ifdef HAVE_SHADER_CACHE
+-	SceUID f = sceIoOpen(cache_fname, SCE_O_CREAT | SCE_O_WRONLY | SCE_O_TRUNC, 0777);
++	/* tomi-vita: written whole under a temporary name, then renamed - a start stopped mid-write left an
++	   empty shader file that the next start loaded and crashed on (Vita3K, 2026-12-21) */
++	char tmp_fname[512];
++	snprintf(tmp_fname, sizeof(tmp_fname), "%s.tmp", cache_fname);
++	SceUID f = sceIoOpen(tmp_fname, SCE_O_CREAT | SCE_O_WRONLY | SCE_O_TRUNC, 0777);
+ 	size_t sz;
+ 	void *buf = serialize_shader(NULL, &sz, s, save_bindings);
+-	sceIoWrite(f, buf, sz);
+-	sceIoClose(f);
++	int wrote = f >= 0 ? sceIoWrite(f, buf, sz) : -1;
++	if (f >= 0)
++		sceIoClose(f);
++	if (wrote == (int)sz) {
++		sceIoRemove(cache_fname);
++		sceIoRename(tmp_fname, cache_fname);
++	} else {
++		sceIoRemove(tmp_fname);
++	}
+ 	vgl_free(buf);
+ #endif
+ }
+@@ -1152,6 +1182,7 @@ GLboolean _glDrawElements_CustomShadersIMPL(uint16_t *idx_buf, GLsizei count, ui
+ 
+ 	// Check if a blend info rebuild is required and upload fragment program
+ 	setup_frag_program();
++	TOMI_MARK(TP_FRAG)
+ 
+ 	// Uploading fragment textures on relative texture units
+ 	for (int i = 0; i < p->max_frag_texunit_idx; i++) {
+@@ -1238,6 +1269,7 @@ GLboolean _glDrawElements_CustomShadersIMPL(uint16_t *idx_buf, GLsizei count, ui
+ #endif
+ 	}
+ 
++	TOMI_MARK(TP_TEX)
+ 	// Aligning attributes
+ 	SceGxmVertexAttribute *attributes;
+ 	SceGxmVertexStream *streams;
+@@ -1384,12 +1416,19 @@ GLboolean _glDrawElements_CustomShadersIMPL(uint16_t *idx_buf, GLsizei count, ui
+ 	}
+ #endif
+ 
++	TOMI_MARK(TP_ATTR)
+ 	// Uploading new vertex program
+ 	patch_vertex_program(p->vshader->id, attributes, p->attr_num, streams, p->attr_num, &p->vprog);
+ 	sceGxmSetVertexProgram(gxm_context, p->vprog);
++	TOMI_MARK(TP_VPROG)
+ 
+ 	// Uploading both fragment and vertex uniforms data
++	if (vgl_tomi_prof) {
++		if (p->vert_uniforms && dirty_shader_vert_unifs) { vgl_tomi_t[TP_VBYTES] += p->vshader->unif_buf_size; vgl_tomi_t[TP_VUPLOADS]++; }
++		if (p->frag_uniforms && dirty_shader_frag_unifs) vgl_tomi_t[TP_FBYTES] += p->fshader->unif_buf_size;
++	}
+ 	upload_uniforms();
++	TOMI_MARK(TP_UNIF)
+ 
+ 	// Uploading vertex streams
+ 	for (int i = 0; i < p->attr_num; i++) {
+@@ -1417,6 +1456,7 @@ GLboolean _glDrawElements_CustomShadersIMPL(uint16_t *idx_buf, GLsizei count, ui
+ 			}
+ 		}
+ 	}
++	TOMI_MARK(TP_STREAM)
+ #ifdef HAVE_PROFILING
+ 	shaders_draw_profiler_cnt += sceKernelGetProcessTimeLow() - draw_start;
+ 	shaders_draw_cnt++;
+@@ -1749,7 +1789,7 @@ void glCompileShader(GLuint handle) {
+ 	uint64_t hash = XXH3_64bits(s->source, s->size);
+ 	uint8_t subdir_hash = hash >> 56;
+ 	sprintf(fname, "%s/%s/%02X/%llX.gxp", vgl_shader_cache_path, s->type == GL_VERTEX_SHADER ? "v" : "f", subdir_hash, hash);
+-	SceUID f = sceIoOpen(fname, SCE_O_RDONLY, 0777);
++	SceUID f = open_cached_shader(fname);
+ 	if (f >= 0) {
+ 		vgl_free(s->source);
+ 		s->source = NULL;
+@@ -2129,7 +2169,7 @@ void glLinkProgram(GLuint progr) {
+ 			uint64_t hash = XXH3_64bits(p->vshader->source, p->vshader->size);
+ 			uint8_t subdir_hash = hash >> 56;
+ 			sprintf(vert_fname, "%s/v/%02X/%llX.gxp", vgl_shader_cache_path, subdir_hash, hash);
+-			SceUID f = sceIoOpen(vert_fname, SCE_O_RDONLY, 0777);
++			SceUID f = open_cached_shader(vert_fname);
+ 			if (f >= 0) {
+ 				size_t sz = sceIoLseek(f, 0, SCE_SEEK_END);
+ 				sceIoLseek(f, 0, SCE_SEEK_SET);
+@@ -2144,7 +2184,7 @@ void glLinkProgram(GLuint progr) {
+ 			uint64_t hash = XXH3_64bits(p->fshader->source, p->fshader->size);
+ 			uint8_t subdir_hash = hash >> 56;
+ 			sprintf(frag_fname, "%s/f/%02X/%llX.gxp", vgl_shader_cache_path, subdir_hash, hash);
+-			SceUID f = sceIoOpen(frag_fname, SCE_O_RDONLY, 0777);
++			SceUID f = open_cached_shader(frag_fname);
+ 			if (f >= 0) {
+ 				size_t sz = sceIoLseek(f, 0, SCE_SEEK_END);
+ 				sceIoLseek(f, 0, SCE_SEEK_SET);
+@@ -3628,3 +3668,29 @@ void vglShaderGxpBinary(GLsizei count, const GLuint *handles, const void *binary
+ 	sceGxmShaderPatcherRegisterProgram(gxm_shader_patcher, s->prog, &s->id);
+ 	s->unif_buf_size = sceGxmProgramGetDefaultUniformBufferSize(s->prog);
+ }
++
++/* tomi-vita: a linked program's compiled shaders, their patcher ids, and the vertex register of each
++ * attribute location (glBindAttribLocation), for direct sceGxm draws (source/tomi_hooks.c) */
++GLboolean vglTomiProgramInfo(GLuint prog, const SceGxmProgram **vgxp, const SceGxmProgram **fgxp,
++                             SceGxmShaderPatcherId *vid, SceGxmShaderPatcherId *fid) {
++	if (prog == 0 || prog > MAX_CUSTOM_PROGRAMS)
++		return GL_FALSE;
++	program *p = &progs[prog - 1];
++	if (!p->vshader || !p->fshader || !p->vshader->prog || !p->fshader->prog)
++		return GL_FALSE;
++	*vgxp = p->vshader->prog;
++	*fgxp = p->fshader->prog;
++	*vid = p->vshader->id;
++	*fid = p->fshader->id;
++	return GL_TRUE;
++}
++
++int vglTomiAttribReg(GLuint prog, GLuint index) {
++	if (prog == 0 || prog > MAX_CUSTOM_PROGRAMS || index >= VERTEX_ATTRIBS_NUM)
++		return -1;
++	program *p = &progs[prog - 1];
++	for (int i = 0; i < (int)p->attr_num; i++)
++		if (p->attr_map[i] == index)
++			return p->attr[index].regIndex;
++	return -1;
++}
+diff --git a/source/draw.c b/source/draw.c
+index e9e6c8c..7be3ba1 100644
+--- a/source/draw.c
++++ b/source/draw.c
+@@ -21,6 +21,7 @@
+  * Implementation for draw call functions
+  */
+ #include "shared.h"
++#include "tomi_prof.h"
+ #include "vitaGL.h"
+ 
+ GLboolean prim_is_non_native = GL_FALSE; // Flag for when a primitive not supported natively by sceGxm is used
+@@ -450,9 +451,11 @@ void glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, G
+ 	}
+ #endif
+ 
++	uint32_t tomi_t0 = vgl_tomi_prof ? sceKernelGetProcessTimeLow() : 0;
+ 	SceGxmPrimitiveType gxm_p;
+ 	gl_primitive_to_gxm(mode, gxm_p, count);
+ 	scene_reset();
++	TOMI_START()
+ 	GLboolean is_draw_legal = GL_TRUE;
+ 
+ 	vbo *gpu_buf = (vbo *)cur_vao->index_array_unit;
+@@ -480,6 +483,8 @@ void glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, G
+ 		}
+ 	}
+ 	restore_polygon_mode(gxm_p);
++	TOMI_MARK(TP_DRAW)
++	if (vgl_tomi_prof) { vgl_tomi_t[TP_WHOLE] += sceKernelGetProcessTimeLow() - tomi_t0; vgl_tomi_t[TP_COUNT]++; }
+ }
+ 
+ void glDrawRangeElementsBaseVertex(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, void *gl_indices, GLint baseVertex) {
+diff --git a/source/tomi_hooks.c b/source/tomi_hooks.c
+new file mode 100644
+index 0000000..d7a6534
+--- /dev/null
++++ b/source/tomi_hooks.c
+@@ -0,0 +1,131 @@
++/* tomi-vita: hooks for drawing with sceGxm directly beside vitaGL (the scene renderer's own path for
++ * its many plain draws; vitaGL keeps everything else). Not part of upstream vitaGL. */
++#include "shared.h"
++
++SceGxmContext *vglTomiContext(void) { return gxm_context; }
++SceGxmShaderPatcher *vglTomiPatcher(void) { return gxm_shader_patcher; }
++SceGxmMultisampleMode vglTomiMsaa(void) { return msaa_mode; }
++
++/* a GL buffer's GPU-mapped data (glGenBuffers names are vbo pointers) */
++void *vglTomiBufferPtr(GLuint buffer) {
++	vbo *b = (vbo *)buffer;
++	if (!b)
++		return NULL;
++	b->last_frame = vgl_framecount;
++	return b->ptr;
++}
++
++/* a GL texture's sceGxm descriptor */
++SceGxmTexture *vglTomiTexture(GLuint tex) {
++	if (tex == 0 || tex >= TEXTURES_NUM)
++		return NULL;
++	texture *t = &texture_slots[tex];
++	t->last_frame = vgl_framecount;
++	return &t->gxm_tex;
++}
++
++/* the memory of a DXT picture (dxt 1, 3 or 5; w and h powers of two) for all its levels at once, `size` bytes, set up as
++ * glCompressedTexImage2D does it; the caller writes the levels, one after another in the chip's own order
++ * (src/platform/dxt_store.h). glCompressedTexImage2D asks for the memory again for every level, copies what is there each time
++ * it moves, and has the graphics chip put each level in order. NULL: not done (no memory, no such texture) */
++void *vglTomiTextureMemory(GLuint tex, int dxt, int w, int h, int levels, uint32_t size) {
++	if (tex == 0 || tex >= TEXTURES_NUM || levels < 1 || !size)
++		return NULL;
++	texture *t = &texture_slots[tex];
++	const SceGxmTextureFormat format = dxt == 1 ? SCE_GXM_TEXTURE_FORMAT_UBC1_ABGR
++		: dxt == 3 ? SCE_GXM_TEXTURE_FORMAT_UBC2_ABGR : SCE_GXM_TEXTURE_FORMAT_UBC3_ABGR;
++	void *data = gpu_alloc_mapped_for_gpu(size);
++	if (!data)
++		return NULL;
++	if (t->status == TEX_VALID)
++		gpu_free_texture_data(t);
++	t->format = format;
++	t->mip_count = levels;
++	vglInitSwizzledTexture(&t->gxm_tex, data, format, w, h, t->use_mips ? levels : 0);
++	t->palette_data = NULL;
++	t->status = TEX_VALID;
++	t->data = data;
++#ifndef TEXTURES_SPEEDHACK
++	t->last_frame = OBJ_NOT_USED;
++#endif
++	vglSetTexUMode(&t->gxm_tex, t->u_mode);
++	vglSetTexVMode(&t->gxm_tex, t->v_mode);
++	vglSetTexMinFilter(&t->gxm_tex, t->min_filter);
++	vglSetTexMagFilter(&t->gxm_tex, t->mag_filter);
++	vglSetTexMipFilter(&t->gxm_tex, t->mip_filter);
++	vglSetTexLodBias(&t->gxm_tex, t->lod_bias);
++	vglSetTexMipmapCount(&t->gxm_tex, t->use_mips ? levels : 1);
++	return data;
++}
++
++/* copies for pictures that the graphics chip refused (gpu_utils.c): how many, and its last answer */
++static int refused, refused_answer;
++int vglTomiTransfer(int result) {
++	if (result < 0) {
++		refused++;
++		refused_answer = result;
++	}
++	return result;
++}
++int vglTomiRefused(int *answer) {
++	if (answer)
++		*answer = refused_answer;
++	return refused;
++}
++
++/* the number the chip writes at the end of each scene (scene_end, query_fence): waits until it is the last scene's, looking
++ * every 0.1 ms, at most limit_us */
++static GLboolean wait_fence(uint32_t limit_us) {
++	const uint32_t start = sceKernelGetProcessTimeLow();
++	while ((int32_t)(*query_fence.address - query_fence.value) < 0) {
++		if (sceKernelGetProcessTimeLow() - start > limit_us)
++			return GL_FALSE;
++		sceKernelDelayThread(100);
++	}
++	return GL_TRUE;
++}
++
++/* glFinish without sceGxmFinish. That one sleeps until the chip's next signal, and now and then the signal does not reach it:
++ * it wakes half a second later, by what looks like its time limit (the Vita's logs of 2026-12-21 to 23: seven frames of 494 to
++ * 524 ms in the wait and nothing else, with nothing new on the screen). Looking at the number cannot miss anything.
++ * FALSE: the number did not come within limit_us, and sceGxmFinish was asked after all. */
++GLboolean vglTomiFinish(uint32_t limit_us) {
++	GLboolean done = wait_fence(limit_us);
++	dirty_framebuffer = GL_TRUE;
++	scene_reset();	// (ends a scene that is still open, as glFinish does)
++	if (done)
++		done = wait_fence(limit_us);
++	if (!done)
++		sceGxmFinish(gxm_context);
++	return done;
++}
++
++/* before direct draws: vitaGL's scene (the display or the bound framebuffer) started if it was not;
++ * returns whether the target is a float one (HALF4 output) */
++GLboolean vglTomiBegin(void) {
++	scene_reset();
++	return is_fbo_float;
++}
++
++/* after direct draws: vitaGL's depth / cull state set again, its uniforms sent again at its next draw */
++void vglTomiEnd(void) {
++	change_depth_func();
++	change_depth_write((depth_mask_state && depth_test_state) ? SCE_GXM_DEPTH_WRITE_ENABLED : SCE_GXM_DEPTH_WRITE_DISABLED);
++	change_cull_mode();
++	dirty_shader_vert_unifs = GL_TRUE;
++	dirty_shader_frag_unifs = GL_TRUE;
++}
++
++#include "tomi_prof.h"
++int vgl_tomi_prof = 0;
++uint32_t vgl_tomi_t[TP_NUM];
++uint32_t vgl_tomi_last;
++
++/* the draw timers on or off; vglTomiProfileTake copies them out (TP_NUM values) and starts again */
++void vglTomiProfile(int on) { vgl_tomi_prof = on; }
++void vglTomiProfileTake(uint32_t *out) {
++	for (int i = 0; i < TP_NUM; i++) {
++		out[i] = vgl_tomi_t[i];
++		vgl_tomi_t[i] = 0;
++	}
++}
+diff --git a/source/tomi_prof.h b/source/tomi_prof.h
+new file mode 100644
+index 0000000..638c1d8
+--- /dev/null
++++ b/source/tomi_prof.h
+@@ -0,0 +1,14 @@
++/* tomi-vita: timers inside vitaGL's draw (glDrawRangeElements with a custom program), on only while the
++ * game asks (vglTomiProfile): where its time goes per draw. Not part of upstream vitaGL. */
++#ifndef TOMI_PROF_H
++#define TOMI_PROF_H
++#include <stdint.h>
++#include <psp2/kernel/processmgr.h>
++enum { TP_WHOLE, TP_FRAG, TP_TEX, TP_ATTR, TP_VPROG, TP_UNIF, TP_STREAM, TP_DRAW, TP_VBYTES, TP_FBYTES, TP_COUNT, TP_VUPLOADS, TP_NUM };
++extern int vgl_tomi_prof;
++extern uint32_t vgl_tomi_t[TP_NUM];
++extern uint32_t vgl_tomi_last;
++#define TOMI_START() if (vgl_tomi_prof) { vgl_tomi_last = sceKernelGetProcessTimeLow(); }
++#define TOMI_MARK(k) if (vgl_tomi_prof) { uint32_t _n = sceKernelGetProcessTimeLow(); vgl_tomi_t[k] += _n - vgl_tomi_last; vgl_tomi_last = _n; }
++#define TOMI_ADD(k, v) if (vgl_tomi_prof) { vgl_tomi_t[k] += (v); }
++#endif
+diff --git a/source/utils/gpu_utils.c b/source/utils/gpu_utils.c
+index 4464db5..5ac1c6b 100644
+--- a/source/utils/gpu_utils.c
++++ b/source/utils/gpu_utils.c
+@@ -25,6 +25,11 @@
+ 
+ #include "texture_swizzler.h"
+ 
++/* tomi-vita: copies the graphics chip refuses are counted (tomi_hooks.c vglTomiRefused) */
++int vglTomiTransfer(int result);
++#define sceGxmTransferCopy(...) vglTomiTransfer(sceGxmTransferCopy(__VA_ARGS__))
++#define sceGxmTransferDownscale(...) vglTomiTransfer(sceGxmTransferDownscale(__VA_ARGS__))
++
+ #ifdef HAVE_TEX_CACHE
+ #define XXH_STATIC_LINKING_ONLY
+ #define XXH_NAMESPACE VITAGL_
+diff --git a/source/vgl.c b/source/vgl.c
+index 014e790..97b1f2e 100644
+--- a/source/vgl.c
++++ b/source/vgl.c
+@@ -130,6 +130,10 @@ static uint8_t *circular_data_pool_limit;
+ #endif
+ uint32_t circular_data_pool_size = CIRCULAR_POOL_SIZE_DEF;
+ uint8_t *vgl_reserve_data_pool(uint32_t size) {
++	/* tomi-vita: every piece starts at a multiple of 16. A picture's data goes to the graphics chip from here, and
++	 * sceGxmTransferCopy refuses DXT3 / DXT5 data (units of 16 bytes) that does not start at one; nobody looked at its
++	 * answer, and the picture's memory kept what had been there. A DXT1 picture with a 4 x 4 level is 8 bytes over. */
++	size = VGL_ALIGN(size, 16);
+ #ifndef CIRCULAR_POOL_SPEEDHACK
+ 	uint8_t *res = circular_data_pool_ptr[vgl_circular_idx];
+ 	circular_data_pool_ptr[vgl_circular_idx] += size;

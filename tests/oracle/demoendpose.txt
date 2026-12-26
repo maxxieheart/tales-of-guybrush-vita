@@ -1,0 +1,9 @@
+# LeChuckDemon's pose in the end cut-scene at chore time ~18.7 s (real 9810; cs_demoEnd from 8700): probes on his head, neck, spine and root bones (the port's camera there is inside his beard; the real shows his face)
+offscreen
+1200 ThreadStart(Game_New)
+8690 local E=AgentFind('LeChuckDemon') for i,b in ipairs({'head','neck','spine2','root','pelvis'}) do local a=AgentCreate('probe_lc'..i,'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,E,b,false) end
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+9330 local s='' for i=1,5 do local p=AgentGetWorldPos(AgentFind('probe_lc'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end AgentFind('LP 9330'..s)
+9810 local s='' for i=1,5 do local p=AgentGetWorldPos(AgentFind('probe_lc'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end AgentFind('LP 9810'..s)
+10050 local s='' for i=1,5 do local p=AgentGetWorldPos(AgentFind('probe_lc'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end AgentFind('LP 10050'..s)
+10060 AgentFind('LP end')

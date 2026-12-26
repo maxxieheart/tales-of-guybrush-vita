@@ -1,0 +1,6 @@
+# Guybrush's node in the end cut-scene, every 15 frames from 14 s (the held grab and the moments it changes: 15.6-16.6, 25.6, 31.6-32.1, 51.6, 58.1 s)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+8710 ThreadStart(function() while true do local c=ControllerFind('demo_cs_demoend_e1_35.chore') if c and ControllerGetTime(c)>14 and GetFrameNumber()%15==0 then local c=ControllerFind('demo_cs_demoend_e1_35.chore') local g=AgentGetWorldPos(AgentFind('Guybrush')) AgentFind(string.format('GW %d %.3f %.3f %.3f %.3f',GetFrameNumber(),c and ControllerGetTime(c) or -1,g.x,g.y,g.z)) end if c and ControllerGetTime(c)>60 then break end Yield() end end)
+13000 AgentFind('GW end')

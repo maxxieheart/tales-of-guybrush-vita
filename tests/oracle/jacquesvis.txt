@@ -1,0 +1,19 @@
+# Jacques 76-97 s of the opening: hidden?, parent, position (port: hidden 88.8-93.3 s on the railing; real at LeChuck's left wrist 88-92.5 s). Thread defined after NewGame resets the globals (repeated).
+offscreen
+1200 ThreadStart(Game_New)
+1262 function TomiQ(o) local a=AgentFind('Jacques') local p=AgentGetWorldPos(a) local q=AgentGetParent(a) AgentFind(string.format('JV %.2f hidden %s parent %s pos %.3f %.3f %.3f',o,tostring(AgentIsHidden(a)),q and AgentGetName(q) or '-',p.x,p.y,p.z)) end
+1263 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=76 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>97 then break end Yield() end end
+1264 ThreadStart(TomiT)
+1400 function TomiQ(o) local a=AgentFind('Jacques') local p=AgentGetWorldPos(a) local q=AgentGetParent(a) AgentFind(string.format('JV %.2f hidden %s parent %s pos %.3f %.3f %.3f',o,tostring(AgentIsHidden(a)),q and AgentGetName(q) or '-',p.x,p.y,p.z)) end
+1401 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=76 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>97 then break end Yield() end end
+1402 ThreadStart(TomiT)
+1550 function TomiQ(o) local a=AgentFind('Jacques') local p=AgentGetWorldPos(a) local q=AgentGetParent(a) AgentFind(string.format('JV %.2f hidden %s parent %s pos %.3f %.3f %.3f',o,tostring(AgentIsHidden(a)),q and AgentGetName(q) or '-',p.x,p.y,p.z)) end
+1551 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=76 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>97 then break end Yield() end end
+1552 ThreadStart(TomiT)
+1700 function TomiQ(o) local a=AgentFind('Jacques') local p=AgentGetWorldPos(a) local q=AgentGetParent(a) AgentFind(string.format('JV %.2f hidden %s parent %s pos %.3f %.3f %.3f',o,tostring(AgentIsHidden(a)),q and AgentGetName(q) or '-',p.x,p.y,p.z)) end
+1701 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=76 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>97 then break end Yield() end end
+1702 ThreadStart(TomiT)
+2000 function TomiQ(o) local a=AgentFind('Jacques') local p=AgentGetWorldPos(a) local q=AgentGetParent(a) AgentFind(string.format('JV %.2f hidden %s parent %s pos %.3f %.3f %.3f',o,tostring(AgentIsHidden(a)),q and AgentGetName(q) or '-',p.x,p.y,p.z)) end
+2001 function TomiT() if (TomiAlive or -10)>=GetFrameNumber()-3 then return end local Q=TomiQ local c=nil while not c do TomiAlive=GetFrameNumber() c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end local nx=76 while true do TomiAlive=GetFrameNumber() local o=ControllerGetTime(c) if o>=nx then Q(o) nx=nx+0.5 end if o>97 then break end Yield() end end
+2002 ThreadStart(TomiT)
+7000 ThreadStart(EngineQuit)

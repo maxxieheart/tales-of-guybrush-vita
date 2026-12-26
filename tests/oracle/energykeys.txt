@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local ps=AgentGetProperties('fx_energyLeChuckA') local t={} for _,k in ipairs(PropertyKeys(ps) or {}) do local v=PropertyGet(ps,k) if type(v)~='table' and type(v)~='userdata' then t[#t+1]=SymbolToString(k)..'='..tostring(v) end end AgentFind('PK '..table.concat(t,' | '))
+9100 ThreadStart(EngineQuit)

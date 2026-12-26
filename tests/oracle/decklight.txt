@@ -1,0 +1,58 @@
+# Deck lighting after the opening: 20 shots, each with the time since the opening ended (set by a thread) and the camera position
+offscreen
+1200 ThreadStart(Game_New)
+1262 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+1263 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+1400 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+1401 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+1550 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+1551 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+1700 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+1701 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+2000 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+2001 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+3000 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+3001 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+5000 function TomiE() local c=nil while not c do c=ControllerFind('demo_cs_demoopening_e1_25.chore') Yield() end while ControllerIsPlaying(c) do Yield() end TomiT0=GetTotalTime() end
+5001 if not TomiStarted then TomiStarted=true ThreadStart(TomiE) end
+8350 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8350 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8350
+8405 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8405 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8405
+8460 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8460 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8460
+8515 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8515 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8515
+8570 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8570 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8570
+8625 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8625 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8625
+8680 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8680 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8680
+8735 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8735 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8735
+8790 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8790 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8790
+8845 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8845 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8845
+8900 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8900 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8900
+8955 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 8955 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 8955
+9010 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9010 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9010
+9065 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9065 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9065
+9120 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9120 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9120
+9175 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9175 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9175
+9230 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9230 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9230
+9285 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9285 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9285
+9340 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9340 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9340
+9395 local k=SceneGetCamera('adv_ocean_demo') local p=AgentGetWorldPos(k) AgentFind(string.format('DL 9395 %.3f %s %.3f %.3f %.3f',TomiT0 and GetTotalTime()-TomiT0 or -1,AgentGetName(k),p.x,p.y,p.z))
+shot 9395
+9460 ThreadStart(EngineQuit)

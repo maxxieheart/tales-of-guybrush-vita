@@ -1,0 +1,8 @@
+# hold chore vs opening clock at the monkey shots
+offscreen
+1200 ThreadStart(Game_New)
+3750 local s='' for _,n in ipairs({'adv_demo_monkeysinhold.chore','demo_cs_demoopening_e1_25.chore'}) do local c=ControllerFind(n) s=s..' '..(c and string.format('%.2f',ControllerGetTime(c)) or '-') end AgentFind('HO 3750'..s)
+4119 local s='' for _,n in ipairs({'adv_demo_monkeysinhold.chore','demo_cs_demoopening_e1_25.chore'}) do local c=ControllerFind(n) s=s..' '..(c and string.format('%.2f',ControllerGetTime(c)) or '-') end AgentFind('HO 4119'..s)
+4619 local s='' for _,n in ipairs({'adv_demo_monkeysinhold.chore','demo_cs_demoopening_e1_25.chore'}) do local c=ControllerFind(n) s=s..' '..(c and string.format('%.2f',ControllerGetTime(c)) or '-') end AgentFind('HO 4619'..s)
+5180 local s='' for _,n in ipairs({'adv_demo_monkeysinhold.chore','demo_cs_demoopening_e1_25.chore'}) do local c=ControllerFind(n) s=s..' '..(c and string.format('%.2f',ControllerGetTime(c)) or '-') end AgentFind('HO 5180'..s)
+5200 ThreadStart(EngineQuit)

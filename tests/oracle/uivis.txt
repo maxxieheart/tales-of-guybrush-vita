@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 OUT=AgentFind local s='' local k=0 for _,sn in ipairs({'ui_main.scene','ui_inventory.scene','inventory.scene','ui_overlay.scene'}) do for _,a in ipairs(SceneGetAgents(sn) or {}) do if not AgentIsHidden(a) then s=s..AgentGetName(a)..' ' if #s>220 then k=k+1 OUT('UV '..k..' '..s) s='' end end end end k=k+1 OUT('UV '..k..' '..s..' END')
+shot 9010
+9100 ThreadStart(EngineQuit)

@@ -1,0 +1,10 @@
+# Ask the real game where the opening's characters stand and face: positions and forward
+# vectors go into the log as the text argument of a harmless AgentFind("FACING ...") call.
+# New Game at 1200; then 40, 63, 87 and 110 s after it (60 frames a second).
+offscreen
+1200 ThreadStart(Game_New)
+3600 local n={"Elaine","Guybrush","LeChuckDemon","MonkeyA"} for i=1,4 do local a=AgentFind(n[i]) if a then local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) AgentFind(string.format("FACING %s pos %.3f %.3f %.3f fwd %.3f %.3f %.3f",n[i],p.x,p.y,p.z,f.x,f.y,f.z)) end end
+4980 local n={"Elaine","Guybrush","LeChuckDemon","MonkeyA"} for i=1,4 do local a=AgentFind(n[i]) if a then local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) AgentFind(string.format("FACING %s pos %.3f %.3f %.3f fwd %.3f %.3f %.3f",n[i],p.x,p.y,p.z,f.x,f.y,f.z)) end end
+6420 local n={"Elaine","Guybrush","LeChuckDemon","MonkeyA"} for i=1,4 do local a=AgentFind(n[i]) if a then local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) AgentFind(string.format("FACING %s pos %.3f %.3f %.3f fwd %.3f %.3f %.3f",n[i],p.x,p.y,p.z,f.x,f.y,f.z)) end end
+7800 local n={"Elaine","Guybrush","LeChuckDemon","MonkeyA"} for i=1,4 do local a=AgentFind(n[i]) if a then local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) AgentFind(string.format("FACING %s pos %.3f %.3f %.3f fwd %.3f %.3f %.3f",n[i],p.x,p.y,p.z,f.x,f.y,f.z)) end end
+8400 ThreadStart(EngineQuit)

@@ -1,0 +1,29 @@
+# The end cut-scene after Guybrush strikes LeChuck, side by side (after the held-pose and camera fixes): shots every ~3 s with the chore's time
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+8879 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 8880 %.3f',c and ControllerGetTime(c) or -1))
+shot 8880
+9057 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9058 %.3f',c and ControllerGetTime(c) or -1))
+shot 9058
+9234 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9235 %.3f',c and ControllerGetTime(c) or -1))
+shot 9235
+9412 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9413 %.3f',c and ControllerGetTime(c) or -1))
+shot 9413
+9590 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9591 %.3f',c and ControllerGetTime(c) or -1))
+shot 9591
+9769 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9770 %.3f',c and ControllerGetTime(c) or -1))
+shot 9770
+9947 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 9948 %.3f',c and ControllerGetTime(c) or -1))
+shot 9948
+10115 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 10116 %.3f',c and ControllerGetTime(c) or -1))
+shot 10116
+10293 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 10294 %.3f',c and ControllerGetTime(c) or -1))
+shot 10294
+10473 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 10474 %.3f',c and ControllerGetTime(c) or -1))
+shot 10474
+10653 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 10654 %.3f',c and ControllerGetTime(c) or -1))
+shot 10654
+10833 local c=ControllerFind('demo_cs_demoend_e1_35.chore') AgentFind(string.format('ES 10834 %.3f',c and ControllerGetTime(c) or -1))
+shot 10834
+11000 AgentFind('ES end')

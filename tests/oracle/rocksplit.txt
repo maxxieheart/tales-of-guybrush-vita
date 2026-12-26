@@ -1,0 +1,9 @@
+# The rock island's light, split: rock parked at (-30, -3.3, -15), rotation 0; then the four island lights off.
+offscreen
+1200 ThreadStart(Game_New)
+9000 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') if c then ControllerKill(c) end local r=AgentFind('obj_islandRockOfGelato') PropertySet(AgentGetProperties(r),'Walk Animation - Idle',nil) AgentSetPos(r,Vector(-30,-3.3,-15)) AgentSetRot(r,Vector(0,0,0)) AgentFind('RS 9000 parked')
+shot 9020
+9030 for _,n in ipairs({'light_islandDirectional','light_islandFill','light_islandKey','light_islandFill2'}) do PropertySet(AgentGetProperties(n),'Light Intensity',0) end AgentFind('RS 9030 off')
+shot 9050
+9060 AgentFind('RS 9060 end')
+9100 ThreadStart(EngineQuit)

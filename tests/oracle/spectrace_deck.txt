@@ -1,0 +1,7 @@
+# Specular: every draw of a deck frame in free play (which pixel shader each part uses - spc / scm variants?) and its picture
+offscreen
+1200 ThreadStart(Game_New)
+trace 8700
+shot 8700
+8710 AgentFind('ST deck done')
+8715 ThreadStart(EngineQuit)

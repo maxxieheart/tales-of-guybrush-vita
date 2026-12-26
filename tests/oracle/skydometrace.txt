@@ -1,0 +1,7 @@
+# The sky dome's draw in the "Deep in the Caribbean" shot (real 3600; camera 285 m from the domes'
+# centre, outside their 249 m): its transform, to see whether the dome is drawn around the camera.
+offscreen
+1200 ThreadStart(Game_New)
+trace 3601 55 347 98 100
+3610 AgentFind('SDT 3610 end')
+3650 ThreadStart(EngineQuit)

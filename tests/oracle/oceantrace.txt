@@ -1,0 +1,6 @@
+# The finale's sea plane obj_oceanMonkey (2 parts of 55 triangles): its draws at 4800 - shaders, constants (lights), textures (Finale.lua at 1200)
+offscreen
+1200 LoadScript('Finale.lua')
+trace 4800 55
+shot 4800
+4810 AgentFind('OT done')

@@ -1,0 +1,10 @@
+# The end cut-scene's 12 lights keyed by the night / dawn / day chores (colour, intensity) at chore times 84 - 105 s
+offscreen
+1200 ThreadStart(Game_New)
+1300 LP={"light_ShipAKey","light_ShipAFill","light_ShipADirectional ","light_guybrush_key","light_guybrush_fill_A","light_guybrush_fill_B","light_ocean_amb","light_cloudsAmbientSunset","light_ocean_transition","light_cloudsAmbientStars","light_ShipANightLightSails","light_ShipANightLightBaked"} LT={84,87,89,92,95,100,105}
+1301 function LPr(t,out) for _,n in ipairs(LP) do local a=AgentFind(n) if a then local c=AgentGetProperty(a,"Light Color") local i=AgentGetProperty(a,"Light Intensity") out(string.format("LV %.0f %s %.3f %.3f %.3f i %.3f",t,n,c and c.r or -1,c and c.g or -1,c and c.b or -1,i or -1)) end end end
+1302 function LPw(out) local k=1 while k<=#LT do local c=ControllerFind("demo_cs_demoend_e1_35.chore") local t=c and ControllerGetTime(c) or -1 if t>=LT[k] then LPr(LT[k],out) k=k+1 end Yield() end end
+8700 ThreadStart(Game_RunSceneDialog,'cs_demoEnd')
+8705 ThreadStart(LPw,AgentFind)
+16700 AgentFind('LV end')
+16710 ThreadStart(EngineQuit)

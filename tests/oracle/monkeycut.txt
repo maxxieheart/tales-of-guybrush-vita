@@ -1,0 +1,10 @@
+# The first frames of the monkey close-up (real ~4080-4110): does the real game show LeChuck's hat
+# in front of the camera there? (The port, after the per-controller mix, at its cut's start.)
+offscreen
+1200 ThreadStart(Game_New)
+shot 4080
+shot 4090
+shot 4100
+shot 4110
+4111 AgentFind('MC 4111 end')
+4115 ThreadStart(EngineQuit)

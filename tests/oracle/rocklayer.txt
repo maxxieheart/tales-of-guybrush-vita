@@ -1,0 +1,8 @@
+# Is something drawn over the rock island? A screenshot, then the rock in render layer 1000.
+offscreen
+1200 ThreadStart(Game_New)
+shot 9110
+9120 PropertySet(AgentGetProperties('obj_islandRockOfGelato'),'Render Layer',1000) AgentFind('RL 9120 layer')
+shot 9150
+9160 AgentFind('RL 9160 end')
+9200 ThreadStart(EngineQuit)

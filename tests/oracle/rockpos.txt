@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9119 FRAME=9119 OUT=AgentFind local r=AgentGetWorldPos(AgentFind('obj_islandRockOfGelato')) local f=AgentGetForwardVec(AgentFind('obj_islandRockOfGelato')) local c=AgentGetWorldPos(AgentGetCamera(AgentFind('Guybrush'))) local t=ControllerGetTime(ControllerFind('adv_demo_islandrockofgelato_idle.chore')) OUT(string.format('RP %d rock %.1f %.1f %.1f fwd %.2f %.2f cam %.2f %.2f %.2f idle %.2f',FRAME,r.x,r.y,r.z,f.x,f.z,c.x,c.y,c.z,t))
+9200 ThreadStart(EngineQuit)

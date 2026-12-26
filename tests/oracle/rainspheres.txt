@@ -1,0 +1,5 @@
+# fx_sphererain1-6 at opening ~25 s: hidden? visible key? (the real game draws 3 rain spheres there, the port 5)
+offscreen
+1200 ThreadStart(Game_New)
+2700 local s='' for i=1,6 do local a=AgentFind('fx_sphererain'..i) if a then local p=AgentGetProperties(a) s=s..string.format(' %d hid=%s vis=%s alpha=%s',i,tostring(AgentIsHidden(a)),tostring(PropertyGet(p,'Runtime: Visible')),tostring(PropertyGet(p,'Render Global Alpha Multiply'))) else s=s..' '..i..' none' end end AgentFind('RS'..s)
+2710 ThreadStart(EngineQuit)

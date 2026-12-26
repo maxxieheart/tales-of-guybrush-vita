@@ -1,0 +1,10 @@
+# The deck with LeChuck's voodoo swirl (the player's first control, cam_nav_wobbleAnimation from ~8000 in swirlprobe.txt): six shots to compare the swirl's spread in the sky with the port's
+offscreen
+1200 ThreadStart(Game_New)
+shot 8800
+shot 9000
+shot 9200
+shot 9400
+shot 9600
+shot 9800
+9900 ThreadStart(EngineQuit)

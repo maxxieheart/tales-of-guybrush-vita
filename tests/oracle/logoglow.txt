@@ -1,0 +1,17 @@
+# The logo cards' glow and the rain as the camera rises (port 565/1090 logos turn bright white, 1290-1320 thick white rain): the real game's frames (real ~ 1240 + 2 x (port - 331)).
+offscreen
+1200 ThreadStart(Game_New)
+shot 1680
+shot 1713
+shot 1760
+shot 1830
+shot 2740
+shot 2773
+shot 2820
+shot 2880
+shot 3170
+shot 3200
+shot 3240
+shot 3300
+3301 AgentFind('LG end')
+3305 ThreadStart(EngineQuit)

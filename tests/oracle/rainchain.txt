@@ -1,0 +1,7 @@
+# the camera chain on the deck (cam_nav_wobblePosition > obj_dummy_cam_nav_wobbleAnimation > cam_nav_wobbleAnimation > fx_rain_parent): local and world positions; the camera-held rain sits ~0.12 m off the camera
+offscreen
+1200 ThreadStart(Game_New)
+9000 for _,n in ipairs({'cam_nav_wobblePosition','obj_dummy_cam_nav_wobbleAnimation','cam_nav_wobbleAnimation','fx_rain_parent'}) do local a=AgentFind(n) local p=AgentGetWorldPos(a) local l=AgentGetPos(a) AgentFind(string.format('CH %s w %.3f %.3f %.3f l %.3f %.3f %.3f',n,p.x,p.y,p.z,l.x,l.y,l.z)) end
+9001 local a=AgentFind('cam_nav_wobbleAnimation') local n=AgentGetProperties(a) AgentFind(string.format('CH attachnode %s',tostring(PropertyGet(n,'Attach Node') or AgentGetAttachNode and AgentGetAttachNode(a))))
+9010 AgentFind("CH end")
+9020 ThreadStart(EngineQuit)

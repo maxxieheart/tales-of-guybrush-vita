@@ -1,0 +1,5 @@
+# The deck's glow balls (fx_infectedhand_sphere.d3dmesh, dome part: 72 triangles, camera facing): their draws at 8680 - the world-view-projection's first column tells which way the PC's facing turns them (camera rotation x half a turn about y, 0x7617f0) against the port's
+offscreen
+1200 ThreadStart(Game_New)
+trace 8680 72
+8690 AgentFind('GB end')

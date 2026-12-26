@@ -1,0 +1,6 @@
+offscreen
+300 FRAME=300 OUT=AgentFind local t={} for _,n in ipairs({'ui_inventory_cursor','ui_inventory_fadeOutBlocker','inventory.scene'}) do local a=AgentFind(n) if a then local p=AgentGetProperties(a) t[#t+1]=n..' hid '..tostring(AgentIsHidden(a))..' rv '..tostring(PropertyGet(p,'Runtime: Visible'))..' sv '..tostring(PropertyGet(p,'Scene: Start Visibility')) end end OUT('IH '..FRAME..' '..table.concat(t,' | '))
+1200 ThreadStart(Game_New)
+1300 FRAME=1300 OUT=AgentFind local t={} for _,n in ipairs({'ui_inventory_cursor','ui_inventory_fadeOutBlocker','inventory.scene'}) do local a=AgentFind(n) if a then local p=AgentGetProperties(a) t[#t+1]=n..' hid '..tostring(AgentIsHidden(a))..' rv '..tostring(PropertyGet(p,'Runtime: Visible'))..' sv '..tostring(PropertyGet(p,'Scene: Start Visibility')) end end OUT('IH '..FRAME..' '..table.concat(t,' | '))
+9000 FRAME=9000 OUT=AgentFind local t={} for _,n in ipairs({'ui_inventory_cursor','ui_inventory_fadeOutBlocker','inventory.scene'}) do local a=AgentFind(n) if a then local p=AgentGetProperties(a) t[#t+1]=n..' hid '..tostring(AgentIsHidden(a))..' rv '..tostring(PropertyGet(p,'Runtime: Visible'))..' sv '..tostring(PropertyGet(p,'Scene: Start Visibility')) end end OUT('IH '..FRAME..' '..table.concat(t,' | '))
+9100 ThreadStart(EngineQuit)

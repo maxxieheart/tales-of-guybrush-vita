@@ -1,0 +1,7 @@
+# Specular: every draw of a Flotsam beach frame (Beach.lua loaded at 1200) - which parts use the specular shader variants - and its picture
+offscreen
+1200 LoadScript('Beach.lua')
+trace 4800
+shot 4800
+4810 AgentFind('ST beach done')
+4815 ThreadStart(EngineQuit)

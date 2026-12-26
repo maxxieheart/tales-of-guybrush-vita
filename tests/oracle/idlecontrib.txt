@@ -1,0 +1,9 @@
+# The contribution of LeChuck's style idle and of the hold-monkey chore during the opening's monkey
+# close-up (real 4120): the original ranks each chore resource by its own priority (the idle's
+# devilish animation 5 above holdmonkey 1), so the idle must be faded for LeChuck to face Elaine.
+offscreen
+1200 ThreadStart(Game_New)
+3000 local s='' for _,n in ipairs({'sk14_idle_lechuckdemondevilish','sk14_idle_lechuckdemondevilish.chore','sk14_idle_lechuckdemon','sk14_idle_holdmonkey','sk14_idle_holdmonkey.chore','demo_cs_demoopening_e1_25','sk14_idle_leChuckDemonDevilish.anm','sk14_idle_holdMonkey.anm'}) do local c=ControllerFind(n) s=s..' | '..n..' '..(c and string.format('w %.3f t %.2f',ControllerGetContribution(c),ControllerGetTime(c)) or 'none') end AgentFind('IC'..s)
+4121 local s='' for _,n in ipairs({'sk14_idle_lechuckdemondevilish','sk14_idle_lechuckdemondevilish.chore','sk14_idle_lechuckdemon','sk14_idle_holdmonkey','sk14_idle_holdmonkey.chore','demo_cs_demoopening_e1_25','sk14_idle_leChuckDemonDevilish.anm','sk14_idle_holdMonkey.anm'}) do local c=ControllerFind(n) s=s..' | '..n..' '..(c and string.format('w %.3f t %.2f',ControllerGetContribution(c),ControllerGetTime(c)) or 'none') end AgentFind('IC'..s)
+4130 AgentFind('IC 4130 end')
+4135 ThreadStart(EngineQuit)

@@ -1,0 +1,9 @@
+# The end cut-scene's "inside LeChuck" camera (chore time ~18.7 s and ~22.9 s = real frames 9810 / 10050, cs_demoEnd from 8700): shots, and the camera's field of view and clip planes, the view camera's name, LeChuckDemon's visibility
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+shot 9810
+shot 10050
+9810 local c=AgentFind('cam_cutsceneChore') local p=AgentGetProperties(c) local v=SceneGetCamera('adv_ocean_demo.scene') AgentFind(string.format('DE3 9810 fov %s near %s far %s view %s demon %s', tostring(PropertyGet(p,'Field of View')), tostring(PropertyGet(p,'Clip Plane - Near')), tostring(PropertyGet(p,'Clip Plane - Far')), tostring(v and AgentGetName(v)), tostring(AgentIsHidden(AgentFind('LeChuckDemon')))))
+10050 local c=AgentFind('cam_cutsceneChore') local p=AgentGetProperties(c) local v=SceneGetCamera('adv_ocean_demo.scene') AgentFind(string.format('DE3 10050 fov %s near %s far %s view %s demon %s', tostring(PropertyGet(p,'Field of View')), tostring(PropertyGet(p,'Clip Plane - Near')), tostring(PropertyGet(p,'Clip Plane - Far')), tostring(v and AgentGetName(v)), tostring(AgentIsHidden(AgentFind('LeChuckDemon')))))
+10060 AgentFind('DE3 end')

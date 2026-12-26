@@ -1,0 +1,6 @@
+# Winslow in the finale (Finale.lua loaded at 1200): his world position and forward axis at 4795 and 5995 (port: same via print)
+offscreen
+1200 LoadScript('Finale.lua')
+4795 local a=AgentFind('Winslow') local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) local q=AgentGetParent(a) AgentFind(string.format('WS %.3f %.3f %.3f f %.2f %.2f %.2f parent %s',p.x,p.y,p.z,f.x,f.y,f.z,q and AgentGetName(q) or '-'))
+5995 local a=AgentFind('Winslow') local p=AgentGetWorldPos(a) local f=AgentGetForwardVec(a) AgentFind(string.format('WS %.3f %.3f %.3f f %.2f %.2f %.2f',p.x,p.y,p.z,f.x,f.y,f.z))
+6000 AgentFind('WS done')

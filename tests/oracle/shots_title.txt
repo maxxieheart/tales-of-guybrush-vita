@@ -1,0 +1,11 @@
+# Real-game screenshots every 5 s from 30 to 60 s after New Game (frame 1200, 60 fps).
+offscreen
+1200 ThreadStart(Game_New)
+shot 3000
+shot 3300
+shot 3600
+shot 3900
+shot 4200
+shot 4500
+shot 4800
+5000 ThreadStart(EngineQuit)

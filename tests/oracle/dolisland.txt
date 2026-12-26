@@ -1,0 +1,4 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 OUT=AgentFind local t={} for _,n in ipairs({'light_islandDirectional','light_islandFill','light_islandKey','light_islandFill2'}) do local p=AgentGetProperties(n) t[#t+1]=n:sub(13)..' dol='..tostring(PropertyGet(p,'Dynamic on LightMap'))..' on='..tostring(PropertyGet(p,'Light Turned On'))..' wrap='..tostring(PropertyGet(p,'Light Wrap Around'))..' dim='..tostring(PropertyGet(p,'Light Dimmer')) end OUT('DL '..table.concat(t,' | '))
+9100 ThreadStart(EngineQuit)

@@ -1,0 +1,10 @@
+# the rock island's idle (adv_demo_islandrockofgelato_idle, 300 s orbit): its time and the rock's position at several frames from the start to the deck
+offscreen
+600 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') AgentFind(string.format('RK f600 t %s',tostring(c and ControllerGetTime(c))))
+1200 ThreadStart(Game_New)
+1190 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') AgentFind(string.format('RK f1190 t %s',tostring(c and ControllerGetTime(c))))
+1400 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') AgentFind(string.format('RK f1400 t %s',tostring(c and ControllerGetTime(c))))
+3000 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') local p=AgentGetWorldPos(AgentFind('obj_islandRockOfGelato')) AgentFind(string.format('RK f3000 t %s pos %.1f %.1f',tostring(c and ControllerGetTime(c)),p.x,p.z))
+8680 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') local p=AgentGetWorldPos(AgentFind('obj_islandRockOfGelato')) AgentFind(string.format('RK f8680 t %s pos %.1f %.1f',tostring(c and ControllerGetTime(c)),p.x,p.z))
+8690 AgentFind('RK end')
+8700 ThreadStart(EngineQuit)

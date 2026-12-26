@@ -1,0 +1,11 @@
+# Screenshots of the real game's opening at the moments the port's renders were taken:
+# port frame N (30 fps, New Game at 300) = real frame 1200 + 2 (N - 300). Shots go to tmp/oracle/shots.
+offscreen
+1200 ThreadStart(Game_New)
+shot 2200
+shot 3600
+shot 5000
+shot 6400
+shot 7800
+shot 9000
+9300 ThreadStart(EngineQuit)

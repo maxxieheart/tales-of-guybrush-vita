@@ -1,0 +1,7 @@
+# Beach HDR lightmaps and their specular: constants of chosen lightmapped draws (lgt_spc_vnd 427 492, bmp_lgt_spc_vnd 227 309, scm_lgt_spc_vnd 324 1163, lgt_vnd 25 44, scm_spc 444) and the lights
+offscreen
+1200 LoadScript('Beach.lua')
+trace 4800 427 492 227 309 324 1163 25 44 444
+shot 4800
+4810 AgentFind('ST beachconst done')
+4815 ThreadStart(EngineQuit)

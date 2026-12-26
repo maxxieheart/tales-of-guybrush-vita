@@ -1,0 +1,42 @@
+# The opening side by side (after the look-at / hold fixes): a shot every 240 frames (~4 s) of demo_cs_demoopening_e1_25, each with the chore's time
+offscreen
+1200 ThreadStart(Game_New)
+1499 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 1500 %.3f',c and ControllerGetTime(c) or -1))
+shot 1500
+1739 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 1740 %.3f',c and ControllerGetTime(c) or -1))
+shot 1740
+1979 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 1980 %.3f',c and ControllerGetTime(c) or -1))
+shot 1980
+2219 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 2220 %.3f',c and ControllerGetTime(c) or -1))
+shot 2220
+2459 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 2460 %.3f',c and ControllerGetTime(c) or -1))
+shot 2460
+2699 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 2700 %.3f',c and ControllerGetTime(c) or -1))
+shot 2700
+2939 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 2940 %.3f',c and ControllerGetTime(c) or -1))
+shot 2940
+3179 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 3180 %.3f',c and ControllerGetTime(c) or -1))
+shot 3180
+3419 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 3420 %.3f',c and ControllerGetTime(c) or -1))
+shot 3420
+3659 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 3660 %.3f',c and ControllerGetTime(c) or -1))
+shot 3660
+3899 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 3900 %.3f',c and ControllerGetTime(c) or -1))
+shot 3900
+4139 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 4140 %.3f',c and ControllerGetTime(c) or -1))
+shot 4140
+4379 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 4380 %.3f',c and ControllerGetTime(c) or -1))
+shot 4380
+4619 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 4620 %.3f',c and ControllerGetTime(c) or -1))
+shot 4620
+4859 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 4860 %.3f',c and ControllerGetTime(c) or -1))
+shot 4860
+5099 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 5100 %.3f',c and ControllerGetTime(c) or -1))
+shot 5100
+5339 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 5340 %.3f',c and ControllerGetTime(c) or -1))
+shot 5340
+5579 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 5580 %.3f',c and ControllerGetTime(c) or -1))
+shot 5580
+5819 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') AgentFind(string.format('OS 5820 %.3f',c and ControllerGetTime(c) or -1))
+shot 5820
+5830 AgentFind('OS end')

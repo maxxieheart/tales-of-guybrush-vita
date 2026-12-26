@@ -1,0 +1,7 @@
+# The end cut-scene at chore time ~18.7 s (real 9810; cs_demoEnd from 8700): Guybrush's head / root and LeChuckDemon's right wrist - is Guybrush held up in LeChuck's grip there (the port's shot shows his head at the left edge, the real one does not)?
+offscreen
+1200 ThreadStart(Game_New)
+8690 local G=AgentFind('Guybrush') local L=AgentFind('LeChuckDemon') for i,v in ipairs({{G,'head'},{G,'root'},{L,'wrist_R'},{L,'wrist_L'}}) do local a=AgentCreate('probe_g'..i,'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,v[1],v[2],false) end
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+9810 local s='' for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_g'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end local g=AgentGetWorldPos(AgentFind('Guybrush')) AgentFind('GH 9810'..s..string.format(' agent %.3f %.3f %.3f',g.x,g.y,g.z))
+9820 AgentFind('GH end')

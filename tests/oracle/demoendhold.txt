@@ -1,0 +1,10 @@
+# End cut-scene 23-63 s: LeChuckDemon's root and right wrist (probes) and Guybrush's node every 15 frames - where the held grab (sk14_lechuckswordingut_tograbguybrush) ends at its contribution's drop (24.18 s)
+offscreen
+1200 ThreadStart(Game_New)
+8690 function TomiMk() local L=AgentFind('LeChuckDemon') local sc=AgentGetScene(L) local a=AgentCreate('pr_lroot','dummy',nil,nil,sc,true) AgentAttachToNode(a,L,'root',false) local b=AgentCreate('pr_lwrist','dummy',nil,nil,sc,true) AgentAttachToNode(b,L,'wrist_R',false) end
+8691 function TomiP(n) local p=AgentGetWorldPos(AgentFind(n)) return string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end
+8692 function TomiQ(c) AgentFind(string.format('LR %d %.3f',GetFrameNumber(),ControllerGetTime(c))..' guy'..TomiP('Guybrush')..' root'..TomiP('pr_lroot')..' wrist'..TomiP('pr_lwrist')) end
+8693 function TomiT() local made=false while true do local c=ControllerFind('demo_cs_demoend_e1_35.chore') local t=c and ControllerGetTime(c) or -1 if t>22 and not made then made=true TomiMk() end if made and t>23 and GetFrameNumber()%15==0 then TomiQ(c) end if t>63 then break end Yield() end end
+8700 ThreadStart(function() Game_RunDialog('cs_demoEnd') end)
+8710 ThreadStart(TomiT)
+14000 AgentFind('LR end')

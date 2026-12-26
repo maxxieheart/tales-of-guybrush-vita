@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local s='' for _,c in ipairs({'A','B','C','D','E','F','G'}) do local p=AgentGetProperties('fx_voodooGlowBall'..c) s=s..string.format(' %s %.2f/%.2f',c,PropertyGet(p,'Render Global Scale') or -9,PropertyGet(p,'Render Constant Alpha') or -9) end AgentFind('GP'..s)
+9010 local s='' for _,c in ipairs({'A','B','C','D','E','F','G'}) do local p=AgentGetProperties('fx_voodooGlowBall'..c) s=s..string.format(' %s %.2f/%.2f',c,PropertyGet(p,'Render Global Scale') or -9,PropertyGet(p,'Render Constant Alpha') or -9) end AgentFind('GP'..s)
+9100 ThreadStart(EngineQuit)

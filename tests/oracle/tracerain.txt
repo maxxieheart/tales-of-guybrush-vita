@@ -1,0 +1,7 @@
+# Draw trace of one frame in the distant island shot (opening ~25 s): the rain spheres (3 draws of 696), and with "trace 2700 2" the vignette quads (op 3 = reverse subtract) with their constants
+offscreen
+1200 ThreadStart(Game_New)
+shot 2700
+trace 2700 2
+2710 AgentFind('TR end')
+2750 ThreadStart(EngineQuit)

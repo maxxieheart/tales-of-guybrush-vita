@@ -1,0 +1,11 @@
+# Which ambient / directional light the real game picks for the cabin door when a group has two of
+# each: light_ShipANightLightSails (ambient) x3, light_ShipANightLightDirectional x4 before the
+# "Behold" frame (real 3750), then the door's draw constants.
+offscreen
+1200 ThreadStart(Game_New)
+3700 PropertySet(AgentGetProperties('light_ShipANightLightSails'),'Light Dimmer',3) PropertySet(AgentGetProperties('light_ShipANightLightDirectional'),'Light Dimmer',4)
+3740 local p=AgentGetProperties('light_ShipANightLightSails') local q=AgentGetProperties('light_ShipANightLightDirectional') AgentFind(string.format('TD2 sails dim %s lm %s nightdir dim %s lm %s',tostring(PropertyGet(p,'Light Dimmer')),tostring(PropertyGet(p,'Dynamic on LightMap')),tostring(PropertyGet(q,'Light Dimmer')),tostring(PropertyGet(q,'Dynamic on LightMap'))))
+shot 3750
+trace 3750 289 320
+3760 AgentFind('TD2 3760 end')
+3800 ThreadStart(EngineQuit)

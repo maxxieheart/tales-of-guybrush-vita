@@ -1,0 +1,5 @@
+# each monkey's walk idle property in the real game
+offscreen
+1200 ThreadStart(Game_New)
+4600 local s='' for _,n in ipairs({'MonkeyA','MonkeyB','MonkeyC','MonkeyD','MonkeyE'}) do local a=AgentFind(n) local v=a and PropertyGet(AgentGetProperties(a),'Walk Animation - Idle') s=s..' '..n..'='..tostring(v) end AgentFind('WI'..s)
+4605 ThreadStart(EngineQuit)

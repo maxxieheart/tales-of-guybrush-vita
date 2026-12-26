@@ -1,0 +1,6 @@
+# deck frame after the opening (real ~8680): the rain spheres (696 triangles) - their texture with the mip levels the engine built (tex_<draw>_0_L<n>.bin)
+offscreen
+1200 ThreadStart(Game_New)
+trace 8680 696
+8690 AgentFind('TD end')
+8700 ThreadStart(EngineQuit)

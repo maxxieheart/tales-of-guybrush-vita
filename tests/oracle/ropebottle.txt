@@ -1,0 +1,11 @@
+# The pirate ship's rope after cs_breakBottle (on the Vita the rope went straight through her leg): the rope drops (obj_ropeShipPirate_drop.anm), then the Elaine conversation; rope and Elaine positions logged, shots of Elaine (port: render_shot -f 5800 with cs_breakBottle at 4300, Dialog_Run at 5600)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Game_RunSceneDialog,'cs_breakBottle')
+9990 TomiP=function(n) local p=AgentGetWorldPos(AgentFind(n)) AgentFind(string.format('TAG %s %.3f %.3f %.3f',n,p.x,p.y,p.z)) end
+9995 TomiP('obj_ropeShipPirate') TomiP('Elaine') AgentFind('TAG cam '..AgentGetName(SceneGetCamera('adv_ocean_demo')))
+shot 9998
+10000 ThreadStart(function() Dialog_Run('demo_guybrush_elaine.dlg','Elaine') end)
+shot 10200
+shot 10300
+10301 TomiP('obj_ropeShipPirate') TomiP('Elaine') AgentFind('TAG cam '..AgentGetName(SceneGetCamera('adv_ocean_demo')))

@@ -1,0 +1,10 @@
+# Ranking test (monkey close-up, real 4120): raise the plain body idle's controller
+# (sk14_idle_leChuckDemon.anm, resource priority 1, like sk14_idle_holdMonkey.anm) to 3 and see
+# whether LeChuck's head moves (unchanged: head -7.24 2.37 -7.09).
+offscreen
+1200 ThreadStart(Game_New)
+4090 local L=AgentFind('LeChuckDemon') local a=AgentCreate('probe_head','dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,L,'head',false)
+4100 local c=ControllerFind('sk14_idle_leChuckDemon.anm') ControllerSetPriority(c,3) AgentFind('IP set '..tostring(c))
+4121 local h=AgentGetWorldPos(AgentFind('probe_head')) AgentFind('IP head '..string.format('%.3f %.3f %.3f',h.x,h.y,h.z))
+4130 AgentFind('IP 4130 end')
+4135 ThreadStart(EngineQuit)

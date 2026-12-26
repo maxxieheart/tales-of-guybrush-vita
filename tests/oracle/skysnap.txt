@@ -1,0 +1,7 @@
+# The night sky (port frame 800 = real 2200): every draw traced, the final picture saved.
+offscreen
+1200 ThreadStart(Game_New)
+trace 2201 0
+shot 2201
+2210 AgentFind('SK 2210 end')
+2250 ThreadStart(EngineQuit)

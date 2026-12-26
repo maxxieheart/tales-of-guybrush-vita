@@ -1,0 +1,9 @@
+# Does light_fog colour the rock island? Rock moved to 30 m (idle stopped), then light_fog red.
+offscreen
+1200 ThreadStart(Game_New)
+9000 local c=ControllerFind('adv_demo_islandrockofgelato_idle.chore') if c then ControllerKill(c) end PropertySet(AgentGetProperties('obj_islandRockOfGelato'),'Walk Animation - Idle',nil) AgentSetPos(AgentFind('obj_islandRockOfGelato'),Vector(-30,-3.3,-15)) AgentFind('RR 9000 moved')
+shot 9020
+9030 PropertySet(AgentGetProperties('light_fog'),'Light Color',Color(1,0,0,1)) AgentFind('RR 9030 red')
+shot 9050
+9060 AgentFind('RR 9060 end')
+9100 ThreadStart(EngineQuit)

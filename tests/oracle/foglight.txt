@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+3000 local p=AgentGetProperties('light_fog') local c=PropertyGet(p,'Light Color') AgentFind(string.format('LF 3000 col %.3f %.3f %.3f int %s dim %s min %s max %s on %s',c.r,c.g,c.b,tostring(PropertyGet(p,'Light Intensity')),tostring(PropertyGet(p,'Light Dimmer')),tostring(PropertyGet(p,'Light Min Distance')),tostring(PropertyGet(p,'Light Max Distance')),tostring(PropertyGet(p,'Light Turned On'))))
+9000 local p=AgentGetProperties('light_fog') local c=PropertyGet(p,'Light Color') AgentFind(string.format('LF 9000 col %.3f %.3f %.3f int %s dim %s min %s max %s on %s',c.r,c.g,c.b,tostring(PropertyGet(p,'Light Intensity')),tostring(PropertyGet(p,'Light Dimmer')),tostring(PropertyGet(p,'Light Min Distance')),tostring(PropertyGet(p,'Light Max Distance')),tostring(PropertyGet(p,'Light Turned On'))))
+9100 ThreadStart(EngineQuit)

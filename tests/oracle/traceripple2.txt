@@ -1,0 +1,8 @@
+# The Telltale card's water ripple (fx_waterrippleTitleCard: fx_waterripplemonkey, 216 triangles) at ~27 s (card shown): its constants (the port draws a visible halo ring, the real frame none)
+offscreen
+1200 ThreadStart(Game_New)
+2900 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local a=AgentFind('fx_waterrippleTitleCard') local p=AgentGetProperties(a) AgentFind(string.format('RI op %.2f hidden %s alpha %s',ControllerGetTime(c),tostring(AgentIsHidden(a)),tostring(PropertyGet(p,'Render Constant Alpha'))))
+shot 2900
+trace 2900 216
+2910 AgentFind('RI end')
+2950 ThreadStart(EngineQuit)

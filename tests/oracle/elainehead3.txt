@@ -1,0 +1,7 @@
+# Elaine's head axes in opening 79.3-81.0 s, sampled every frame by a Lua thread (frame -> time varies by run). Proxy limit: 512 chars a line
+offscreen
+1200 ThreadStart(Game_New)
+3900 local L=AgentFind('Elaine') for i,v in ipairs({Vector(0,0,0),Vector(0.3,0,0),Vector(0,0.3,0),Vector(0,0,0.3)}) do local a=AgentCreate('probe_h'..i,'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,L,'head',false) AgentSetPos(a,v) end
+3901 function TomiEH(o) local s=string.format('%.3f',o) for i=1,4 do local p=AgentGetWorldPos(AgentFind('probe_h'..i)) s=s..string.format(' %.3f %.3f %.3f',p.x,p.y,p.z) end AgentFind('EH '..s) end
+3902 ThreadStart(function() while true do local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local o=c and ControllerGetTime(c) or -1 if o>79.3 and o<81.0 then TomiEH(o) end if o>81 then break end Yield() end end)
+6600 ThreadStart(EngineQuit)

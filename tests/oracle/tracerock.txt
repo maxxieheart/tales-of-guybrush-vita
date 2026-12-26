@@ -1,0 +1,7 @@
+# Draw trace of a deck frame with the rock island in view: every draw, and constants for the rock's parts.
+offscreen
+1200 ThreadStart(Game_New)
+trace 9119 1372
+shot 9119
+9130 AgentFind('TR 9130 end')
+9170 ThreadStart(EngineQuit)

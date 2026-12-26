@@ -1,0 +1,31 @@
+# After the explosion, the last part: cs_demoEnd from the deck, a picture every 150 frames from 13950 (the earlier run stopped at 14099)
+offscreen
+1200 ThreadStart(Game_New)
+8700 ThreadStart(Game_RunSceneDialog,'cs_demoEnd')
+shot 13950
+shot 14100
+shot 14250
+shot 14400
+shot 14550
+shot 14700
+shot 14850
+shot 15000
+shot 15150
+shot 15300
+shot 15450
+shot 15600
+shot 15750
+shot 15900
+shot 16050
+shot 16200
+shot 16350
+shot 16500
+shot 16650
+shot 16800
+shot 16950
+shot 17100
+shot 17250
+shot 17400
+shot 17550
+17700 AgentFind('DE2 end')
+17710 ThreadStart(EngineQuit)

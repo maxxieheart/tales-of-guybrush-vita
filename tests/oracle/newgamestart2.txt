@@ -1,0 +1,33 @@
+# The first frames of the opening scene in the real game: does the opening dialog run, and which camera views, on the scene's first frame? (The port shows the scene once on its default camera, Guybrush in T-pose, before the dialog starts.)
+offscreen
+1200 ThreadStart(Game_New)
+1222 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1222 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1224 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1224 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1226 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1226 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1228 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1228 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1230 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1230 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1232 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1232 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1234 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1234 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1236 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1236 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1238 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1238 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1240 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1240 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1242 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1242 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1244 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1244 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1246 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1246 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1248 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1248 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1250 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1250 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1252 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1252 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1254 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1254 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1256 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1256 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1258 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1258 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1260 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1260 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1262 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1262 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1264 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1264 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1266 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1266 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+1268 local s=SceneFind('adv_ocean_demo.scene') local c=s and SceneGetCamera('adv_ocean_demo.scene') AgentFind('NG2 1268 '..tostring(s~=nil)..' '..(c and AgentGetName(c) or '-')..' '..tostring(DialogIsRunning()))
+shot 1230
+shot 1240
+shot 1250
+shot 1260
+1270 AgentFind('NG2 1270 end')
+1275 ThreadStart(EngineQuit)

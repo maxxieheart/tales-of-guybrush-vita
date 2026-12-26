@@ -1,0 +1,8 @@
+# obj_oceanWaves in the monkey close-up (real 4120; port 1776): the port's sea there is brighter and
+# greener than the real (without the waves layer it matches) - is the layer shown, and how?
+offscreen
+1200 ThreadStart(Game_New)
+4121 local a=AgentFind('obj_oceanWaves') local p=AgentGetProperties(a) local w=AgentGetWorldPos(a) AgentFind('OW '..tostring(PropertyGet(p,'Runtime: Visible'))..' alpha '..tostring(PropertyGet(p,'Render Constant Alpha'))..string.format(' at %.2f %.2f %.2f',w.x,w.y,w.z)..' hidden '..tostring(AgentIsHidden(a)))
+3601 local a=AgentFind('obj_oceanWaves') local p=AgentGetProperties(a) local w=AgentGetWorldPos(a) AgentFind('OW '..tostring(PropertyGet(p,'Runtime: Visible'))..' alpha '..tostring(PropertyGet(p,'Render Constant Alpha'))..string.format(' at %.2f %.2f %.2f',w.x,w.y,w.z)..' hidden '..tostring(AgentIsHidden(a)))
+4125 AgentFind('OW 4125 end')
+4130 ThreadStart(EngineQuit)

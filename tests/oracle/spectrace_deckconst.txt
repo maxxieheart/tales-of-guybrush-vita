@@ -1,0 +1,7 @@
+# Specular: the constants and shaders of chosen deck draws (ocean waves 3022, star dome 549, wheel 472, Guybrush coat 579 / eyes 504, pirates 434, LeChuck 283)
+offscreen
+1200 ThreadStart(Game_New)
+trace 8700 3022 549 472 579 504 434 283
+shot 8700
+8710 AgentFind('ST deckconst done')
+8715 ThreadStart(EngineQuit)

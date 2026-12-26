@@ -1,0 +1,40 @@
+# The beach arrival (env_flotsamtownbeach_cs_welcometoflotsam_e1_4) side by side: a shot every 200 frames with the chore's time
+offscreen
+1200 ThreadStart(Game_New)
+1400 Game_EndScene('Beach')
+1401 function TomiS(f) local c=ControllerFind('env_flotsamtownbeach_cs_welcometoflotsam_e1_4.chore') AgentFind(string.format('BS %d %.3f',f,c and ControllerGetTime(c) or -1)) end
+1799 TomiS(1800)
+shot 1800
+1999 TomiS(2000)
+shot 2000
+2199 TomiS(2200)
+shot 2200
+2399 TomiS(2400)
+shot 2400
+2599 TomiS(2600)
+shot 2600
+2799 TomiS(2800)
+shot 2800
+2999 TomiS(3000)
+shot 3000
+3199 TomiS(3200)
+shot 3200
+3399 TomiS(3400)
+shot 3400
+3599 TomiS(3600)
+shot 3600
+3799 TomiS(3800)
+shot 3800
+3999 TomiS(4000)
+shot 4000
+4199 TomiS(4200)
+shot 4200
+4399 TomiS(4400)
+shot 4400
+4599 TomiS(4600)
+shot 4600
+4799 TomiS(4800)
+shot 4800
+4999 TomiS(5000)
+shot 5000
+5010 AgentFind('BS end')

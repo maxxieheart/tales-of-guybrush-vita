@@ -1,0 +1,5 @@
+offscreen
+1200 ThreadStart(Game_New)
+9000 local t={} for _,sn in ipairs(SceneGetActiveSceneNames()) do for _,a in ipairs(SceneGetAgents(sn) or {}) do local p=AgentGetProperties(a) if PropertyGet(p,'Fog Enabled')==true or PropertyGet(p,'Fog Mesh Enabled')==true or PropertyGet(p,'Fog Override settings')==true then t[#t+1]=AgentGetName(a) end end end AgentFind('FA 9000 '..table.concat(t,' '))
+9000 local t={} for _,sn in ipairs(SceneGetActiveSceneNames()) do local a=AgentFind(sn) if a then local p=AgentGetProperties(a) t[#t+1]=sn..'='..tostring(PropertyGet(p,'Fog Enabled'))..'/'..tostring(PropertyGet(p,'Fog Far Plane')) end end AgentFind('FB 9000 '..table.concat(t,' '))
+9100 ThreadStart(EngineQuit)

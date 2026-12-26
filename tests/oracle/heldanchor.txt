@@ -1,0 +1,7 @@
+# where MonkeyA and LeChuck's wrists are at Elaine's line (port 2015 = opening 56.0: LeChuck wrist_L (-6.58 2.06 -6.58), wrist_R (-7.76 1.84 -6.81), MonkeyA root (-7.36 0.71 -7.49), head (-7.11 0.76 -7.33))
+offscreen
+1200 ThreadStart(Game_New)
+4500 local L=AgentFind('LeChuckDemon') local A=AgentFind('MonkeyA') for _,p in ipairs({{L,'wrist_L','lL'},{L,'wrist_R','lR'},{A,'root','aRoot'},{A,'head','aHead'}}) do local a=AgentCreate('probe_'..p[3],'dummy',nil,nil,'adv_ocean_demo.scene',true) AgentAttachToNode(a,p[1],p[2],false) end
+4590 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local s=string.format('%d t %.2f',4590,ControllerGetTime(c)) for _,n in ipairs({'lL','lR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.2f %.2f %.2f',n,w.x,w.y,w.z) end local p=AgentGetWorldPos(AgentFind('MonkeyA')) local q=AgentGetParent and AgentGetParent(AgentFind('MonkeyA')) s=s..string.format(' Apos %.2f %.2f %.2f parent %s',p.x,p.y,p.z,q and AgentGetName(q) or '-') AgentFind('AN '..s)
+4620 local c=ControllerFind('demo_cs_demoopening_e1_25.chore') local s=string.format('%d t %.2f',4620,ControllerGetTime(c)) for _,n in ipairs({'lL','lR','aRoot','aHead'}) do local w=AgentGetWorldPos(AgentFind('probe_'..n)) s=s..string.format(' %s %.2f %.2f %.2f',n,w.x,w.y,w.z) end local p=AgentGetWorldPos(AgentFind('MonkeyA')) local q=AgentGetParent and AgentGetParent(AgentFind('MonkeyA')) s=s..string.format(' Apos %.2f %.2f %.2f parent %s',p.x,p.y,p.z,q and AgentGetName(q) or '-') AgentFind('AN '..s)
+4630 ThreadStart(EngineQuit)

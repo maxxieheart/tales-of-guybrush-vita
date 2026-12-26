@@ -1,0 +1,7 @@
+# Background run of the PC game for the oracle (tools/run_oracle.cmd).
+# offscreen: windowed, window off the screen, never takes focus, mouse and keyboard left alone.
+# <frame> <lua>: run once between frames on the main Lua thread; engine calls that need a
+# script thread go through ThreadStart (calling Game_New() there directly crashed the game).
+offscreen
+1200 ThreadStart(Game_New)
+20000 ThreadStart(EngineQuit)
