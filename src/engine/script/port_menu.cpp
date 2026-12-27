@@ -689,19 +689,24 @@ return function(...)
         local cw, lh = 0.0101, 0.036
         while true do
           local items = {}
-          -- on the island's map: the places one can go to, named as Map_OnRollOn names the one under
+          -- on a map: the places one can go to, named as Map_OnRollOn names the one under
           -- the cursor (DialogGetText("ui_map", its "Map Location - Text Name")); the location behind
           -- the map is left alone (2026-12-24: no label text showed when L was clicked on
-          -- the map). The key reaches here through map.imap: input.cpp
-          local map_scene = PortMapLabels ~= false and Game_GetMode and eModeMap and Game_GetMode() == eModeMap
-                            and SceneFind and SceneFind("ui_map.scene") or nil
+          -- the map). The key reaches here through map.imap: input.cpp. Chapter 2 has two sea maps of other
+          -- names (2026-12-27: L showed no names of the islands there)
+          local map_scene = nil
+          if PortMapLabels ~= false and Game_GetMode and eModeMap and Game_GetMode() == eModeMap and SceneFind then
+            map_scene = SceneFind("ui_map.scene") or SceneFind("ui_mapGulfMelange.scene") or SceneFind("ui_mapIslandsJerkbait.scene")
+          end
           local agents = not map_scene and SceneGetAgents(Game_GetScene()) or nil
           if map_scene then
             for _, a in pairs(SceneGetAgents(map_scene) or {}) do
               local p = a.mProps
-              local tn = p and p["Map Location - Text Name"]
+              local tn, from = p and p["Map Location - Text Name"], "ui_map"
+              -- (chapter 5's map: no such name, its Map_OnRollOn takes the saved games' name of the place)
+              if p and (not tn or tn == "") and p["Map Location - Script"] then tn, from = p["Map Location - Script"], "ui_saveload" end
               if tn and tn ~= "" and p[kGameSelectable] and not AgentIsHidden(a) and AgentIsOnScreen(a) then
-                local text = DialogGetText("ui_map", tn)
+                local text = DialogGetText(from, tn)
                 local pos = AgentGetSelectionScreenPos(a)
                 if type(text) == "string" and text ~= "" and pos then
                   table.insert(items, {text = text, x = pos.x, y = pos.y, w = string.len(text) * cw})

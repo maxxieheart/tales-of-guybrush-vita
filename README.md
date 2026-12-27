@@ -33,16 +33,18 @@ in the [wiki](https://github.com/maxxieheart/tales-of-guybrush-vita/wiki).
   automatic player and with no script errors. **None of them has been played through on the Vita yet.**
   Chapter 2 has been played there for about 1.5 hours (with the code of version 1.0) without a crash or a script
   error; places took up to a few seconds to open. The speed of chapters 3 to 5 there is not known.
-- New in version 1.2: a sound that several things play at once is heard once, as in the original (the waterfalls of
-  Spinner Cay in chapter 2 were three times as loud), and the muttering in the throne room there is quieter. In
-  chapter 1 the merfolk's tool stands open at the open idols, and with chapter 2 installed Morgan's sword mirrors
-  the sunset at the end. These last two repair slips of the original.
+- New in version 1.2: L names the places on the maps of chapters 2 and 5 too. A sound that several things
+  play at once is heard once, as in the original (the waterfalls of Spinner Cay in chapter 2 were three
+  times as loud), and the muttering in the throne room there is quieter. In chapter 1 the merfolk's tool
+  stands open at the open idols, and with chapter 2 installed Morgan's sword mirrors the sunset at the
+  end. These last two repair slips of the original.
 - New in version 1.1: scenes that had lost their own cameras show the right picture again (Winslow at the
   wheel at the end of chapter 1, for example), and lines that were silent have their voices (chapter 4's
-  courtroom, the manatees in chapter 3). In chapter 3's finale Morgan now calls out, which she does not do in
-  the original because of a slip in its script. **None of the changes of 1.1 and 1.2 has been played on a Vita
-  yet.** The automatic player took all five chapters to the credits on the PC with no script errors. That run
-  checks the scripts only: the pictures have not all been compared with the real game.
+  courtroom, the manatees in chapter 3). In chapter 3's finale Morgan now calls out, which she does not
+  do in the original because of a slip in its script. **None of the changes of 1.1 and 1.2 has been tried
+  on a Vita yet** (1.1 ran there for about 3 minutes, in a part of chapter 2 without any of them). The
+  automatic player took all five chapters to the credits on the PC with no script errors. That run checks
+  the scripts only: the pictures have not all been compared with the real game.
 - With more than one chapter installed, the game opens with a choice of chapter. Use the d-pad, the stick,
   L/R or a swipe to browse, CROSS, START or a tap to play, and CIRCLE to leave. Quit in the game goes back
   to the choice. Each chapter keeps its own saves.

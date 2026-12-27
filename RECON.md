@@ -6402,8 +6402,18 @@ updated (297 of 896 ported; chapters 2 - 5 lack only chapter 1's 49 leftovers).
   borrowed from chapter 2, where it is installed; TOMI_NO_BORROW=1). Both differ from the original. The other four have
   nothing to put in their place.
 
+## 2026-12-27: L names the places on the maps of chapters 2 and 5 (patch 0095)
+
+- The hotspot key's hook looked for ui_map.scene only. Chapter 2's sea maps are ui_mapGulfMelange.scene and
+  ui_mapIslandsJerkbait.scene; chapter 5's places have no "Map Location - Text Name", their names are the saved games'
+  (DialogGetText("ui_saveload", "Map Location - Script")). Chapter 3 has no map.
+- L on the Gulf of Melange: Brillig Island, Jerkbait Islands, Rock of Gelato, Flotsam Island, Isle of Ewe, Boulder Beach; on
+  the Jerkbait map: Roe Island, Spinner Cay, Spoon Isle. The names go on release.
+- tmp/vita/play12: 199 s of version 1.1's code on the Vita (Spoon Isle), 0 script errors, no crash; none of its changes came
+  up there.
+
 ## 2026-12-27: version 1.2
 
-- 0092 and 0093 on top of version 1.1. The automatic player took all five chapters from New Game to the credits on the PC,
+- 0092, 0093 and 0095 on top of version 1.1. The automatic player took all five chapters from New Game to the credits on the PC,
   0 script errors; no pictures were compared in that run.
-- Not played on a Vita yet: neither these changes nor those of version 1.1.
+- Not tried on a Vita yet: neither these changes nor those of version 1.1.
