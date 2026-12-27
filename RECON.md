@@ -6371,5 +6371,5 @@ updated (297 of 896 ported; chapters 2 - 5 lack only chapter 1's 49 leftovers).
 
 - 0085, 0086, 0088 and 0090 together. The automatic player took all five chapters from New Game to the credits on the PC,
   0 script errors; no pictures were compared in that run.
-- On a Vita, three points were checked: Morgan in chapter 3's finale, the courtroom's voices in chapter 4, and a little of
-  chapter 1. No full play of chapters 2 to 5 there is recorded yet.
+- **Not played on a Vita yet:** none of these four changes has run there, and no full play of chapters 2 to 5 there is
+  recorded. (Corrected: this entry first said that three points had been checked on a Vita. That was a mistake.)
