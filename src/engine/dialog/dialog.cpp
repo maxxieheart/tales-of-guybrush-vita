@@ -1,6 +1,7 @@
 #include "dialog/dialog.h"
 #include "render/font.h"
 
+#include <cstdlib>
 #include <set>
 
 #include "meta/meta.h"
@@ -135,6 +136,12 @@ static std::unique_ptr<DialogResource> read_dialog(ResourceSystem &res, const st
             d->dialogs = elems(v, "DialogDialog", "mDialogs", "");
             d->solo_items = elems(v, "DialogItem", "mSoloItems", "mDispTextProxy");
             d->texts = elems(v, "DialogText", "mTexts", "mLangResProxy");
+            // Chapter 3's finale asks now and then for "ambient_morgan" (finale.lua), but both items here are called
+            // "ambient_morgan1": a slip in the original, whose Morgan never shouts there. In the port she does, on purpose.
+            static const bool silent = getenv("TOMI_MORGAN_SILENT") != nullptr;
+            if (key == "env_oceanfinale.dlg" && !silent)
+                for (DialogElem &e : d->solo_items)
+                    if (lower(e.name) == "ambient_morgan1") e.name = "ambient_morgan";
             auto all = [&](const char *kind, std::map<int, DialogElem> &out, const char *proxy) {
                 if (const MetaValue *x = v.member(kind))
                     for (size_t k = 0; k + 1 < x->items.size(); k += 2)
@@ -153,9 +160,34 @@ static std::unique_ptr<DialogResource> read_dialog(ResourceSystem &res, const st
     return d;
 }
 
+// (read once, when the first of the talk files is: at the opening of the sea floor, not at the first word)
+int manatee_voice(ResourceSystem &res, int lang_id) {
+    typedef std::map<int, int> Names;
+    static std::map<std::string, std::unique_ptr<Names>> &cache = *new std::map<std::string, std::unique_ptr<Names>>;
+    static const bool silent = getenv("TOMI_MANATEES_SILENT") != nullptr;
+    if (silent) return 0;
+    const Names *names = shared_cached(cache, std::string("french.langdb"), [&] {
+        std::unique_ptr<Names> out(new Names);
+        std::vector<uint8_t> buf;
+        MetaReader r;
+        MetaValue v;
+        const MetaValue *map = nullptr;
+        if (res.load("french.langdb", buf) && r.parse(buf.data(), buf.size(), "LanguageDatabase", v) && (map = v.member("mLanguageResources")))
+            for (size_t k = 0; k + 1 < map->items.size(); k += 2)
+                if (const MetaValue *h = map->items[k + 1].member("mhVoiceData"))
+                    if (const int from = atoi(h->s.c_str())) (*out)[(int)map->items[k].i] = from;
+        plat_log(PLAT_LOG_INFO, "manatees: %d lines take another line's recording", (int)out->size());
+        return out;
+    });
+    if (!names) return 0;
+    auto it = names->find(lang_id);
+    return it == names->end() ? 0 : it->second;
+}
+
 const DialogResource *load_dialog(ResourceSystem &res, const std::string &name) {
     static std::map<std::string, std::unique_ptr<DialogResource>> &cache = *new std::map<std::string, std::unique_ptr<DialogResource>>;   // nullptr: missing
     const std::string key = lower(name);
+    if (is_manatee_talk(key)) manatee_voice(res, 0);
     return shared_cached(cache, key, [&] { return read_dialog(res, key); });
 }
 
@@ -212,6 +244,8 @@ const LanguageDatabase *DialogStore::language_db(const std::string &name) {
                 if (const MetaValue *t = lr.member("mText")) l.text = t->s;
                 l.flags = (uint32_t)int_member(lr.member("mFlags"), "mFlags");   // a Flags object
                 if (const MetaValue *na = lr.member("mbNoAnim")) l.no_anim = na->i != 0;
+                if (const MetaValue *h = lr.member("mhVoiceData")) l.voice_from = atoi(h->s.c_str());
+                if (const MetaValue *h = lr.member("mhAnimation")) l.anim_from = atoi(h->s.c_str());
                 db->resources[l.id] = l;
             }
         } else {

@@ -75,6 +75,8 @@ struct LanguageResource {
     std::string prefix, text;             // mPrefix (the speaker), mText
     uint32_t flags = 0;                   // mFlags (4 / 0x10: no subtitle; 0x10: no voice, no lip sync)
     bool no_anim = false;                 // mbNoAnim: no lip-sync animation
+    int voice_from = 0, anim_from = 0;    // mhVoiceData / mhAnimation ("<id>.wav", "<id>.anm"): the recording and the
+                                          // mouth of another line; 0: its own
 };
 
 struct LanguageDatabase {
@@ -85,6 +87,12 @@ struct LanguageDatabase {
 
 // A .dlg file (loaded on first use, kept); nullptr if there is no such file or it does not parse. From any thread.
 const DialogResource *load_dialog(ResourceSystem &res, const std::string &name);
+
+// Whose recording a line of the talks with the manatees (chapter 3) takes: 0 if it has its own or none is named. The English and
+// the German text do not say it, so 68 lines are silent there; the French and the Russian do. From any thread.
+int manatee_voice(ResourceSystem &res, int lang_id);
+// The talk files with the manatees and their chores
+inline bool is_manatee_talk(const std::string &lower_name) { return lower_name.compare(0, 27, "oceanfloormanatee_guybrush_") == 0; }
 
 // What the first words of a place's talks play: per talk file <place>_guybrush_<person>.dlg of the scene, the chores of
 // the items that open a branch ("Enter 1") and those that go on behind them. For the read-ahead of the people here (scene/style.cpp)

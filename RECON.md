@@ -6331,3 +6331,45 @@ updated (297 of 896 ported; chapters 2 - 5 lack only chapter 1's 49 leftovers).
   Only script_run: no pictures were compared, no gates run.
 - Installer 1.2: its messages still said chapters 1 to 3; rows of the window moved. The packed program made all five chapters
   (25 files, SHA-256 equal to the game's) and TOMI.vpk with the pictures. The window was looked at; its Install button was not clicked.
+
+## 2026-12-26 and 2026-12-27: hidden content in chapters 2 to 5, and more of chapter 1
+
+- Same method as 2026-12-17 (names as text, CRC-64 name hashes, line ids - these now from the parsed files instead of
+  4-byte values at every offset), every candidate checked a second time. Control: chapter 1 gives the same 114 unused lines
+  and 3,047 unnamed files (3,036 then).
+- Every .dlg holds the makers' working notes (mNotes of a DialogExchange): 2,642, 1,573, 2,479, 2,556 and 1,739 in chapters
+  1 to 5.
+- Little was cut after chapter 1: single voiced lines, a few sounds, music and chores, the developer menu in every chapter.
+  After chapter 5's end the PC version shows a teaser for the next Sam & Max game (cs_smPromo), and the port shows it.
+- **Recordings "without text" (chapters 3, 4 and 5) belong to lines that borrow them:** LanguageResource mhVoiceData /
+  mhAnimation name another line's file.
+- Trap: a conversation's action can rename a thing ("Useable - Name": the well becomes firefliesWell), so a name in no
+  script or scene can still be used.
+- All of it is on the wiki's page Hidden-content.
+
+## 2026-12-27: borrowed recordings, Morgan's shouts, the manatees (patches 0085, 0086, 0090)
+
+- **0085, silent lines:** the port did not read mhVoiceData / mhAnimation. Four lines in chapter 4's courtroom and one in
+  chapter 3 were silent in English, 95 in French and Russian. TOMI_OWN_VOICE_ONLY=1: as before.
+- **0086, Morgan shouts in chapter 3's finale:** finale.lua starts `ambient_morgan`, but the items are called
+  `ambient_morgan1`, so ten recorded lines are never heard. They now get the name asked for. This is a change to the
+  original, whose silence was worked out from its data and not yet checked in the running game. TOMI_MORGAN_SILENT=1: as the original.
+- **0090, the manatees sing in English and German too:** 67 lines of their talks were silent, because only the French and
+  the Russian text name their recordings. The port takes the names from french.langdb, for these talks only. In all 88
+  places the line lasts exactly as long as the recording. TOMI_MANATEES_SILENT=1: as before.
+
+## 2026-12-27: Winslow at the wheel, and 35 other scenes without their cameras (patch 0088)
+
+- **At the end of chapter 1 Winslow was never in the picture.** cs_sailAway plays at the dock but keys its camera on
+  adv_ocean_act3.scene, the scene it was made in. The port dropped camera cuts for a scene that is not open, so the dock's
+  own camera stayed on. Now such a cut goes to the scene its camera stands in. TOMI_LOST_CAMERA_CUTS=1: as before.
+- 36 chores (of those the automatic player met) had lost their cameras that way: 13 in chapter 1, 10 in chapter 2
+  (LeChuck's entrance), 12 in chapter 4, 1 in chapter 5. The log names each one ("camera cuts of ...").
+- Not checked against the real game: whether the dock's own camera is seen for a moment while the scene fades out there too.
+
+## 2026-12-27: version 1.1
+
+- 0085, 0086, 0088 and 0090 together. The automatic player took all five chapters from New Game to the credits on the PC,
+  0 script errors; no pictures were compared in that run.
+- On a Vita, three points were checked: Morgan in chapter 3's finale, the courtroom's voices in chapter 4, and a little of
+  chapter 1. No full play of chapters 2 to 5 there is recorded yet.

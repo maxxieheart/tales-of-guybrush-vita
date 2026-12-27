@@ -852,6 +852,24 @@ void resolve_props(World &w, const Controller &c, const ChoreData &d, ChorePlan:
         if (!a || t.key == kActive)
             for (const auto &s : w.scenes())
                 if (s->name_lower() == t.agent_lower) scene_of = s.get();
+        // A camera cut addressed to a scene that is not open: the chore was made in another place than the one it plays in
+        // (its mChoreSceneFile). Chapter 1's cs_sailAway plays at the dock and names adv_ocean_act3.scene, so the dock's own
+        // camera stayed on and Winslow, up in the crow's nest and then at the wheel, was never seen. The cut belongs to the scene
+        // its camera stands in. TOMI_LOST_CAMERA_CUTS=1: dropped, as before.
+        static const bool dropped = getenv("TOMI_LOST_CAMERA_CUTS") != nullptr;
+        if (t.key == kActive && !a && !scene_of && t.agent_lower.size() > 6 && t.agent_lower.compare(t.agent_lower.size() - 6, 6, ".scene") == 0) {
+            for (const auto &k : t.keys) {
+                const size_t colon = k.second.s.rfind(':');
+                Agent *cam = w.find_agent(colon == std::string::npos ? k.second.s : k.second.s.substr(colon + 1));
+                if (!cam || !cam->camera || !cam->scene) continue;
+                static std::set<std::string> said;
+                if (said.insert(c.chore + t.agent_lower).second)
+                    plat_log(PLAT_LOG_INFO, "camera cuts of %s are for %s, which is not open: %s", c.chore.c_str(), t.agent_lower.c_str(),
+                             dropped ? "dropped" : ("for " + cam->scene->name_lower()).c_str());
+                if (!dropped) scene_of = cam->scene;
+                break;
+            }
+        }
         p.agent[i] = a;
         p.scene[i] = scene_of;
         for (size_t k = 1; k < t.keys.size(); k++)

@@ -31,10 +31,13 @@ in the [wiki](https://github.com/maxxieheart/tales-of-guybrush-vita/wiki).
   short pauses. Reducing them is ongoing work, recorded in [`RECON.md`](RECON.md).
 - Chapters 2 to 5 also play from a new game to the end credits on the PC development build, by the
   automatic player and with no script errors. **None of them has been played through on the Vita yet**, so
-  their speed, sound and saving there are unchecked.
-- The newest version joins chapters 4 and 5 with the latest animation fixes. The automatic player took all
-  five chapters of it to the credits on the PC with no script errors. That run checks the scripts only: no
-  pictures of this version have been compared with the real game yet.
+  their speed and saving there are unchecked.
+- New in version 1.1: scenes that had lost their own cameras show the right picture again (Winslow at the
+  wheel at the end of chapter 1, for example), and lines that were silent have their voices (chapter 4's
+  courtroom, the manatees in chapter 3). In chapter 3's finale Morgan now calls out, which she does not do in
+  the original because of a slip in its script. Morgan, the courtroom and a little of chapter 1 were checked
+  on a Vita. The automatic player took all five chapters to the credits on the PC with no script errors. That
+  run checks the scripts only: the pictures have not all been compared with the real game.
 - With more than one chapter installed, the game opens with a choice of chapter. Use the d-pad, the stick,
   L/R or a swipe to browse, CROSS, START or a tap to play, and CIRCLE to leave. Quit in the game goes back
   to the choice. Each chapter keeps its own saves.

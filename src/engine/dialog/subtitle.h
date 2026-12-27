@@ -50,7 +50,8 @@ public:
 
     LipSyncSystem lipsync;
     struct Voice {                     // a voice line playing (for the sound mixer)
-        int lang_id = 0;               // "<id>.vox"
+        int lang_id = 0;               // the line
+        int file = 0;                  // its recording, "<file>.vox": the line's own, or another's (mhVoiceData)
         std::string agent;             // who speaks
         float position = 0;            // seconds into the line
         float length = 0;              // VoiceData::mLength
@@ -70,6 +71,7 @@ public:
         std::string display_agent;     // SubtitleBindDisplayAgent
         std::string agent;             // the chore agent that owns the resource (speaks the line)
         float voice_length = 0;        // 0: no voice
+        int voice_file = 0;            // whose recording (Voice::file)
         bool voice_on = false;
         float local = 0;               // seconds into the line (chore time - block start)
         float block_len = 0;           // the length of the block it is in

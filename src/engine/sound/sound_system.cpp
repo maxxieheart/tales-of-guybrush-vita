@@ -742,7 +742,7 @@ void SoundSystem::update(ScriptManager &sm) {
             std::lock_guard<std::mutex> lk(mutex_);
             for (auto &ch : channels_) if (ch->voice && ch->key == v.lang_id) have = true;
         }
-        if (!have) start(std::to_string(v.lang_id) + ".vox", 0, v.lang_id, sm);
+        if (!have) start(std::to_string(v.file) + ".vox", 0, v.lang_id, sm);
     }
     // Sound::Parameterize: every channel follows its controller (or its voice line)
     std::lock_guard<std::mutex> lk(mutex_);

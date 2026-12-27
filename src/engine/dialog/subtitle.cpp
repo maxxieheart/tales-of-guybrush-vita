@@ -274,8 +274,23 @@ void SubtitleSystem::periodic(DialogSystem &d, ScriptManager &sm) {
             // LanguageResource::MetaOperation_AddToChoreInst: voice unless line flag 0x10; the
             // lip-sync animation also not with resource flags 2 / 0x400 or mbNoAnim
             if (!(s.res_flags & 0x10)) {
-                s.voice_length = voice_length(l.lang_id, sm);
-                if (!(l.flags & 0x402) && !(r && r->no_anim)) s.phonemes = phoneme_keys(l.lang_id, sm);
+                // (a line can name another line's recording and mouth: the courtroom's "admit it", chapter 4. Its own if
+                // that one is not there. Where only the mouth is another's (chapter 3's
+                // "What is it?" in the manatee's mouth, English and German) the recording is that line's too, as French and Russian say)
+                static const bool own_only = getenv("TOMI_OWN_VOICE_ONLY") != nullptr;
+                const bool other = r && !own_only;
+                s.voice_file = other && r->voice_from ? r->voice_from : l.lang_id;
+                s.voice_length = voice_length(s.voice_file, sm);
+                if (s.voice_length <= 0 && s.voice_file != l.lang_id) s.voice_length = voice_length(s.voice_file = l.lang_id, sm);
+                if (s.voice_length <= 0 && other && r->anim_from) s.voice_length = voice_length(s.voice_file = r->anim_from, sm);
+                // the talks with the manatees: whale sounds, also where the text does not name them (dialog.h)
+                const int whale = s.voice_length <= 0 && is_manatee_talk(lower(c->chore)) ? manatee_voice(sm.resources(), l.lang_id) : 0;
+                if (whale) s.voice_length = voice_length(s.voice_file = whale, sm);
+                if (!(l.flags & 0x402) && !(r && r->no_anim)) {
+                    if (other && r->anim_from) s.phonemes = phoneme_keys(r->anim_from, sm);
+                    if (whale) s.phonemes = phoneme_keys(whale, sm);
+                    if (s.phonemes.empty()) s.phonemes = phoneme_keys(l.lang_id, sm);
+                }
             }
             subs_.push_back(std::move(s));
         }
@@ -299,7 +314,7 @@ void SubtitleSystem::periodic(DialogSystem &d, ScriptManager &sm) {
         // the voice plays with the chore over the line's block
         bool voice = contrib > 0 && s.voice_length > 0 && s.local < s.voice_length;
         if (voice && !s.voice_on)
-            plat_log(PLAT_LOG_DEBUG, "voice %d.vox (%s): %.2f s, %d lip-sync keys", s.lang_id, s.agent.c_str(),
+            plat_log(PLAT_LOG_DEBUG, "voice %d.vox (%s): %.2f s, %d lip-sync keys", s.voice_file, s.agent.c_str(),
                      s.voice_length, (int)s.phonemes.size());
         s.voice_on = voice;
         // the lip-sync animation sets the agent's "Phoneme" property key by key
@@ -366,7 +381,7 @@ const std::vector<PhonemeKeyValue> &SubtitleSystem::phoneme_keys(int lang_id, Sc
 std::vector<SubtitleSystem::Voice> SubtitleSystem::voices() const {
     std::vector<Voice> out;
     for (const auto &s : subs_)
-        if (s.voice_on) out.push_back({s.lang_id, s.agent, s.local, s.voice_length});
+        if (s.voice_on) out.push_back({s.lang_id, s.voice_file, s.agent, s.local, s.voice_length});
     return out;
 }
 
