@@ -23,7 +23,29 @@ bool ResourceSystem::mount(const std::string &rel_path) {
     }
     for (const auto &e : ar->entries()) index_.emplace(lower(e.name), Where{ar.get(), &e, (int)archives_.size()});
     archives_.push_back(std::move(ar));
+    // Slips of the game's own scripts: files asked for under a name that none has. flotsamjungleday.lua (chapter 1) wants the
+    // merfolk's tool open once the idols are, by "..._open.chore". TOMI_NAME_SLIPS=1: not found, as before.
+    static const char *const slips[][2] = {{"obj_toolmerfolkoyster_open.chore", "obj_toolmerfolkoysteropen.chore"}};
+    static const bool as_asked = getenv("TOMI_NAME_SLIPS") != nullptr;
+    if (!as_asked)
+        for (const auto &s : slips) {
+            auto it = index_.find(s[1]);
+            if (it != index_.end()) index_.emplace(s[0], it->second);
+        }
     return true;
+}
+
+bool ResourceSystem::borrow(const std::string &rel_path, const std::string &name) {
+    if (index_.count(lower(name))) return false;
+    auto ar = std::make_unique<TTArchive>();
+    if (!ar->open(rel_path.c_str())) return false;
+    for (const auto &e : ar->entries())
+        if (lower(e.name) == lower(name)) {
+            index_.emplace(lower(name), Where{ar.get(), &e, (int)archives_.size()});
+            archives_.push_back(std::move(ar));
+            return true;
+        }
+    return false;
 }
 
 int ResourceSystem::mount_folder(const std::string &rel_dir, const std::vector<std::string> &names) {

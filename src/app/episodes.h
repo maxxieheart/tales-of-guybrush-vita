@@ -23,4 +23,8 @@ std::vector<Episode> find_episodes(const std::string &data, const std::string &s
 // Leaves the platform's data folder changed.
 int choose_episode(const std::vector<Episode> &all, int first);
 
+// The archive with a chapter's pictures (4_MonkeyIsland10<n>_pc_tx.ttarch), "": none. Changes the platform's data folder to
+// that chapter's.
+std::string picture_archive(const Episode &e);
+
 }  // namespace tt

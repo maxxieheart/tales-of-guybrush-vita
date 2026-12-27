@@ -249,6 +249,17 @@ int main(int argc, char **argv) {
     }, &archives);
     std::sort(archives.begin(), archives.end());
     for (const auto &a : archives) res.mount(a);
+    // Morgan's sword at the end of chapter 1 mirrors a picture that only the later chapters' data have (map_environoceansunset):
+    // chapter 2's, where it is installed. TOMI_NO_BORROW=1: no reflection, as before.
+    if (episodes.size() > 1 && !getenv("TOMI_NO_BORROW")) {
+        const std::string here = plat_data_root();
+        if (here == episodes[0].data && episodes[0].number == 1 && episodes[1].number == 2) {
+            const std::string arc = tt::picture_archive(episodes[1]);
+            const bool got = !arc.empty() && res.borrow(arc, "map_environoceansunset.d3dtx");
+            plat_set_data_root(here.c_str());
+            plat_log(PLAT_LOG_INFO, "the sword's reflection: %s", got ? "from chapter 2" : "none");
+        }
+    }
     plat_log(PLAT_LOG_INFO, "%zu archives, %zu files", archives.size(), res.file_count());
     if (archives.empty()) {
         plat_log(PLAT_LOG_ERROR, "no .ttarch files in %s", plat_data_root());

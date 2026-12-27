@@ -6373,3 +6373,37 @@ updated (297 of 896 ported; chapters 2 - 5 lack only chapter 1's 49 leftovers).
   0 script errors; no pictures were compared in that run.
 - **Not played on a Vita yet:** none of these four changes has run there, and no full play of chapters 2 to 5 there is
   recorded. (Corrected: this entry first said that three points had been checked on a Vita. That was a mistake.)
+
+## 2026-12-27: chapter 2 on the Vita (tmp/vita/play11, five runs with the code of version 1.0)
+
+- Runs: chapter 4 for 38 s, chapter 1 (29 min, to cs_sailAway and the end), chapter 2 three times (21, 22 and 46 min; the
+  times count from the program's start, the choice of the chapter included), up to Spoon Isle and Roe Island. 0 script
+  errors, no crash.
+- **CIRCLE works again:** last run 264 presses logged, 227 taken by a map, 223 to Subtitle_OnMouseR. No stale sequence was
+  dropped in any run, so the cause of 2026-12-24 is not proven to be that.
+- About 30 to 35 fps on average (samples of the log). Still long: 1 to 3.7 s frames when a place opens ("idles", "idle
+  apply" up to 2.4 s) and at some scenes' starts in chapter 2 (1527 s: 2.8 s and 2.0 s; "chore apply" 1.4 s). Sound drift
+  jumps: 53 in chapter 1, 49 in the last run.
+- Memory at the end of the last run: C heap 127 MB used, arena 153 of 200 MB.
+- Files not found: map_environoceansunset.d3dtx, obj_toolmerfolkoyster_open.chore (ch. 1), ui_mapgulfmelange_exitprologue,
+  watereffectraftarrive, trenchfoot_stare, hardtack_stare (ch. 2). See the next entry.
+
+## 2026-12-27: the waterfalls of Spinner Cay, and two of the missing files (patches 0092, 0093)
+
+- **Of the sounds of one file only the one begun last is heard in the original;** when it ends, the one before it goes on.
+  SoundPlay's and the chores' sounds each for themselves. The port mixed all: the three waterfalls, begun in one frame, were
+  three times as loud (0.72 against 0.25). Patch 0092; TOMI_SOUND_ALL_COPIES=1: as before.
+- **ControllerSetVoice on a chore does not reach its sounds.** The muttering in the throne room was 1.7 times too loud.
+  Patch 0092; TOMI_CHORE_SOUND_MARKS=1: as before. The room: original -25.3 dB, before -20.0, now -24.9.
+- Measured in the real chapter 2, steered by a script of our own beside its archives. Trap: the game's numbers are floats,
+  so os.time() + 3 is os.time(); wait with Sleep.
+- **The six files that are not found are in none of that chapter's archives.** Two repaired in patch 0093: the merfolk's
+  tool stands open at the open idols (a slip in a script; TOMI_NAME_SLIPS=1), and Morgan's sword mirrors the sunset (picture
+  borrowed from chapter 2, where it is installed; TOMI_NO_BORROW=1). Both differ from the original. The other four have
+  nothing to put in their place.
+
+## 2026-12-27: version 1.2
+
+- 0092 and 0093 on top of version 1.1. The automatic player took all five chapters from New Game to the credits on the PC,
+  0 script errors; no pictures were compared in that run.
+- Not played on a Vita yet: neither these changes nor those of version 1.1.

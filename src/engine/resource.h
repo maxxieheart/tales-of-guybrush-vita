@@ -28,6 +28,9 @@ public:
     bool mount(const std::string &rel_path);
     // Mounts every *.ttarch directly in a folder below the data root, sorted by name (the
     // archives' names start with their order: 0_, 1_, 2_ ...). Returns how many.
+    // One file of another chapter's archive (path below the data root as it is now); nothing if this chapter has it or that one
+    // does not.
+    bool borrow(const std::string &rel_path, const std::string &name);
     int mount_folder(const std::string &rel_dir, const std::vector<std::string> &names);
 
     bool exists(const std::string &name) const;

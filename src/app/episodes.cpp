@@ -32,6 +32,16 @@ std::vector<Episode> find_episodes(const std::string &data, const std::string &s
     return out;
 }
 
+std::string picture_archive(const Episode &e) {
+    plat_set_data_root(e.data.c_str());
+    std::string name;
+    plat_data_list([](const char *n, void *u) {
+        const std::string l = lower(n);
+        if (l.size() > 13 && l.compare(l.size() - 13, 13, "_pc_tx.ttarch") == 0) *static_cast<std::string *>(u) = n;
+    }, &name);
+    return name;
+}
+
 namespace {
 
 struct Picture { unsigned id = 0; int w = 0, h = 0; };
@@ -55,17 +65,6 @@ Picture picture(ResourceSystem &res, const char *name) {
     std::vector<uint8_t> rgba;
     if (!p.id && texture_level_rgba(img, 0, rgba)) p.id = gfx_gl_texture_rgba(img.width, img.height, rgba.data());
     return p;
-}
-
-// the archive with a chapter's pictures (4_MonkeyIsland10<n>_pc_tx.ttarch)
-std::string picture_archive(const Episode &e) {
-    plat_set_data_root(e.data.c_str());
-    std::string name;
-    plat_data_list([](const char *n, void *u) {
-        const std::string l = lower(n);
-        if (l.size() > 13 && l.compare(l.size() - 13, 13, "_pc_tx.ttarch") == 0) *static_cast<std::string *>(u) = n;
-    }, &name);
-    return name;
 }
 
 // (w < 0: mirrored)

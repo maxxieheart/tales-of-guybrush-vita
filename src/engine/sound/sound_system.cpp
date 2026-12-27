@@ -272,6 +272,7 @@ struct SoundSystem::Channel {
     std::unique_ptr<Source> src;               // (null: `job` is still on its way)
     std::shared_ptr<SoundFileJob> job;
     std::string file;
+    std::string base;                          // ... without its ending: one of each is heard
     int controller = 0, key = 0;   // key: -1 SoundPlay, >= 0 chore resource index, voice: line id
     bool voice = false, loop = false, paused = false, ended = false, alive = true;
     float volume = 0, target = 0, pitch = 1, pan = 0, curve_pitch = 1;
@@ -453,6 +454,7 @@ SoundSystem::Channel *SoundSystem::start(const std::string &name, int controller
         ch->voice = voice_aud;
     }
     ch->file = l;
+    ch->base = base_name(l);
     ch->controller = controller;
     ch->key = key;
     if (ch->src) ch->whole = ch->src->seconds();
@@ -770,6 +772,11 @@ void SoundSystem::update(ScriptManager &sm) {
                     if (!c->sounds) c->sounds = &chore_sounds(c->chore, sm);
                     const auto &sounds = *(const std::vector<ChoreSound> *)c->sounds;
                     alive = false;
+                    // (the script's marks "voice", "ambience" and "music" are the controller's own; a chore's sounds are effects, or
+                    // music by their resource's flag. Measured in the original's chapter 2: the muttering in the throne room,
+                    // Game_SetAgentIdles' chore marked as voice, plays at the effects' 0.6. TOMI_CHORE_SOUND_MARKS=1: as before)
+                    static const bool marks = getenv("TOMI_CHORE_SOUND_MARKS") != nullptr;
+                    if (!marks) flags &= ~(0x2000u | 0x10000u | 0x80000u);
                     if (ch->key < (int)sounds.size()) {
                         const ChoreSound &cs = sounds[ch->key];
                         float t = c->time;
@@ -833,6 +840,20 @@ void SoundSystem::update(ScriptManager &sm) {
     for (size_t i = 0; i < channels_.size();)
         if (!channels_[i]->alive) channels_.erase(channels_.begin() + i);
         else i++;
+    // Of the sounds of one file only the one begun last is heard; when it ends, the one before it goes on, where it would be by
+    // then. Those of the scripts (SoundPlay) and those of the chores each for themselves: one of each can be heard at once.
+    // Measured in the original's chapter 2: the three waterfalls of Spinner Cay are one waterfall there, not three on top of each
+    // other, louder than the music. TOMI_SOUND_ALL_COPIES=1: all are heard, as before.
+    static const bool all_copies = getenv("TOMI_SOUND_ALL_COPIES") != nullptr;
+    if (!all_copies)
+        for (size_t i = channels_.size(); i-- > 1;) {
+            const Channel &later = *channels_[i];
+            if (later.voice || later.over || !later.src) continue;   // (over: played to its end; no src: its file is still being read)
+            for (size_t j = 0; j < i; j++) {
+                Channel &c = *channels_[j];
+                if (!c.voice && (c.key < 0) == (later.key < 0) && c.base == later.base) c.target = 0;
+            }
+        }
     static int frame = 0;
     if (getenv("TOMI_SOUND_LOG") && ++frame % 150 == 0) {
         std::string l;
