@@ -112,7 +112,24 @@ The Vita platform layer was adapted from an earlier Vita port, which saved days 
 code itself, and the **Vita GPU float-to-int rounding bug**, which had already been solved there. Its
 lesson that small RGBA mip levels (under 16 × 16) damage vitaGL's memory pool also carried over.
 
-## 4.8 What *not* to do
+## 4.8 Which library versions are inside a finished program
+
+To build version 1.3 on another computer than the earlier ones, the versions of all libraries in the port's own
+installed program had to be known (2026-12-31). The program itself says it:
+
+1. Turn `eboot.bin` back into an ELF: a program for homebrew is packed, not encrypted, so the pieces only have to be
+   unpacked and put at their places.
+2. Build each library in the versions in question and take the code of every function out of the `.a`.
+3. Look for that code in the program with **all addresses left out** (the relocated places are masked on both sides):
+   a function that is there byte for byte except for its addresses is the same version. Look at function by function,
+   not at the file as a whole: one longer function moves everything behind it.
+4. A single function that differs settles it. The commit between the last build with the old code and the first with
+   the new one is the version.
+
+The result is in [Porting to the PS Vita](Porting-to-the-PS-Vita), 7.2. The same comparison afterwards shows that a
+build from another machine is the same program.
+
+## 4.9 What *not* to do
 
 - Don't copy code from Telltale Editor or other community projects: reference only.
 - Don't commit decompiled code, disassembled shaders, decrypted scripts, dumps, pictures or any game

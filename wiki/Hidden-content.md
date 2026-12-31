@@ -156,7 +156,9 @@ line is heard. Chapter 1 has 2,642, from 5 March to 3 July 2009, the most of the
 
 ### Leftovers of other versions
 
-- `ui_text_ps3.dlg` and `ui_text_ipad.dlg` are unused; the Wii one is used by `ui.lua`;
+- `ui_text_ps3.dlg` and `ui_text_ipad.dlg` are unused by the PC's scripts; the Wii one is used by `ui.lua`. Since
+  patch 0114 the port shows some of their hints on the Vita, because they speak of a touch screen and a stick
+  ([Porting to the PS Vita](Porting-to-the-PS-Vita), 7.3);
 - an extensionless `sk20_guybrushsitonbutt`;
 - `ui_joymouse.scene` is *not* a leftover: it is the click-and-drag walking circle.
 

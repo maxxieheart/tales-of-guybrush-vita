@@ -102,7 +102,7 @@ void AgentSetRot(Agent* agent, Vector3 rotation);
 ?  AgentIncYRot(/* arguments not studied */);
 // Turns the agent a bit more (from the name). [not used by ch.1] [not ported]
 ?  AgentIncRot(/* arguments not studied */);
-// Returns the direction the agent faces, in its parent's frame or (true) in the world. [Ch.1: 9 calls] [port: api_node.cpp]
+// Returns the direction the agent faces, in its parent's frame or (true) in the world; hung on a bone, as that bone stands (since patch 0112). [Ch.1: 9 calls] [port: api_node.cpp]
 Vector3 AgentGetForwardVec(Agent* agent, bool world /*optional*/);
 // Returns the agent's "right" direction the same way. [Ch.1: 2 calls] [port: api_node.cpp]
 // Telltale's "right" is the -x direction, not +x.
@@ -202,7 +202,7 @@ float AgentGetPixelScale(Agent* agent);
 ?  AgentDistanceToAgent(/* arguments not studied */);
 // Returns the middle of the agent's clickable box, in its own frame or (true) in the world; nil if it has none. [Ch.1: 4 calls] [port: api_input.cpp]
 Vector3 AgentGetSelectionCenter(Agent* agent, bool world /*optional*/);
-// Turns a point given in the agent's own frame into a world point. [Ch.1: 2 calls] [port: api_input.cpp]
+// Turns a point given in the agent's own frame into a world point; for an agent hung on a bone, from the place at that bone (since patch 0112). [Ch.1: 2 calls] [port: api_input.cpp]
 Vector3 AgentLocalToWorld(Agent* agent, Vector3 localPoint);
 // Turns a world point into the agent's own frame (from the name). [not used by ch.1] [not ported]
 ?  AgentWorldToLocal(/* arguments not studied */);
@@ -576,7 +576,7 @@ A chore is a prepared little "scene performance" (animations, sounds, camera mov
 
 ```c
 // Starts a chore and returns its controller (nil if the chore isn't found). A name without ".chore" gets it added. [Ch.1: 33 calls] [port: api_chore.cpp]
-// Ch.1 sometimes adds a priority, and a pair of names that plays the chore's "default" agent on another agent. The port uses both (the priority counts as the controller's priority, and for the pose, where the higher one is on top; a trigger's chore at -999 sits just above the walk animator's idle); pairs other than "default" are only logged.
+// Ch.1 sometimes adds a priority, and a pair of names that plays the chore's "default" agent on another agent. The port uses both (the priority counts as the controller's priority, and for the pose, where the higher one is on top; without one it is 100; a trigger's chore at -999 sits just above the walk animator's idle at -1000: chapter 2.7); pairs other than "default" are only logged.
 Controller* ChorePlay(Chore* chore, float priority /*optional*/, const char* agentInChore /*optional*/, const char* replacementAgent /*optional*/);
 
 // Swaps an agent the chore was made for with another agent (from the name). [Ch.1: not used by ch.1] [port: not ported]
@@ -779,6 +779,7 @@ bool DialogIsSoloItemRunning(int dialogID);
 
 // Returns the text of a named text entry in a .dlg file, in the current language; "" if none. [Ch.1: 17 calls] [port: api_dialog.cpp]
 // Director's comments in [brackets] and acting notes in {braces} are removed unless the preference keeps them.
+// The port, on the Vita: chapter 1's hints come from ui_text_ipad.dlg and ui_text_ps3.dlg where those have them (touch screen and stick instead of mouse and keys; patch 0114).
 const char* DialogGetText(const char* dlgFile, const char* textName);
 
 // Forgets everything dialogs remember (which lines were already said, and so on). [Ch.1: 1 call] [port: api_dialog.cpp]
@@ -2864,7 +2865,7 @@ float PathAgentGetSpeedScale(Agent* agent);
 void PathAgentSetSpeedScale(Agent* agent, float scale);
 
 // Gives the spot where a character should stand to use an object. [Ch.1: 1 call] [port: api_walk.cpp]
-// In front of the object, at both their walk radii added together, along the object's "Use Direction".
+// In front of the object, at both their walk radii added together, along the object's "Use Direction". An object that hangs on a bone: from the place at that bone (since patch 0112).
 Vector3 PathAgentGetUsePosition(Agent* agent, Agent* target);
 
 // Limits how long a walk may be (from the name). [not used by ch.1] [not ported]

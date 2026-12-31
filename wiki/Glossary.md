@@ -15,7 +15,7 @@ Words used in this wiki and in `RECON.md`, in plain language.
 | **Bone / skeleton** | The hidden joints a character mesh bends around. Posing = working out every bone's place this frame. |
 | **C heap** | The memory the program's own `malloc` / `new` use, apart from vitaGL's pools. On the Vita its size is chosen as the program starts: 200 MB when at least 300 MB are free (the extended memory), else 136 MB. |
 | **Camera facing** | A mesh that always turns towards the camera (glow balls, the combine circles): the camera's rotation plus half a turn about the up axis. |
-| **Camera layer** | A camera slot a chore creates; the newest layer's camera is the view. |
+| **Camera layer** | A camera slot that a chore creates when it animates the scene. The layer of the higher chore is the view, and among equal ones the newest (see "Height"). |
 | **Cut-out** | A mesh part whose see-through pixels are thrown away (`discard`) by an alpha threshold, like leaves on a tree layer. |
 | **Chore** | A timeline that animates agents: animations, sounds, voices, property changes, cameras. |
 | **Contribution** | A chore resource's weight, 0 to 1 (used to fade in and out). |
@@ -35,7 +35,8 @@ Words used in this wiki and in `RECON.md`, in plain language.
 | **GOG** | The shop whose PC release the port is made and checked with. |
 | **Ghidra** | The free reverse-engineering tool used to read the original programs. |
 | **Flotsam** | The island where chapter 1 goes on after the ship; its beach is the first location past the deck. |
-| **Glow** | An after-effect that blurs bright parts over the picture. The Vita uses a cheaper "lite glow" without screen copies (since 0ef7235). |
+| **Glow** | An after-effect that blurs bright parts over the picture. The Vita uses a cheaper "lite glow" without screen copies (since 0ef7235); since patch 0111 it is made before the picture and added where the glowing things stand, so that what is nearer hides it. |
+| **Height** | The number that says which of several controllers a bone listens to: 100 for a scene's chore, 0 for a bare animation, -599 for a walk, -600 for a mood, -1000 for the idle. The highest wins, equal ones are mixed (chapter 2.7). |
 | **Held pose** | The last frame of a finished chore animation, kept (at its current contribution) under the chore's playing parts and over the idles. Bones that nothing moves any more also stay where the last animation left them (since patch 0080). |
 | **Hotspot key** | F4, the Vita's L. In the original, holding it darkens the picture except the objects you can use. The port shows the usable objects' names instead (since f6f3121), and on the island's map the names of the places one can go to (since 2026-12-24). |
 | **GXM** | The Vita's own low-level graphics interface; vitaGL is built on it. Sending draws through GXM directly is a possible later 60 fps step; a first step (edd8983) reads what vitaGL compiled for each shader variant, but nothing draws through it yet. |
@@ -47,7 +48,7 @@ Words used in this wiki and in `RECON.md`, in plain language.
 | **Leaf rule** | A change to a property set nothing inherits from only invalidates that set's cached answers. |
 | **Lightmap** | A pre-baked lighting picture for a surface. |
 | **Lip sync / phoneme** | Mouth shapes timed to a voice line. |
-| **Loading screen** | The ring of three pictures shown while New Game or a new place loads. It ends once the new place has been drawn and half a second of frames has run smoothly. |
+| **Loading screen** | The ring of three pictures shown while New Game or a new place loads. It ends once the new place has been drawn and three frames in a row have come quickly (half a second of them before patch 0100). |
 | **Location change** | Moving to another place of the game (`Game_EndScene`, a new scene opened): dialogs end, and the port frees what the new place doesn't use. |
 | **Look-at** | A procedural head turn towards a target. |
 | **Look-ats off** | A look-at resource with no target: it turns nothing, but holds and weakens lower look-ats on the same bone. |
@@ -60,6 +61,7 @@ Words used in this wiki and in `RECON.md`, in plain language.
 | **Override (texture)** | Swapping a mesh part's texture through an agent's property. |
 | **Phoneme table (`.ptable`)** | Maps each mouth shape to a mouth pose for one character. |
 | **`prefs.prop`** | The game's saved settings (volumes, subtitles, hints), kept in the save folder. |
+| **ARM run** | The port's own programs built for the Vita's kind of processor and run on a Linux PC by `qemu-arm` (`tests/arm/build.sh`, since version 1.3): no window, no sound and no Vita, but the processor's own rules (chapter 5.2). |
 | **Automatic player** | `tests/port/player.lua` run by `script_run --play`: plays chapter 1 from New Game to the credits in about 2 minutes, with clicks through the port's own picking; with `tests/port/player_2.lua` after it, chapter 2 (since 2026-12-24); chapters 3 to 5 have players of their own too (since 2026-12-25 and 26). Used as a check after every larger change ("the chapter is won"). |
 | **Background loads** | Models and pictures the open scenes name but do not show yet, read and unpacked by a background thread, so the frame that first shows them does not stall (`render/later_loads.h`, chapter 8.7). |
 | **Extended memory** | The larger share of the Vita's main memory a game gets when its `param.sfo` asks for it (ATTRIBUTE2 = 12): 365 MB instead of 256. It takes one install of the `.vpk` with VitaShell. |
@@ -100,4 +102,4 @@ Words used in this wiki and in `RECON.md`, in plain language.
 
 ---
 
-Next: [14. The script API](Script-API) · [Home](Home)
+[Home](Home)

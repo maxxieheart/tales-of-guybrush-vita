@@ -48,6 +48,9 @@ Quirks of the original are kept and documented, never "fixed" silently.
 | Dec 24 | Models, pictures, talks and saves prepared in the background instead of in the frame; the drawing works out only what changed; shorter loading screens; place names on the island's map; a 75-minute play on the Vita and the freezes it showed after changes of place; **chapter 2** plays from New Game to the credits on the PC; the choice of the chapter at the start; an installer for players; saves, inventory and memory without freezes (patches 0074-0079) |
 | Dec 25-26 | **Chapters 3, 4 and 5** play from New Game to their credits on the PC; encrypted archives read; lights chosen for each part and see-through parts ordered as the PC game does; the idols' wheels and the weather vane (patches 0080-0082); all five chapters in one Vita build and in the installer |
 | Dec 27 | The hidden content of all five chapters written down; lines that borrow a recording, Morgan's shouts and the manatees' voices; 36 scenes have their own cameras back (patches 0085-0090); version 1.1. One of each sound is heard, as in the original; two files the game lacks repaired; L names the places on the maps of chapters 2 and 5 (patches 0092-0095); version 1.2 |
+| Dec 28-29 | Loading: a chapter's small files, and what the places nearby need, are read while the player is still elsewhere; the loading screen ends sooner; the freezes that the long play of version 1.0 had shown after saves, at the sea maps and at the start (patches 0097-0101) |
+| Dec 30 | Version 1.2 played on the Vita for 85 minutes (chapter 2), with one crash. **All five chapters held against the original**, place by place, from all their cameras, and 36 conversations: some forty differences found, and all but a few small ones mended, among them poses, moods, cameras, lights and the glow; the hints speak of the Vita's touch screen and stick (patches 0103-0114) |
+| Dec 31 | The crash found and mended: a `static` that several threads used for the first time at once. The game's own code run on the Vita's kind of processor, all five chapters to the credits; version 1.3 (patches 0115-0117) |
 
 The day-by-day detail is in
 [`RECON.md`](https://github.com/maxxieheart/tales-of-guybrush-vita/blob/main/RECON.md), the
@@ -83,7 +86,7 @@ project's working log.
 | `src/app/` | the game program (`game_main.cpp`), loading screen, fps overlay, update worker |
 | `src/platform/` | PC (SDL2 + OpenGL) and Vita (VitaSDK + vitaGL) layers, adapted from an earlier port's platform layer |
 | `src/lua/`, `src/speex/` | Lua 5.1.4 with Telltale's changes; the Speex decoder |
-| `tests/` | `render_shot`, `script_run`, `play`, checks; `tests/oracle/` the proxy DLL and its scripts; `tests/port/player.lua` the automatic player |
+| `tests/` | `render_shot`, `script_run`, `play`, checks; `tests/oracle/` the proxy DLL and its scripts; `tests/port/player.lua` the automatic player; `tests/arm/` the same programs for the Vita's kind of processor (with version 1.3) |
 | `tools/` | Python format readers, survey tools, Ghidra scripts, Vita scripts (`tools/vita/`, including the vitaGL patch), comparers |
 | `docs/` | design notes |
 | git-ignored | `disc/` (iPad data), `pc/` (PC game), `exe/`, `ghidra/`, `out/`, `build/`, `tmp/`, `third_party/` |
@@ -123,16 +126,29 @@ The PC game: `build/pc/tomi.exe <data folder>`, for example from
 
 Python tools: `python -I tools/...` (always `-I`, so nothing from the data folders is imported).
 
-## 1.7 Status (2026-12-27)
+## 1.7 Status (2026-12-31)
 
-- **Chapters 1 to 5 each play from New Game to the credits on the PC**, by the automatic player, with 0 script errors
-  ([Chapter 1 inside](Chapter-1-inside), 6.9 to 6.13). Version 1.2 did so too. That run checked the
-  scripts only: no pictures of it were compared.
-- **On the Vita** all five chapters are there, with the choice between them. Chapter 1 has been
-  played there for hours (the build of 2026-12-24: 75 minutes in one go). Chapter 2 has been
-  played there for about 1.5 hours (the code of version 1.0, 0 script errors). The changes of versions 1.1 and 1.2 have not
-  been tried there yet (1.1 ran for about 3 minutes, in a part of chapter 2 without any of them). **None of chapters 2 to 5 has been
-  played through on the Vita.**
+- **Chapters 1 to 5 each play from New Game to the credits**, by the automatic player, with 0 script errors: on the
+  PC, and version 1.3 also as code for the Vita's kind of processor ([Checking against the real
+  game](Checking-against-the-real-game), 5.2). Since 2026-12-30 every place of all five has been compared with the
+  original in pictures as well, from all of its cameras ([Chapter 1 inside](Chapter-1-inside), 6.14).
+- **On the Vita** all five chapters are there, with the choice between them. Chapter 1 has been played there for hours
+  (the build of 2026-12-24: 75 minutes in one go). Chapter 2 has been played there for about three hours in all, as
+  far as the sea battle, with versions 1.0 and 1.2: 0 script errors, and one crash in 1.2. **None of chapters 2 to 5
+  has been played through on the Vita**, and of 3 to 5 no play there is recorded.
+- **Version 1.3 is built and tested on PCs; no play of it on a Vita is recorded yet.** The repository still holds
+  version 1.2: what this wiki says about patches 0096 to 0117 is not in its code yet.
+- **New in version 1.3:**
+  - the crash on arriving at Spinner Cay is mended ([Mistakes and lessons](Mistakes-and-lessons), 10.3);
+  - loading: what the next places need is read while the player is still here. On a PC held to the memory card's speed
+    91 changes of place took 36 s instead of 154 ([Vita performance](Vita-performance#810-loading-what-is-read-when),
+    8.10);
+  - some forty differences from the original in pictures, movements and cameras, in all five chapters, are gone but
+    for a few small ones ([Chapter 1 inside](Chapter-1-inside), 6.14);
+  - lamps no longer glow through walls and people ([Porting to the PS Vita](Porting-to-the-PS-Vita), 7.4), and what is
+    out of the picture is not drawn ([Vita performance](Vita-performance), 8.8);
+  - chapter 1's hints speak of the touch screen and the stick, not of a mouse and keys ([Porting to the PS
+    Vita](Porting-to-the-PS-Vita), 7.3).
 - **New in version 1.2:** only one of several equal sounds is heard, and a script's marks do not reach a chore's sounds
   ([How Telltale Tool works](How-Telltale-Tool-works), 2.11); the merfolk's tool open and the sunset in Morgan's sword
   ([Chapter 1 inside](Chapter-1-inside), 6.9); L names the places on the maps of chapters 2 and 5 (2.12).
@@ -151,11 +167,12 @@ Python tools: `python -I tools/...` (always `-I`, so nothing from the data folde
 - **On the Vita** the game asks for the extended memory (365 MB; C heap 200 MB) and runs at 30 fps
   by default (Settings > Graphics > Frame Rate: Auto, 30, 60). The opening once measured about
   **52 fps**; Flotsam is heavier (the docks' drawing took about 27.5 ms in a median frame). Loading a
-  location went from about 46 s to 12-14 s, and then to 1.5-6 s.
-- The background loading, the drawing that works out only what changed and the shorter loading
-  screens of 23-24 December were played on the Vita for 75 minutes on 2026-12-24: loading screens of 1.5 to 6 s, 30.1 fps
-  on average ([Vita performance](Vita-performance), 8.10). What came after (patches 0072 to 0082) has not been measured
-  there in a long play.
+  location went from about 46 s to 12-14 s, then to 1.5-6 s, and in version 1.2 to 1.9 s on average.
+- The background loading, the drawing that works out only what changed and the shorter loading screens of 23-24
+  December were played on the Vita for 75 minutes on 2026-12-24: loading screens of 1.5 to 6 s, 30.1 fps on average.
+  Version 1.2 was played there for 85 minutes on 2026-12-30: 113 loading screens of 1.9 s on average, 8.2 s at the
+  longest, and 32 fps on average ([Vita performance](Vita-performance), 8.11). What came after (version 1.3) has not
+  been measured there.
 - With more than one chapter on the Vita the game starts with a choice of the chapter. Chapters 3 and 4 have encrypted
   archives; the port decrypts them with the key that it reads at run time from the player's own exe.
 - Open items: [Chapter 1 inside](Chapter-1-inside) (6.8) and

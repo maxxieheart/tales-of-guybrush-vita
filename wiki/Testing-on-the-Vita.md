@@ -92,7 +92,13 @@ edits in it. Two ways have been used:
   any cancelled or restarted snapshot build run `ninja -t clean`.
 
 **Keep the build folder of every installed build** until the next install: its unstripped
-`tomi_game` is the only way to read that build's crash dumps (9.8).
+`tomi_game` is the straight way to read that build's crash dumps (9.8 says what to do without it).
+
+**Installing a new version without a PC.** Everything can be done on the Vita itself: put the `.vpk` on the memory
+card, and in VitaShell press X on it and choose Install. It goes over the old version; the bubble need not be deleted
+first. The game's files, the saved games and the settings are in `ux0:data` and stay as they are. The first start of a
+version whose shaders changed takes about half a minute longer (vitaGL compiles and keeps the new ones). The third
+line of the log then names the version (9.6).
 
 ### The installer for players
 
@@ -177,8 +183,9 @@ and drops the oldest: five logs are kept.
 
 Lines to look for:
 
-- the first line: the **build date and time** (check it's the build you installed);
-- `clocks: ARM 444, GPU 222, bus 222, GPU bus 166 MHz`, `data in ux0:data/tomi_pc`, one line per
+- the third line, `Tales of Monkey Island (tomi-vita) 1.3, built <date> <time>, data in ux0:data/tomi_pc`: the **build
+  date and time** and, since version 1.3, the version (check it's the build you installed);
+- `clocks: ARM 444, GPU 222, bus 222, GPU bus 166 MHz` (the first line), one line per
   switch file found;
 - `memory: N MB free at the start, C heap 200 MB - the extended memory` (136 MB without it), and
   vitaGL's free RAM at the start;
@@ -195,6 +202,9 @@ Lines to look for:
 - `memory now: ...` at each location change and now and then, and
   `dialogs: N running, M queued ended` at a location change;
 - what the memory card took for a location's files (reads and time);
+- since version 1.3, what was read before it was needed: `small files: ... in memory`, `the next places: ... loaded in
+  the background`, `... more read into memory as they are packed`, `the archives' pages in memory: ...` ([Vita
+  performance](Vita-performance#810-loading-what-is-read-when), 8.10);
 - copies the graphics chip refused are counted and logged (they were the docks' broken pictures);
 - `drawing at W x H` (`res-720.txt` / `res-640.txt`, or the Resolution setting), `glow lite / full /
   off`, `vitaGL started` (with "smaller memory pools" when vitaGL couldn't get its full size), and
@@ -236,6 +246,20 @@ address into a place in the code:
    (fragmentation, [Vita performance](Vita-performance)). Look at the heap's area, not only at what is
    in use, before believing "plenty free".
 
+**What else is in a dump.** It is an ELF file (packed with gzip), and what it knows is in its notes: `MODULE_INFO`
+(which programs were loaded, and where), `THREAD_INFO` (each thread's **name**, why it stopped, and where),
+`THREAD_REG_INFO` (its registers) and `TTY_INFO2` (**the last lines that the program logged**, also those that never
+reached the card). So look first at which thread stopped, and write its place as `tomi_game@1+offset` (first segment,
+address less that segment's beginning): that is the same number whatever address the program was loaded at. The memory
+behind the registers is in the file too, as far as the Vita wrote it.
+
+**Without the build folder** (2026-12-31). The program that is installed can be turned back into an ELF, because
+`eboot.bin` is only packed, not encrypted ([Reverse engineering](Reverse-engineering), 4.8). It has no names. Build
+the same commit again with the same versions of the libraries: every function comes out the same, only at other
+addresses, and that build's `tomi_game` has the names. This way the crash at Spinner Cay was traced from
+`pte_osSemaphoreCancellablePend` up to a `static` inside a function that three threads had come to at once ([Mistakes
+and lessons](Mistakes-and-lessons), 10.3).
+
 A crash right at start-up after a code change that adds a field to a shared class, with nonsense
 like "program counter 0", points to a **mixed build** (some files compiled before the change): see
 9.4.
@@ -256,3 +280,8 @@ What the emulator does **not** show: the Vita GPU's float-to-int rounding, uploa
 drawing, copies the graphics chip refuses, the Vita's own pthread faults (a thread made with
 `sceKernelCreateThread` crashed at once in `std::condition_variable::wait` on the Vita only), and its
 timings are not the Vita's ([Porting to the PS Vita](Porting-to-the-PS-Vita)).
+
+**A third way, before either**: the game's own code as code for the Vita's kind of processor, run on a PC under
+`qemu-arm` (`tests/arm/build.sh`; [Checking against the real game](Checking-against-the-real-game), 5.2). It needs no
+Vita and no emulator, takes chapters from New Game to the credits by itself, and shows what the processor does not
+forgive.

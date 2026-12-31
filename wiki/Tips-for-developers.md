@@ -65,6 +65,12 @@ Short on purpose; each point links to the page that explains it.
 - **Build for the Vita too** before calling a change done (the Vita compiler is stricter), with
   `cmake` on the `PATH`, and read the build's own output to be sure it ran. A change to a shared
   header (for example `world.h`) needs a whole rebuild.
+- **Before every version for the Vita, run the game's own code on the Vita's kind of processor**
+  (`tests/arm/build.sh`, `qemu-arm`; [Checking against the real game](Checking-against-the-real-game), 5.2): New Game
+  to the credits in all five chapters, on any Linux PC. It shows crooked addresses, `char` without a sign and 32-bit
+  sizes, which the PC forgives. Then compare the system functions the program asks for with the last version's
+  ([Porting to the PS Vita](Porting-to-the-PS-Vita), 7.2).
+- No `<sstream>`, `<iostream>`, `<fstream>` or `<regex>` in code that the Vita links (0.4 MB of program for one line).
 - Before fixing something listed as open, **check `RECON.md` and the recent commits**: someone may
   already have fixed it (a duplicate dialog stop crashed the game).
 - Keep an eye on the drive's free space; clear old worktrees, build folders and shots.
@@ -98,8 +104,13 @@ Short on purpose; each point links to the page that explains it.
 - On the PC, `TOMI_SLOW_FRAMES` and `TOMI_LATE_LOAD_LOG` find most stalls before a Vita run does.
 - Full-screen cut-out layers need the plain cut-out shader, not the full one
   ([Porting to the PS Vita](Porting-to-the-PS-Vita)).
-- In threaded code: a waiting job must never run a job that depends on it. Threads that use the C++
-  library's waits must be pthreads on the Vita.
+- In threaded code: a waiting job must never run a job that depends on it. Threads that use the C++ library's waits
+  must be pthreads on the Vita: one made with `sceKernelCreateThread` may lock a `std::mutex`, but never wait on a
+  condition variable, a `std::future` or a join. A `static` inside a function hides such a wait; the port has its own
+  lock for those since version 1.3 ([Mistakes and lessons](Mistakes-and-lessons), 10.3).
+- **A loading screen is short when there is nothing left to load.** What a place needs is known while the player is
+  still at the one before ([Vita performance](Vita-performance#810-loading-what-is-read-when), 8.10). A new place
+  needs its line in `kWays`.
 - **There is no free core.** The posing helpers and the game update share cores 1-2 while the main
   core draws, and the sound thread has the highest priority on core 2; moving drawing work to the
   helpers made it slower on the Vita (4.3 against 2.2 ms).
@@ -114,6 +125,7 @@ Short on purpose; each point links to the page that explains it.
       ([Testing on the Vita](Testing-on-the-Vita), 9.4). Keep that build folder: its `tomi_game`
       reads a crash dump.
 - [ ] `ps` before every step; stop if another app is open.
+- [ ] Look at the log's third line: is it the version and the build time that you installed?
 - [ ] Check no switch files are left in `ux0:data/tomi_pc/` (the log lists those it found).
 - [ ] Keep-awake as found; never the timed form.
 - [ ] Align fps to the loading screen's end; compare like with like (the same stretch, the same
@@ -135,34 +147,30 @@ Short on purpose; each point links to the page that explains it.
 
 > **Spoiler warning:** names places, puzzles and scenes of several chapters.
 
-As of 2026-12-27:
+As of 2026-12-31:
 
-- **Measure the latest build on the Vita.** The changes of 23-24 December up to the shorter loading
-  screens were played for 75 minutes (play8, eboot 08f12314; [Vita performance](Vita-performance),
-  8.10): loading screens of 1.5 to 6 s, 0.8 long frames a minute, 52 sound drift jumps, no refused
-  copies; but freezes after nearly every change of place from minute 27 on (fixed since, patch 0072),
-  two ~500 ms frames still in "GPU sync", and a slow world copy under the loading screen (25 - 60 ms a
-  frame). The next build showed the heap's lock (play9; patch 0078 since). No long play of versions
-  1.1 and 1.2 is recorded yet. In the first one look again at the minutes after each change of
-  place, from the log's end as well as its start.
-- **Chapters 2 to 5 on the real Vita** ([Chapter 1 inside](Chapter-1-inside), 6.10 to 6.13): they play through on the
-  PC and are in the build on the console; none has been played through there. First: does the choice of the
-  chapter appear, does each chapter start, does Quit go back to the choice, does chapter 1 still find its saved games.
-  Then speed and memory in each chapter's heaviest places (Spinner Cay in chapter 2), and the loading of chapters
-  3 and 4, whose archives are decrypted as they are read.
-- **Poses kept after an animation ends, and look-ats** (patches 0080, 0081): the automatic player has taken all five
-  chapters to the credits with them, but no pictures were compared. Look at how characters stand, move and look at each
-  other; check against the real game.
+- **Version 1.3 on a Vita.** Nobody has reported from there yet. Is the crash on arriving at Spinner Cay gone? How
+  long are the loading screens now ([Vita performance](Vita-performance), 8.10 and 8.11, with the numbers of version
+  1.2 beside them)? What does the glow cost that is hidden by what stands before it, and is the frame rate at least
+  that of 1.2? Do the hints speak of the touch screen and the stick? If something looks wrong there that is right on
+  the PC, try these one at a time: `glow-through.txt`, `forced-no-depth.txt`, `draw-whole.txt`; if it is slower,
+  `glow-through.txt`, then `old-heights.txt` together with `pose-from-rest.txt` ([Switches
+  reference](Switches-reference)). In a long play look again at the minutes after each change of place, from the log's
+  end as well as its start.
+- **Chapters 2 to 5 on the real Vita** ([Chapter 1 inside](Chapter-1-inside), 6.10 to 6.13): chapter 2 has been played
+  there for about three hours, as far as the sea battle; of 3 to 5 no play is recorded. First: does each chapter
+  start, does Quit go back to the choice? Then speed and memory in each chapter's heaviest places, and the loading of
+  chapters 3 and 4, whose archives are decrypted as they are read.
 - **Version 1.1's camera cuts and voices** (patches 0085 to 0090): look on the Vita at the end of chapter 1 (Winslow in
   the crow's nest and at the wheel), LeChuck's entrance in chapter 2, and the manatees' voices and the opening of the sea
   floor in chapter 3 (268 KB of `french.langdb` are read there; the log says "manatees: 86 lines take another line's
   recording").
 - **Version 1.2's sounds** (patches 0092, 0093): listen on the Vita to music and voices in the merfolk leader's room (chapter
   2), and for sounds that are missing. Look at how long chapter 1 takes to start, since it opens chapter 2's picture archive
-  too (log: "the sword's reflection: from chapter 2"). Hold L on chapter 2's sea maps (patch 0095).
-- **Against the real game:** is the dock's own camera seen for a moment while the sailing scene of chapter 1 fades out? Is
-  Morgan silent in chapter 3's finale? Of the 36 scenes with their cameras back, only a few were looked at in pictures.
-- **Chapter 4's places against the real game**: its pictures are taken (`tmp/ch3/oracle/shots/tour_c4`), not compared.
+  too (log: "the sword's reflection: from chapter 2").
+- **Against the real game:** is the dock's own camera seen for a moment while the sailing scene of chapter 1 fades
+  out? Is Morgan silent in chapter 3's finale? The small differences left at the end of [Chapter 1
+  inside](Chapter-1-inside), 6.14.
 - **CIRCLE after loading a saved game**: no cause found; a log of build 9bbec58d or later has lines for it.
 - **What still drops frames** should be the graphics chip, vitaGL or the memory card: on the PC, 96
   minutes of play had only 69 updates over 2 ms and no single cause.
@@ -173,17 +181,15 @@ As of 2026-12-27:
 - **Flotsam's beach on the Vita**: the specular (~22 of 38 ms of GPU) is on characters only; measure
   the beach again with that, the vertex ranges and light-set cache, the lite glow and the
   Performance resolution (720 × 408).
-- **Memory**: the C heap fragments over long play; the crash is stopped (a picture that finds no
-  room is skipped) but the gaps are not, and a skipped picture is simply not drawn. Watch the log's
-  "memory now" lines. Chapter 2's heap grew to 161 MB because of one 48 MB animation; since patch 0077 it should be less,
-  but it has not been measured again.
-- **The memory and thread checkers** have run on parts of patches 0077 and 0078 (chapter 2's animations, each thread's
-  own small blocks), and not yet on the whole program with them.
-- **The engine's own priorities** for the walk animator, moods, triggers (-999) and glances (-597) are
-  not known: they were put in an order that fits every recording. An oracle recording of a trigger's
-  chore over a walk would settle -999.
+- **Memory**: the C heap fragments over long play; the crash is stopped (a picture that finds no room is skipped) but
+  the gaps are not, and a skipped picture is simply not drawn. Watch the log's "memory now" lines. In version 1.2's
+  plays of chapter 2 it stood at 120 to 128 MB at the end, its area at 138 to 178 of 200. Version 1.3 keeps up to 40
+  MB of packed files there as well, and gives them back when room is needed: to be watched.
+- **The memory and thread checkers** have run on version 1.3's code through several places of each chapter: no
+  finding, but for an old one in the PC's sound output (`plat_audio_sdl.c`). Whole chapters under them were last run
+  with earlier versions.
 - **The walk after a turn**: the port's step is up to 0.15 s behind the real one's (the original's
-  previous-frame transform).
+  previous-frame transform). And after a click Guybrush sets off about 0.3 s later in the original.
 - **1,086 ms in "scripts"** once, just after arriving in jungle 5 on the Vita, with nothing known that
   takes that long.
 - **An idol of the jungle after loading a game saved next to it** needed a call the scripts leave out;
@@ -209,7 +215,9 @@ As of 2026-12-27:
   `Game_RunSceneDialog` runs ([Checking against the real game](Checking-against-the-real-game), 5.2);
   to compare them with the real game, the oracle's `allitems.txt` / `allitems2.txt`.
 
-Solved since the last list: chapters 3 to 5 on the PC with their encrypted archives and automatic players, the
-over-bright docks on the Vita, the idols' wheels and the weather vane; the finale's dark horizon (a part's own ambient colour), the voodoo
-swirl's size (it matched), the deck's music, the "blank" Telltale card (screenshot timing), the
+Solved since the last list: the engine's own heights for idles, moods and triggers (measured, chapter 2.7), chapter
+4's places and all others against the real game, poses and look-ats compared in pictures (chapter 6.14), the names on
+the sea maps. Solved before: chapters 3 to 5 on the PC with their encrypted archives and automatic players, the
+over-bright docks on the Vita, the idols' wheels and the weather vane; the finale's dark horizon (a part's own ambient
+colour), the voodoo swirl's size (it matched), the deck's music, the "blank" Telltale card (screenshot timing), the
 docks' broken pictures, the half-second freezes, the endless monkey calls, the docks' follow camera.

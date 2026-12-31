@@ -198,6 +198,7 @@ All in `tests/`, built into `build/pc/`. Run from the data folder.
 | `ttarch_check`, `lua_check`, `meta_check`, `meta_tree`, `walk_check`, `vox_check`, `pose_check`, `tex_compare`, `mesh_compare` | format and data checks |
 | `load_many_check`, `later_loads_check` | every model and picture the same when loaded ahead, in the background, or plainly |
 | `dxt_mips_check`, `dxt_store_check` | the compressed pictures' smaller sizes and their storage, byte for byte |
+| `save_later_check`, `blocks_check`, `file_pages_check` | saved games on a slow card, the threads' small blocks, the archives' pages in memory (below) |
 
 ### `render_shot`
 
@@ -302,17 +303,45 @@ More ways to use it:
   and each open place's floor with the pieces that are off.
 - **Small programs of their own**: `save_later_check` (random saves, reads and deletions with a slow card: every answer
   as if each had been done at once), `blocks_check` (the threads' stores of small blocks: sizes, hand-over between
-  threads, nobody writes into another's).
+  threads, nobody writes into another's), `file_pages_check` (random reads of an archive against the plain file, with
+  much memory left and with little).
 - **The Vita's own allocator under the game on the PC.** glibc's malloc hides what newlib's does. Its source is one
   file, `newlib/libc/stdlib/_mallocr.c` in VitaSDK's newlib (GitHub); compiled into a small library with `malloc`,
   `free` and the rest as its names, a counter in each of its loops, and put before the C library with `LD_PRELOAD` -
   for the 32-bit `script_run` also the memory as on the Vita (`--mem n`).
 - **A whole chapter beside the real game**: every place in turn in the real game and in the port, each real picture with
-  the port's nearest one. Several drawing faults of chapters 3 and 5 were found that way.
+  the port's nearest one. Several drawing faults of chapters 3 and 5 were found that way. Since 2026-12-30 all five
+  chapters have been through it, with their draw calls and conversations: 5.5.
 - **The order of the draws**: the oracle's `tracestep <n>` repeats `trace` every n frames, `TOMI_LIST_BLENDED=1` lists
   the port's see-through parts; the two are compared pair by pair by their triangle counts.
-- **The Vita's drawing on the PC** needs two switches together, `TOMI_SHADER_LITE=1 TOMI_NO_VND=1`. With the first alone
-  the over-bright docks stayed hidden.
+- **The Vita's drawing on the PC**: `TOMI_LIKE_VITA=1` (patch 0109): its lighter shaders, only characters shine,
+  half-size rain, the lite glow. Before that it took two switches together, `TOMI_SHADER_LITE=1 TOMI_NO_VND=1`; with
+  the first alone the over-bright docks stayed hidden.
+- **As little memory as the Vita has**: `TOMI_HEAP_SIM=n` (as if the C heap were n MB large; 280 is about the Vita's
+  200, because a pointer on the PC is twice as long) and `TOMI_VIDEO_SIM=93,57` (its two kinds of graphics memory).
+
+### The game's own code on the Vita's kind of processor
+
+Since 2026-12-31, on Linux. `tests/arm/build.sh` builds `tomi` and `script_run` as ARM code, with the processor
+options of the Vita's build, and `qemu-arm -cpu cortex-a9` runs them, 60 pictures a second in most places. The window,
+the sound card and OpenGL are empty (`tests/arm/nothing.c`). Everything before the drawing calls is the real code:
+loading, the helper threads, animation, lights, skinning, sorting, the sound's mixing.
+
+What shows there and not in a PC program:
+
+| | On the PC | There, as on the Vita |
+|---|---|---|
+| a float, a pair or a block of numbers read from an address that is no multiple of 4 (`vldr`, `ldrd`, `ldm`) | works | the program stops |
+| `char` | has a sign | has none |
+| a number too large for an `int`; a negative one made `unsigned` | nonsense; wraps round | the largest `int`; 0 |
+| `size_t`, pointers | 64 bits | 32 bits |
+| the NEON code | not in the program | runs |
+
+What it cannot show: the Vita's own C library and its pthreads, vitaGL and the graphics chip, its memory and its speed.
+
+Version 1.3 went through it before it was given out: the automatic player from New Game to the credits in all five
+chapters (300,000 pictures each), and the game program through several places of each. 0 script errors, the same
+places and as many warnings as on the PC. **Run it before every version that somebody is going to install.**
 
 ## 5.3 Comparing pictures and numbers without fooling yourself
 
@@ -366,6 +395,8 @@ Before a change is committed:
 - **The automatic player**: "THE CHAPTER IS WON", 0 script errors in 250,000 frames (5.2).
 - `load_many_check` and `later_loads_check`: every model and picture the same read ahead, in the
   background and read plainly.
+- Before a version goes out: the game's own code on the Vita's kind of processor (5.2), the memory checker and the
+  thread checker through several places of each chapter.
 - Sound: `script_run -a` byte-identical.
 - For caches: run both paths and compare on every reuse (`TOMI_PROP_MEMO_CHECK=1`,
   `TOMI_INHERIT_CHECK=1`, `TOMI_SAVE_CHECK=1`, `TOMI_SNAP_CHECK=1` over 4800 frames). **Test the
@@ -414,3 +445,41 @@ reconfigure fails silently and the "after" build is really the old one. This hap
 meaningless A/B. Likewise, a working folder with unfinished edits in it can crash where a clean copy
 of the same commit does not: compare and install only from a clean copy. For snapshot builds made
 with `git archive`, see [Testing on the Vita](Testing-on-the-Vita) (9.4: extract with `tar -m`).
+
+## 5.5 Both games side by side, chapter by chapter (2026-12-30)
+
+> **Spoiler warning:** names places and characters of all five chapters.
+
+All five chapters of the original ran on Linux (Wine, no graphics chip) and were led through the same places as the
+port, by the same script. That found some forty differences that nobody had reported, because hardly one looks like a
+fault without the original beside it. What they were is in [Chapter 1 inside](Chapter-1-inside), 6.14; the rules
+behind them in [How Telltale Tool works](How-Telltale-Tool-works), 2.7, 2.9 and 2.12. The scripts for it are not in
+the repository yet.
+
+- **The tour**, a script and a list of places: each row has a scene, its script and the story's switches as the
+  automatic player's saved game has them. The script opens the place, waits until the player could act, goes through
+  all of the place's cameras and keeps a picture of each. 1,519 pictures, both games. A row can also ask questions:
+  where every agent stands, which lights are on, what a scene does second by second.
+- **The draw calls**: a `d3d9.dll` between the game and Wine's writes down every draw of the pictures that are kept:
+  triangles, pictures (by a checksum of their first 4 KB, so they have names), blending, depth, culling, the shaders'
+  numbers. The port writes the same for its own. Scripts lay both lists over each other: some 180,000 draws, compared
+  in depth, blending, culling, order, pictures, lights and the lamps' reach. What was left over was a rule not known
+  yet, each time.
+- **The conversations**: a click on each person who can be talked to, then always the line chosen least so far. Each
+  change of the camera, the spoken line, the moods, what is shown and which lamps are on is written down with its
+  time. 36 conversations, 559 camera cuts and 711 changes of mood: the same in both, but for a greeting that is drawn
+  by lot and for one picture of the walking camera that the original shows before the choices. What did differ was how
+  long a mood lasts (2.7).
+- **Trying a rule out**: change *one* thing in the original at a quiet place (a lamp's distances, a thing's layer, a
+  priority) and look at what changes in its draws. All the numbers in chapters 2.7, 2.9 and 2.12 that say "tried" or
+  "measured" come from this.
+
+**Look at old beside new as well.** Chapter 1 had been held against the original long before, so at first it was only
+compared with the state before these changes. Two things came up: LeChuck's eyes had just become dull by a change made
+for chapter 3, and De Singe's lab looked the same before and after, but not like the original: its cameras had been
+wrong since the beginning. Nobody had seen that, because the lab was only ever looked at without its original.
+
+Traps: the original seeds its idles by the clock, so arms and faces differ from picture to picture; it runs at 5 to 10
+pictures a second here, so its times are coarse; `ControllerFind` finds a chore only while it plays;
+`Game_RunSceneDialog` and `Dialog_Run` start no conversation from outside, a click does (`Game_OnMouseL`,
+`Game_OnMouseLUp`); on a place's first pictures the light may still be fading in.

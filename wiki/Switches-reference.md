@@ -16,9 +16,10 @@ the graphics chip are read before the choice, from chapter 1's folder: `gxm.txt`
 `gpu-wait-sleep.txt`, `msaa.txt`, `res-720.txt`, `res-640.txt`, `shader-cache-own.txt`; `chip-uploads.txt`,
 `loose-uploads.txt` and `dxt-mips-16.txt` with the first picture, so put them into both.
 
-This list was collected on 2026-12-16 from the source and checked against it again on 2026-12-17,
-2026-12-21, 2026-12-24 and 2026-12-26; those of patches 0085 to 0093 were added on 2026-12-27. If in doubt, search the code for the name (`getenv("TOMI_` and
-`plat_file_open` / `data_switch` for the files).
+This list was collected on 2026-12-16 from the source and checked against it again on 2026-12-17, 2026-12-21,
+2026-12-24 and 2026-12-26; those of patches 0085 to 0093 were added on 2026-12-27, those of patches 0097 to 0114
+(**version 1.3**, whose code is not in the repository yet) on 2026-12-30. If in doubt, search the code for the name
+(`getenv("TOMI_` and `plat_file_open` / `data_switch` for the files).
 
 Gone (no longer read):
 
@@ -51,15 +52,25 @@ Gone (no longer read):
 | `fps-hide.txt` | no fps overlay for one run (normally Settings > Graphics > FPS Counter, saved as `port-fpscounter.txt`) |
 | `dof-on.txt` / `dof-off.txt` | depth of field on / off for one run (default on on the PC, off on the Vita; normally Settings > Graphics > Depth of Field, saved as `port-dof.txt`) |
 | `rain-full.txt` / `rain-half.txt` | full-size rain (Vita default: half) / half-size rain on the PC (`TOMI_RAIN_FULL`, `TOMI_RAIN_HALF`) |
+| `glow-through.txt` | the lite glow added over everything, after the picture (`TOMI_GLOW_THROUGH`; before patch 0111: lamps shone through walls and people) |
+| `glow-same.txt` | every glowing part glows, with the same strength all over, and nothing small hides it (`TOMI_GLOW_SAME`; before patch 0111: halos around chapter 5's ghosts, one white spot at chapter 4's balcony door) |
 | `glow-on.txt` / `glow-off.txt` | Vita: the full glow after-effect (two screen copies) / no glow at all. Default since 0ef7235: the lite glow (before: no glow) |
 | `spec-lm.txt` / `spec-all.txt` | Vita: specular also on lightmapped parts / on everything, the PC's way (default since 6bb4458: characters only); either also gives lightmapped parts the PC's ambient rule back |
 | `no-spec.txt` / `no-env.txt` | Vita: no specular highlights / no reflection maps (to measure their cost) |
+| `draw-whole.txt` | a model is drawn whole as soon as some of it is in the picture (`TOMI_DRAW_WHOLE`; before patch 0110) |
+| `glass-dull.txt` | Vita: the glass over chapter 4's idols without its shine (`TOMI_GLASS_DULL`; before patch 0109) |
 | `shader-full.txt` | Vita: the PC's full shaders (per-pixel lighting and bump maps) instead of the lighter ones, to measure what they cost (e6af6c0) |
 | `draw-each.txt` | every part of a model in a draw call of its own (`TOMI_DRAW_EACH`; before patch 0046) |
 | `draw-no-range.txt` | draws without their vertex range (`glDrawElements`, before 0c39d1a) |
 | `res-720.txt` / `res-640.txt` | Vita: draw at 720 × 408 / 640 × 368, scaled up by the display (5093620). Normally chosen in Settings > Graphics > Resolution (Full / Performance = 720 × 408, from the next start; saved as `resolution.txt` in the save folder, 185d425 / cfe3452); a switch file wins over the setting |
 | `parts-cores.txt` | make the draw list's mesh parts on the helper cores (`TOMI_PARTS_CORES`; 9a3c970, off by default since 73de4ab: slower on the Vita, 4.3 against 2.2 ms on the beach) |
 | `keep-loaded.txt` | keep every model and picture at a location change (before ef6b790; `TOMI_KEEP_LOADED`) |
+| `loading-half.txt` | the loading screen ends after half a second of frames under 70 ms, not after three under 100 ms (`TOMI_LOADING_HALF`; before patch 0100) |
+| `next-places-off.txt` | nothing is loaded for the places that may come next (`TOMI_NO_NEXT_PLACES`; before patch 0100) |
+| `release-all.txt` | at a location change every model and picture that the new place does not show goes, whether there is room or not, after its own have come (`TOMI_RELEASE_ALL`; before patch 0100). Nothing is loaded for the next places then either |
+| `small-files-off.txt` | the chapter's small files stay in the archives (`TOMI_NO_SMALL_FILES`; before patch 0099) |
+| `file-pages-off.txt` | what was read from the archives is not kept as it is packed (`TOMI_NO_FILE_PAGES`; before patch 0099) |
+| `fill-here.txt` | the drawing's thread puts every picture into the graphics memory itself (`TOMI_FILL_HERE`; before patch 0100) |
 | `free-at-once.txt` | at a location change the old place's models and pictures go as soon as its scenes have closed, also those that the new place uses (`TOMI_FREE_AT_ONCE`; before patch 0050) |
 | `keep-anims.txt` / `flush-anims.txt` | at a location change never free animations (before a57c2f2; `TOMI_KEEP_ANIMS`) / always free them, not only under 56 MB of C heap left (`TOMI_FLUSH_ANIMS`) |
 | `flush-all.txt` | when the C heap gets short, all animations that nobody plays go at a location change, not only the ones used longest ago (`TOMI_FLUSH_ALL`; before patch 0072: the freezes of a 75-minute play) |
@@ -70,6 +81,16 @@ Gone (no longer read):
 | `pvrtc-off.txt` | iPad PVRTC textures decoded on the CPU (Vita3K needs it) |
 | `serial.txt` | old frame mode: one thread, drawing from the live world |
 | `draw-anew.txt` | the drawing's list (agents, parts, light sets, order) and the scene's lights made anew for every frame (`TOMI_DRAW_ANEW`; before patches 0045 and 0049). The tests' switches that change single parts (`TOMI_SKIP_SET`, `skip-agents.txt`, `no-cull.txt` ...) do that too |
+| `ambient-dimmer.txt` | an ambient light's "Light Dimmer" counts (`TOMI_AMBIENT_DIMMER`; before patch 0107: the figurehead in chapter 3's belly in the dark) |
+| `lamp-no-end.txt` | a lamp's distances as they are given, and one with both the same has no end (`TOMI_LAMP_NO_END`; before patch 0107: bright dots along the sail in the manatee's mouth) |
+| `no-default-lights.txt` | a part whose group has no light gets none, not those of the group "default" (`TOMI_NO_DEFAULT_LIGHTS`; before patch 0107) |
+| `self-lit-lamps.txt` | parts that shine by themselves are lit like all others (`TOMI_SELF_LIT_LAMPS`; before patch 0107) |
+| `no-negative-light.txt` | a lamp with a colour below 0 takes no light away (`TOMI_NO_NEGATIVE_LIGHT`; before patch 0113: the rock island of the prologue a little too red) |
+| `no-bone-camera.txt` | cameras that hang on a bone, and what a walking camera looks at, stand at their owner's feet (`TOMI_NO_BONE_CAMERA`; before patch 0112: Guybrush's legs in De Singe's lab) |
+| `mouse-hints.txt` | Vita: chapter 1's hints speak of the mouse and of W, A, S and D, as on the PC (`TOMI_NO_TOUCH_HINTS`; before patch 0114). On the PC `TOMI_TOUCH_HINTS=1` shows the Vita's |
+| `forced-no-depth.txt` | "Render Force As Alpha" and a given constant alpha say nothing about depth (`TOMI_FORCED_NO_DEPTH`; before patch 0108) |
+| `mode5-alpha.txt` | added light always times its picture's alpha (`TOMI_MODE5_ALPHA`; before patch 0108) |
+| `layer-keeps-place.txt` | a thing whose layer changes keeps its place in the order of drawing (`TOMI_LAYER_KEEPS_PLACE`; before patch 0108) |
 | `no-relief-factor.txt` | light maps on parts with relief at full strength (`TOMI_NO_RELIEF_FACTOR=1`; before 2026-12-25) |
 | `blend-by-depth.txt` | see-through parts from the back to the front, not in the order their agents were made (`TOMI_BLEND_BY_DEPTH=1`; before 2026-12-26) |
 | `send-all.txt` | every shader variant gets the frame's values for every scene, and light sets go over whole (`TOMI_SEND_ALL`; before patch 0047) |
@@ -90,6 +111,10 @@ Gone (no longer read):
 | `no-cull.txt` | no view culling |
 | `skip-agents.txt` | don't draw agents whose name contains one of these words (commas or lines) |
 | `cpu-skin.txt` | skin on the CPU |
+| `pose-from-rest.txt` | an animation that counts partly is mixed over the rest pose, not from where the bone stands (`TOMI_POSE_FROM_REST`; before patch 0104: chapter 4's chest closes again) |
+| `old-heights.txt` | the port's own order of chores, moods and idles, not the engine's (`TOMI_OLD_HEIGHTS`; before patch 0105) |
+| `mood-per-line.txt` | a mood ends with the line that gave it (`TOMI_MOOD_PER_LINE`; before patch 0106) |
+| `no-look-at-camera.txt` | nobody looks at the player, and chapter 4's monkey spits no fire (`TOMI_NO_LOOK_AT_CAMERA`; before patch 0106) |
 | `gpu-bones.txt` | a number: GPU bone palette size (default 160) |
 | `one-shader.txt` | one shader variant for everything |
 | `gxm.txt` | Vita: GXM buffer sizes in KB, "param vertex fragment vdm" |
@@ -132,6 +157,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_AGAIN_FLUSH_ALL=1`, `TOMI_SHAPE_ALL=1`, `TOMI_SNAP_REBUILD_ALL=1` | one new object: every set's answers thrown away / a key found looked up again when any set's keys changed / the drawing's copy makes all its lists again (before patch 0020) |
 | `TOMI_SAVE_SYNC=1` | write saves on the frame, not on their own thread (before 2c986c8) |
 | `TOMI_SAVE_WAITS=1` | (PC) whoever needs a saved file waits until the one being written is done (before patch 0074) |
+| `TOMI_SAVE_LOOK=1` | (PC) the save folder is looked through each time somebody asks for a file or a list (before patch 0097) |
 | `TOMI_SAVE_SLOW=n` | (tests) n ms more for each write: a slow memory card |
 | `TOMI_SAVE_ANEW=1` | a save writes every property set anew in its frame (before patch 0044) |
 | `TOMI_SAVE_CHECK=1` | debug: what a property set kept of its form in the file is compared with the set at each save ("save check: ... changed unseen") |
@@ -142,11 +168,18 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_PICTURES_STAY=1` | what chores did to pictures stays when the place closes (before patch 0066: the ship's night pictures after chapter 2's finale) |
 | `TOMI_LOADING_WAIT_SMOOTH=1` | the loading screen waits for smooth frames without the 4 s limit (before cfd1848) |
 | `TOMI_LOADING_SECOND=1` | the loading screen ends after a whole second of smooth frames, not half a one (before patch 0053) |
+| `TOMI_LOADING_NAMES_ONLY=1` | what is a location is told by its scene's name alone (before patch 0100: 16 s of the ring before the title menu after the credits) |
+| `TOMI_ONE_CHUNK=1` | only the last piece unpacked from an archive is kept, not the last 32 (before patch 0099) |
+| `TOMI_MESH_KEEP=1` | the models' points stay in the C heap after they were handed over (before patch 0100) |
+| `TOMI_KEY_SEARCH=1` | the whole of the game's .exe is read and searched for the scripts' key (before patch 0098) |
+| `TOMI_FLUSH_HERE=1` | old animations are taken apart where they are given up, not by the background thread (before patch 0101) |
 | `TOMI_SCRIPTS_READ_AGAIN=1` | the scripts are read and decrypted at every change of place (before patch 0052) |
 | `TOMI_LOADING_PLAIN=1` | Vita: the loading ring's pictures unpacked, read again for every loading screen (before patch 0050) |
 | `TOMI_KEEP_CONTROLLERS=1` | keep finished controllers for ever (before 37cd362) |
 | `TOMI_KEEP_LOADED=1`, `TOMI_KEEP_ANIMS=1`, `TOMI_FLUSH_ANIMS=1`, `TOMI_FLUSH_ALL=1` | as `keep-loaded.txt` / `keep-anims.txt` / `flush-anims.txt` / `flush-all.txt` |
 | `TOMI_HEAP_FREE=n` | (PC, tests) as if n MB of the C heap were left, as on the Vita after a while |
+| `TOMI_HEAP_SIM=n` | (PC, tests) as if the C heap were n MB large: what C++ holds is off it. 280 is about the Vita's 200 (pointers are twice as long) |
+| `TOMI_VIDEO_SIM=93,57` | (PC, tests) the Vita's two kinds of graphics memory, main and video, in MB: the renderer's models and pictures are counted, what is given back is there again four pictures later, and "graphics memory: no room for n KB" is logged where the Vita would have none |
 | `TOMI_FLUSH_WANTED=1` | what the new place still waits to have read may go with the oldest animations (before patch 0078) |
 | `TOMI_KEYS_EXACT=1` | the animations' keys whole, not packed (before patch 0076): the same pictures as before to the last bit |
 | `TOMI_NO_INTERFACE_AHEAD=1` | the interface's chores are read when they are first used, and go like all others (before patch 0075) |
@@ -188,6 +221,10 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_NO_OWN_AMBIENT=1` | a part's own `mAmbientColor` is ignored (before patch 0016: the dark band on the finale's horizon) |
 | `TOMI_GLOW=0`, `TOMI_GLOW_SCALE=f` | glow off / glow strength (5) |
 | `TOMI_GLOW_LITE=1` | the Vita's lite glow on the PC |
+| `TOMI_LIKE_VITA=1` | the PC draws as the Vita does: its lighter shaders, only characters shine, half-size rain, the lite glow |
+| `TOMI_GLOW_LAYERS=a,b` | how many metres before the glowing parts the glow's net stands, one or more (0.12) |
+| `TOMI_ALONE_BRIGHT=1`, `TOMI_SCREEN_LIGHT_FULL=1` | a solid part that no light goes for keeps its full light / pictures on the screen take light over 1 (before patch 0107) |
+| `TOMI_UNLIT_LIST=1` | debug: each part drawn without the scene's lights, or with those of the group "default" |
 | `TOMI_LIGHTS_PER_FRAME=1` | light sets made anew every frame (before 0c39d1a) |
 | `TOMI_LIGHT_PICK_STRENGTH=1` | point lights ranked by strength at the object's centre, the iPad's way (before 1792f18) |
 | `TOMI_LIGHT_ORIGIN=1` | a part's lights by the agent's place, the far distance and the group (before a096fe3 and 3baf3f6) |
@@ -215,7 +252,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_LIGHT_TRACE`, `TOMI_LIGHT_LIST`, `TOMI_SKIP_LIGHTS=a,b` | light logs / leave lights out |
 | `TOMI_LIGHT_KEYS_EVERY_FRAME`, `TOMI_LIGHT_BASE_EVERY_CALL` | recompute as before |
 | `TOMI_NO_BUMP_LM`, `TOMI_BUMP_K=f`, `TOMI_SKIP_LM=name`, `TOMI_UNLIT_ADDITIVE` | lighting experiments |
-| `TOMI_MODE5_ONE`, `TOMI_ALPHA_BYTE` | old blend mode 5 / vertex alpha as a byte (tests) |
+| `TOMI_MODE5_ONE`, `TOMI_ALPHA_BYTE` | blend mode 5 never times the alpha / vertex alpha as a byte (tests) |
 | `TOMI_ANISO=n`, `TOMI_NO_GEN_MIPS` | anisotropy (4; 1 off) / don't build mip levels |
 | `TOMI_LAYER_STRICT`, `TOMI_DEPTH_LIST` | sort by layer first (old) / list layered parts |
 | `TOMI_SKIP_AGENTS=a,b`, `TOMI_SKIP_SET=agent:n` | don't draw agents / one part |
@@ -250,7 +287,10 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 |---|---|
 | `TOMI_LAYERS=agent` | print that agent's layers and pose |
 | `TOMI_DROP_GROUP=n`, `TOMI_DROP_LAYER=text` | leave layers out |
-| `TOMI_MIX_OLD`, `TOMI_MIX_TREE`, `TOMI_MIX_BY_GROUP`, `TOMI_POSE_ROUNDTRIP`, `TOMI_TIME_BY_CLIP` | older mixing rules |
+| `TOMI_MIX_FLAT=1` | all resources of all controllers in one row (before patch 0105) |
+| `TOMI_BONES_NEED_SKIN=1` | things without a skin have no bones that move (before patch 0104) |
+| `TOMI_POSE_STEPS=n` | each picture stands for n of the original's (default: by the time that has gone, 1 to 8) |
+| `TOMI_MIX_OLD`, `TOMI_MIX_BY_GROUP`, `TOMI_POSE_ROUNDTRIP`, `TOMI_TIME_BY_CLIP` | older mixing rules |
 | `TOMI_IDLE_BASE=n` | another rank for walk idles (default -30000) |
 | `TOMI_IDLE_GAME_CLOCK`, `TOMI_IDLE_PROPS_ONLY`, `TOMI_IDLE_NO_HIDE_STOP`, `TOMI_IDLE_SPEED_ONE`, `TOMI_IDLE_START_ZERO`, `TOMI_NO_IDLE_PROPS`, `TOMI_IDLE_LOG=agent` | idle variants / log |
 | `TOMI_NESTED_WINDOWS`, `TOMI_NO_NESTED_PROPS`, `TOMI_BLOCKING_FULL`, `TOMI_NODE_OVER`, `TOMI_PROPS_FROM_FIRST_KEY` | older chore rules |
@@ -270,6 +310,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_NO_CONTRIB_EARLY=1` | an animation counts only inside its block, also when its contribution key starts earlier (LeChuck turning to the camera before he puts the monkey on the railing) |
 | `TOMI_NO_IDLE_NODE=1` | an idle animation's constant node value does not place the agent (before: Winslow at the wheel in the finale stood a quarter turn away) |
 | `TOMI_NESTED_LOG`, `TOMI_NODE_LOG`, `TOMI_NODE_WEIGHTS=agent`, `TOMI_NODE_ALL`, `TOMI_CHORE_LOG`, `TOMI_RES_DUMP=agent` | chore logs |
+| `TOMI_NAVCAM_EASE_TIME=1`, `TOMI_NAVCAM_SEVEN_MOVES=1`, `TOMI_NAVCAM_OWN_FOV=1`, `TOMI_NAVCAM_NO_BONE=1`, `TOMI_NAVCAM_FINE_ANY=1` | following cameras as before patch 0103: the time on the track is eased, not the place / mode 7 moves / the width of the view in the track not used / a bone as target not known / the finer search also when the target is out of sight |
 | `TOMI_NAVCAM_OWN_FRUSTUM`, `TOMI_NAVCAM_WORLD_OFFSET`, `TOMI_NAVCAM_NO_NODE`, `TOMI_NAVCAM_LOG` | older nav-cam rules / log |
 | `TOMI_NAVCAM_NO_PROCEDURAL=1` | nav cameras without an animation (modes 2 and 8) stand still, as before 54b529a (the dock's follow camera after the talk with Winslow) |
 | `TOMI_NAVCAM_DAMPEN0_HOLDS=1` | a nav camera with a dampen of 0 stays frozen instead of moving at once (before 54b529a) |
@@ -319,7 +360,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_NO_SIDE_IDLES=1`, `TOMI_WALK_FACE_CUT=1` | only the first of the three idles / the second one cut off at once when a walk starts (patch 0026) |
 | `TOMI_NO_FORCE_START=1` | "Idle Force Start" ignored (before patch 0026) |
 | `TOMI_NO_SCRIPT_PRIORITY=1` | the priority a script gives counts for keyed values only (before patch 0027: De Singe's table half tilted) |
-| `TOMI_NO_BONE_PLACES=1` | `AgentGetWorldPos` of something on a bone gives the character's feet (before patch 0027) |
+| `TOMI_NO_BONE_PLACES=1` | `AgentGetWorldPos` of something on a bone gives the character's feet (before patch 0027), and so do the walk targets and directions the scripts ask for (before patch 0112) |
 | `TOMI_FOOTSTEPS_EVERY_FRAME=1` | the walk clock looks everything up for agents standing still too (before patch 0028) |
 | `TOMI_POSE_CHECK=1`, `TOMI_POSE_CHECK_MIN=m` | log every jump of a character between two drawn frames, from 0.08 m (or m) on: `jump frame ...` with the layers before and after |
 | `TOMI_READ_LOG=1` | log each clip and chore the game reads itself, not the background thread |

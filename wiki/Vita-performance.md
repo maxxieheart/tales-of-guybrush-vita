@@ -4,9 +4,9 @@
 
 The story of the opening cut-scene going from **6 fps to about 52 fps** on the real Vita, what each
 step did, what didn't work and why, and how to measure without fooling yourself. The goal was first
-30 fps, then 60. Since Flotsam also: the beach's graphics-chip cost (8.8) and memory (8.9). From
+30 fps, then 60. Since Flotsam also: the beach's graphics-chip cost (8.8), memory (8.9) and loading (8.10). From
 2026-12-21 to 2026-12-24 most of the work went into **freezes**: single long frames, slow seconds after
-arriving somewhere, and long loading screens (8.7); where that stands is in 8.10.
+arriving somewhere, and long loading screens (8.7); where everything stands is in 8.11.
 
 ---
 
@@ -257,6 +257,11 @@ is roughly in the order they were found; the last rows are the freeze work of 20
 | 28 of 108 openings of the inventory 0.1 to 0.4 s, the same at the menu and at the first touch of an item (play8) | its pages were read ahead since 0043, but only on the PC's one-thread way: on the Vita the drawing draws a copy of the game, and that copy knew nothing of what the hidden scenes' agents look like. And what a flush of the animations took from the interface was read again | the copy gives hidden agents their property sets too; the interface's own models, pictures and chores are read at the title menu and stay (+10 MB of graphics memory), so do the small models that a place's scripts make (patch 0075; `TOMI_SNAP_HIDDEN_BARE=1`, `TOMI_NO_INTERFACE_AHEAD=1`, `TOMI_MADE_GO=1`) |
 | three seconds at 7 to 12 pictures a second after 0072's flush (play9, at the beach and back at the docks: "idle apply" 72 ms instead of 3, "pose layers" 53 instead of 1), and 21 to 28 instead of 30 for the 20 s in which the docks' animations were read | **the heap's one lock.** newlib's malloc (dlmalloc 2.6.5) puts a block of 512 bytes or more back into a list that it walks from its largest; after a flush there are thousands of gaps in those lists. The background reader asks for and gives back over a million small blocks at a place, and the drawing and the update waited for it with each of their own few hundred requests a frame. Found by running the game over that very allocator on the PC (chapter 5.2) | each thread keeps the small blocks that it gives back and takes the next ones from there (`src/platform/blocks.cpp`, patch 0078; `blocks-off.txt`). The reader's calls to the heap 1.2 million → 60,000 at a place, two threads side by side 980 → 11 ns for a block. And the flush hardly comes any more: 8.9 |
 | (chapter 2) animations read twenty times more slowly than chapter 1's | most of chapter 2's are `KeyframedValue<Transform>`, which went through the tree of values: 1.4 KB for a key of 41 bytes, 48 MB for a moment for the largest one | read as they lie in the file (patch 0077): all 5,509 taken apart in 131 instead of 668 ms on the PC |
+| 1.0 s at 2776.8 s and 0.35 s after each save that the game makes by itself (play11, "scripts 1006") | right after a save the scripts list the saved games and ask for each of them; the card, busy with the writing, let them stand | the names of the files in the save folder are known in memory after one look (`src/platform/save_later.h`, patch 0097; `TOMI_SAVE_LOOK=1` on the PC) |
+| 2.0 s three seconds after the first arrival at Spinner Cay (play11, 1533.0 s: "chore apply 1396, pose layers 499"); 0.4 to 0.6 s each time a sea map opened (7 of 7) | the people's first actions, and the map's 15 and 11 MB, were read when they were wanted | read while the player is still at the place before (patch 0100, 8.10) |
+| 0.34 s at the end of a loading screen (play11, 1020.9 s: "freed the oldest 533 chores and 766 clips ... in 342 ms") | they were taken apart then and there, some hundred thousand blocks, behind the caches' lock | they only change hands; the background thread takes them apart (patch 0101; `TOMI_FLUSH_HERE=1`). PC: 19 and 37 ms -> 6 and 11 |
+| 0.55 s at the title menu's opening, every time (play11) | 60 small files, each a read of the card and 64 KB to unpack | all the small files in memory (patch 0099, 8.10) |
+| 3.6 s of black after the choice of the chapter (play11, 180.55 to 184.17 s) | the archives' tables of pieces read a number at a time (4,700 reads of four bytes: 1 s), and the whole of the game's .exe, 6 MB in reads of 1 KB, to find its key (2 s) | one read for a table; of the .exe only the 4 KB where the key lies (patch 0098; `TOMI_KEY_SEARCH=1`) |
 
 **The first fixes for the stutters (2026-12-16/17):**
 
@@ -426,6 +431,36 @@ end**; 60 fps needs the drawing's own CPU work cut, in several smaller steps. Id
 evaluate fewer layers when their weight is zero, share poses, cheaper mixing, skip position channels
 that never change, drop zero-area triangles (GPU only, and the GPU isn't the limit).
 
+**Parts out of the picture** (patch 0110, 2026-12-30; not yet measured on the Vita). A model used to be drawn whole as
+soon as some of it was in view, and the places are few large models of up to 130 parts. Now each part is tested by
+itself, as in the original:
+
+| All cameras of all places | Original | Port before | Port now |
+|---|---|---|---|
+| chapter 5, 218 pictures: draws | 34,314 | 55,277 | 29,943 |
+| ... million triangles | 9.5 | 14.9 | 9.0 |
+| chapter 1, 536 pictures: draws | 90,114 | | 78,784 |
+| ... million triangles | 21.6 | | 18.9 |
+| chapter 2, 299 pictures: draws | 51,901 | | 43,636 |
+| chapter 3, 216 pictures: draws | 34,514 | | 28,286 |
+| chapter 4, 248 pictures: draws | 51,162 | | 42,777 |
+
+(Every part in a draw of its own, `TOMI_DRAW_EACH=1`; normally neighbours go together.) The test is six planes a part,
+for a body two bones or three more. It helps where the processor sends the draws and where the graphics chip has many
+corners to place; the pixels are the same as before.
+
+What all of patches 0103 to 0114 together cost and save in a picture, counted on the PC with the Vita's drawing
+(callgrind, 20 pictures each):
+
+| Chapter 1 | Draws before | now | Million instructions before | now |
+|---|---|---|---|---|
+| the docks | 456 | 290 | 3.48 | 3.43 |
+| Flotsam's beach | 406 | 328 | 2.79 | 2.88 |
+| the Voodoo Lady's | 212 | 157 | 2.32 | 2.42 |
+
+The instructions are the game's own; what the graphics library does for each draw is not in them, and on the Vita that
+is much. The test of the parts is about 0.1 million of them, the mixing of the animations 0.04 more than before.
+
 ## 8.9 Memory: running out of room
 
 On the ship memory was never a problem. On Flotsam it was the first thing that stopped play: each
@@ -486,9 +521,86 @@ Vita, with the 32-bit build and a count of what is handed to the graphics chip):
 Its largest pictures are 2048 × 2048, its largest model has 23,909 corners, the most bones are 101 (the
 port's limit is 112).
 
-## 8.10 Where things stand (2026-12-27)
+**Since patch 0100 a change of place frees only what there is no room for.** Of the graphics memory 56 MB are to be
+free when a place has opened (and 4 MB of the video memory, the faster kind): what is missing to that goes, first what
+neither this place nor those nearby show, and of it what was used longest ago. Room is made *before* the new place's
+models and pictures come. What is loaded for the places nearby stops at 40 MB free, what the open place may show later
+at 24. The models' points leave the C heap once they are in the graphics memory (20 MB for chapter 2's jungle;
+`TOMI_MESH_KEEP=1`). `release-all.txt`: everything that is not shown goes, as before.
 
-- **On the Vita**, play6 (the extended-memory build, played on 2026-12-23, 6.4 minutes) had a
+---
+
+## 8.10 Loading: what is read when
+
+In play11 (the code of version 1.0) a change of place took **1.6 s** in the jungle (81 of them) and **4.6 s**
+elsewhere (12), the first arrival at Spinner Cay 11.7, the start of a saved game 6.2. Where it went, in the jungle:
+0.23 until the new scene was open, 0.53 its files and scripts, 0.33 until it was drawn, 0.55 waiting for smooth
+frames. The card brings 12 MB a second and wants 1 ms for every read; a place needs up to 28 MB of packed pictures and
+models. So the only way to a short loading screen is to have read it before. What the background thread
+(`anim/read_ahead.cpp`) does now, in this order:
+
+| When | What | Where | The old way |
+|---|---|---|---|
+| from the program's start, 2 to 4 s | **all the small files of the chapter into memory**: scenes, property sets, chores, dialogs, skeletons, scripts - 2,800 files, 17 MB, packed again to 4.6. In the archives they lie scattered: each one cost a read and the unpacking of 64 KB for its 2, 9 ms, and a place asks for a hundred | `ResourceSystem::gather_small` (0099) | `small-files-off.txt` |
+| at the title menu | what the places of the **newest saved game** and of the game's own save show, then the chapter's first place | `saved_places` in `src/app/next_places.cpp` (0100) | `next-places-off.txt` |
+| in play, first | what the open place keeps hidden, then the actions of its people (as before) | 0043, 0065 | |
+| in play, in between and after that | the **places that may come next**: the actions that their files and scripts name, their models and pictures, a few at a time. Which: the table `kWays` in `next_places.cpp` (from the automatic player's runs and the logs of plays on a Vita), the place before, and of a jungle all the others. The sea maps count as places | `Renderer::next_places`, `later_loads.cpp` (0100) | `next-places-off.txt` |
+| in play, last | what of the places nearby does not fit into the graphics memory (40 MB of it stay free): read into the C heap **as it is packed**, 16 to 40 MB, the pieces used longest ago go first | `src/engine/file_pages.h` (0099), `Renderer::fetch_rest` | `file-pages-off.txt` |
+
+What has been read is handed to the graphics chip by the main thread, and for a compressed picture that costs the Vita
+14 ms a megabyte: the processor writes into memory that it does not cache. With 40 MB more of them per place that
+would be a dropped frame every second or so, so the background thread does that too (`Renderer::begin_fill`,
+`gfx_gl_texture_dxt_begin / _fill / _end`; pictures of 64 KB and more, at most 6 MB on their way; `fill-here.txt`).
+
+And at the change itself: room first (8.9), then what is still missing on all cores, then three quick frames instead
+of half a second of them (6.5).
+
+Measured on a PC, the game program with reads as slow as the card's (12 MB a second and 1 ms each), nothing drawn,
+graphics memory (93 + 57 MB) and heap as small as the Vita's; seconds from the ring's coming to its going, 8 s at each
+place:
+
+| Chapter | Loads | Before, mean | Now, mean | Places (before -> now) |
+|---|---|---|---|---|
+| 1, Launch | 22 | 1.8 s | **0.5 s** | docks 3.1 - 4.2 -> 0.4 - 2.0, jungle 1.0 - 1.6 -> 0.2 - 0.8, lab 2.1 -> 1.1, beach 1.9 -> 0.4, Voodoo Lady 1.7 -> 0.2 |
+| 2, Siege | 18 | 1.7 s | **0.2 s** | jungle 0.9 - 3.1 -> 0.2 - 0.3, Spinner Cay 2.8 - 3.8 -> 0.2 - 0.6, Roe 1.4 -> 0.3, Isle of Ewe 1.0 -> 0.3, Boulder Beach 0.8 -> 0.2, Brillig 1.1 -> 0.2 |
+| 3, Lair | 11 | 2.0 s | **0.6 s** | manatee, mouth and belly 1.5 - 3.8 -> 0.2 - 1.2, open sea 1.6 - 1.9 -> 0.2 - 0.8, ocean floor 1.6 -> 0.3, De Singe 2.7 -> 1.2 |
+| 4, Trial | 23 | 1.5 s | **0.4 s** | jungle 0.7 - 2.1 -> 0.2 - 0.5, beach 1.5 - 3.2 -> 0.3 - 1.4, club 2.0 -> 0.5, courtroom 1.9 -> 0.5, docks 2.0 - 2.7 -> 0.2 - 1.0, lab 1.9 -> 1.0 |
+| 5, Rise | 17 | 1.5 s | **0.3 s** | ocean floor 1.4 - 2.5 -> 0.2 - 0.5, crossroads 1.0 - 1.6 -> 0.2 - 0.4, raft 1.0 - 1.3 -> 0.2, club 1.6 - 2.3 -> 0.2 - 0.3, jail 1.2 -> 0.2, LeChuck's ship 3.7 -> 1.0 |
+
+Together: 91 loads, 154 s before, 36 s now. No freeze in play over 70 ms with the new version (the old: 0.16 s in
+chapter 1, 0.77 in 2, 0.15 in 3).
+
+The processor there is some twenty times faster than the Vita's, so its share is missing: the Vita's scripts and scene
+make up 80 million instructions at a change, 0.4 to 0.5 s. **Nothing of this has run on a Vita yet.** The log says
+what to look for: "small files: ... in memory", "the next places: ... loaded in the background", "... more read into
+memory as they are packed", "the archives' pages in memory: ...", "location change: freed n models and n pictures, n
+MB".
+
+Learned on the way:
+
+- **Everything a place needs must be counted before room is made**, models and pictures: with things of three places
+  in memory the docks' pictures found none, and only for a moment did the test program say so. `TOMI_VIDEO_SIM=93,57`
+  and `TOMI_HEAP_SIM=280` (12.2) make the PC run out where the Vita would.
+- **How much graphics memory is free is a dear question**: vitaGL's `vglMemFree` goes through every block. Once a
+  second and before room is given up on, not in every frame (`Renderer::video_left`).
+- A read of four bytes costs the Vita nearly as much as one of 4 KB, and newlib's `fread` reads 1 KB at a time.
+- A new place in the game (another chapter, a cut scene's) wants its line in `kWays`; without one only the place
+  before it is kept.
+
+---
+
+## 8.11 Where things stand (2026-12-31)
+
+- **On the Vita, version 1.2** (2026-12-30, chapter 2 from Spinner Cay to the sea battle, 85 minutes in four runs),
+  the last version with a log from there: **32 fps** on average, 0 script errors. **113 loading screens, 1.9 s on
+  average**: the jungle's 90 took 1.5 s, the other 23 took 3.2 s, the longest 8.2 s (Spinner Cay). Outside loading,
+  frames of 200 ms or more 0.7 a minute, of 500 ms 0.35, of 1 s and more four in all. C heap at the runs' ends 120 to
+  128 MB, its area 138 to 178 of 200. **One crash**, on arriving at Spinner Cay (chapter 10.3).
+- **Version 1.3** has the cure for that crash and all of patches 0096 to 0114: the loading of 8.10, parts out of the
+  picture left out (8.8), the glow that is hidden by what stands before it (chapter 7.4, lesson 9). **It has not been
+  measured on a Vita yet.** What to look at first in its log: the loading screens' lengths, the lines named in 8.10,
+  "GPU sync" with a lamp in view.
+- **Before that, play6** (the extended-memory build, played on 2026-12-23, 6.4 minutes) had a
   mean of 25.8 fps at the default 30, frames of 200 ms or more 4.2 a minute (6.3 before), of 500 ms
   0.2 (1.7) and of 1 s 0.2 (0.7); the longest freeze in play went from 7.1 to 1.7 s (the map's
   first opening, fixed since). Loading took 12-14 s for the beach and the dock instead of 46.
@@ -510,19 +622,18 @@ port's limit is 112).
 - **play11** (2026-12-27, the code of version 1.0; chapter 1 for 29 minutes, chapter 2 for about 1.5 hours in three runs): about
   30 to 35 fps on average, 0 script errors, no crash. Still long: frames of 1 to 3.7 s when a place opens ("idles", "idle
   apply" up to 2.4 s) and at some scenes' starts in chapter 2. C heap at the end of the last run 127 MB, its area 153 of 200.
-- **Version 1.2** has all of this, chapters 2 to 5, and patches 0080 to 0095. No play of it on the
-  Vita is recorded yet. On the PC the automatic player took all five chapters to the credits.
+- **On the PC** the automatic player took all five chapters to the credits, with version 1.2 and with 1.3.
 - **Memory in play8**: C heap used 90 - 140 MB, the heap's area 143 MB at 466 s, 178 at 2,698 s, 182 at
   3,557 s and after (of 200), levelling off; at the end vitaGL RAM 70.7 MB, VRAM 0.0 MB. To watch in
   longer plays.
-- **On the PC**, with all of it (1 ms there is about 20 ms on the Vita): in 96 minutes of play 69
-  updates over 2 ms and 15 over 3 ms, from no single cause; the drawing under 1.5 ms in 99 of 100
+- **The PC's timers**, with all of it but patches 0096 and later (1 ms there is about 20 ms on the Vita): in 96
+  minutes of play 69 updates over 2 ms and 15 over 3 ms, from no single cause; the drawing under 1.5 ms in 99 of 100
   frames. What still drops frames on the Vita should be the graphics chip, vitaGL or the memory card.
 - **Still open**: one 1,086 ms frame in "scripts" just after the loading screen in jungle 5 (play6),
   while the background reader stood still; ~180-270 ms at a door click and at `ui_joymouse.scene`'s
   opening; 1.6 s at Winslow's cut-scene start (a cut-scene's first pose); whether the heap still
   fragments with the smaller animations; play8's two GPU stalls and the slow world copy under the loading screen;
-  chapters 2 to 5 on the Vita (chapters 3 and 4 also have to decrypt every chunk they read).
+  chapters 3 to 5 on the Vita (chapters 3 and 4 also have to decrypt every chunk they read).
 
 ---
 

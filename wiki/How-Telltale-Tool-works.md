@@ -387,6 +387,7 @@ Every playing thing has a **PlaybackController**: time, speed, contribution (wei
 paused or not, a parent. A chore's resources get child controllers. Facts:
 
 - Children inherit time and contribution from the parent, **not priority**.
+- A paused chore still counts: what it keys, whom it places and its camera stay as they are at its time.
 - `ControllerGetTime` / `ControllerSetTime` are in **seconds**; `ControllerSetTimePercent` is 0..1.
 - `ControllerFadeTo` fades over time (the port's first version jumped at once).
 - Flags pick the sound group: voice, music, ambient, else effects.
@@ -399,29 +400,47 @@ Each frame, each character's skeleton is built from many layers at once: the idl
 current chore, the mood, head gestures, blinks, mouth shapes. The original mixer
 (`AnimationMixer_ComputeValue`), as the port finally understood it:
 
-1. Every animated value (one per bone per layer) gets a **rank**: first the height of its controller,
-   and within one height the priority of its resource. A chore played inside a chore is mixed on its own
-   and enters the outer one's mix as one value, at the priority of the resource that plays it. Its
-   contribution counts twice (squared), as it does for keyed values (2.6).
-2. Per bone, values are taken **highest rank first**. Equal ranks are averaged by weight. Once about
-   full weight is reached, lower ranks are ignored.
+1. **Each controller is mixed on its own**: its resources by their priorities, a chore inside a chore the same way
+   again. What comes out is one value per bone. It enters the bone's mix at the **height** of its controller, with the
+   share of the strongest of its resources. A scene's contribution counts twice (squared), a bare clip's once.
+2. Per bone, values are taken **highest first**. Equal heights are averaged by weight. Once about full weight is
+   reached, lower ones are ignored.
 3. Each value is weighted per bone by the resource's **group include** against the bone's **group
    membership** (head gestures only move the head, and so on).
-4. The result is pulled from the lowest rank taken up to the highest.
+4. The result is pulled from the lowest one taken up to the highest.
+5. It is pulled **from where the bone stands**, not from the rest pose (see "Poses stand" below).
 
-The port's heights (`rank_base` in `anim/mixer.h`; the engine's own numbers are not known):
+The engine's own heights, **measured in the original** (chapter 4, 2026-12-30: a clip, or a small chore that sets a
+mood, started at one number after another over what is asked about; which of the two is seen, and at the same number
+both by halves). `rank_base` in `anim/mixer.h`:
 
 | Height | Who stands there |
 |---|---|
-| 0, or the number a script gives | chores (`ChorePlay(chore, p)`) and clips (`PlayAnimation(agent, clip, p)`) |
+| 11100 and up | mouth shapes |
+| 10000 | hair and feathers in the wind (their script gives the number) |
+| 9900 | a talk's lines |
+| 100, or the number a script gives | `ChorePlay` |
+| 0, or the number a script gives | `PlayAnimation` |
 | -597 | the glances (`look.lua` gives that number) |
-| -900 | the third idle, "Walk Animation - Eyes" |
-| -1000 | a walk or run that is a bare clip |
-| -9000 | a mood on its way out while a keep-alive takes its place |
-| -10000 | moods (style idles) |
-| -20000 | a dialog's background chores |
-| -29000 | the triggers' chores (`trigger.lua` gives -999) |
-| -30000 | the first and the second idle, and walks that are chores |
+| -598 | the third idle, "Walk Animation - Eyes", and the ambient scenes (`game.lua`) |
+| -599 | walks and runs, clip or chore |
+| -600 | moods (style idles) |
+| -998 | a dialog's background chores |
+| -999 | the triggers' chores (`trigger.lua` gives the number) |
+| -1000 | the first idle, "Walk Animation - Idle" |
+| -1001 | the second, "Walk Animation - Idle Face" |
+
+Until patch 0105 the port had these in an order of its own, found by what was seen. Three things were wrong in it: the
+"Idle Face" stood over the idle (McGee and Hardtack in chapter 4's courtroom looked straight ahead, not at the
+witness), a scene started by a script at 100 or more covered a talk's lines, and a walk that is a chore stood under
+the moods. And all resources of all controllers stood in one row: in nine moments of talks with two half-counting
+gestures the wrist was up to 10 cm off, now within 1 cm. **The same order holds for what is keyed and for who places
+an agent**: the lower ones first, the highest has the last word. `TOMI_OLD_HEIGHTS=1` / `old-heights.txt`,
+`TOMI_MIX_FLAT=1`: as before.
+
+**Equal heights and keyed values:** numbers mix by the same rule; for yes / no and text the original lets the *older*
+chore win, the port the newer. 36 conversations run side by side (chapter 5.5: 559 camera cuts, 711 changes of mood)
+show no difference from it, so it was left.
 
 Getting these wrong produced every "the monkey in LeChuck's hand looks wrong" report. **The height always
 comes first** (patch 0027): `lab.lua` plays De Singe's tilted table at 102 over the turned one at 100,
@@ -431,23 +450,31 @@ wind (10000) lay still in every talk, and Guybrush slid past D'Oro because a tri
 walk. `TOMI_NO_SCRIPT_PRIORITY=1`: as before; `TOMI_NEST_SUM=1`: an inner chore's priorities added up;
 `TOMI_NEST_LINEAR=1`: its contribution counted once.
 
-**The walk animator plays up to three idles at once** (patch 0026): "Walk Animation - Idle", over it
-"Walk Animation - Idle Face", over that "Walk Animation - Eyes" (`module_walk_animator.prop` has all three).
-The port knew only the first. Without the second Guybrush stood on his own ship in the last part with his
-arms straight out: there his first idle only names the second one, in which he wrestles with his poxed hand.
-Also missing were the hand's twitching from the beach on, LeChuck's glowing beard, Jacques's clouded eyes
-and the ocean's drifting waves. The "Idle Force Start" of an idle is the second it starts at (-1: a random
-point). `TOMI_NO_SIDE_IDLES=1`, `TOMI_NO_FORCE_START=1`: as before.
+**Poses stand** (patch 0104). An animation that counts only partly pulls a bone towards its own value *from where the
+bone stands*, by its share, and in every picture anew. So one that fades out leaves the bone where it was, and one
+that fades in has it sooner than its share says. Measured with the chest in chapter 4's jungle: paused at a share of
+0.5 the way that is left shrinks by half a picture; after the chest has fallen open, its scene fades out over the last
+quarter of a second, and it stays open. The port mixed over the rest pose, and the chest closed again. `StandingPose`
+keeps each agent's bones from picture to picture (the port draws fewer than the original's 60: one picture stands for
+several steps). `TOMI_POSE_FROM_REST=1` / `pose-from-rest.txt`: as before. **Bones of things without a skin** move
+too: what hung on one stood at the thing's feet (`TOMI_BONES_NEED_SKIN=1`: as before).
 
-A **bare forward animation** (a walk or run that is a single `.anm`, not a chore) plays on a
-controller of its own **above** the idle's layers. Running on the deck (R on the Vita) uses the bare
-`sk20_move_guybrushwalkdeterminedship.anm`; the port put it at priority 0, under the idle's weight
-shift (2), so Guybrush slid along at the right speed (~2.3 m/s, as the real game) with his legs
-still. Fixed in 7b8aa69, but that fix ranked it too high (+70000 in the end, over every chore), so
-when the end cut-scene moved Guybrush onto the plank his walking stride beat the cut-scene's floating
-pose. Since 990e5d8 it ranks just under the chores (-1000 in the mixer's order: over the walk and
-mood idles, under every chore). Some animations, such as the real run `sk20_move_guybrushrun.anm`, are made
-only of `KeyframedValue<Transform>` tracks; the port reads those too now.
+**The walk animator plays up to three idles at once** (patch 0026): "Walk Animation - Idle", under it "Walk Animation
+- Idle Face", over both "Walk Animation - Eyes" (`module_walk_animator.prop` has all three). The port knew only the
+first. Without the second Guybrush stood on his own ship in the last part with his arms straight out: there his first
+idle only names the second one, in which he wrestles with his poxed hand. Also missing were the hand's twitching from
+the beach on, LeChuck's glowing beard, Jacques's clouded eyes and the ocean's drifting waves. The "Idle Force Start"
+of an idle is the second it starts at (-1: a random point). `TOMI_NO_SIDE_IDLES=1`, `TOMI_NO_FORCE_START=1`: as
+before.
+
+A **bare forward animation** (a walk or run that is a single `.anm`, not a chore) plays on a controller of its own
+**above** the idle's layers. Running on the deck (R on the Vita) uses the bare
+`sk20_move_guybrushwalkdeterminedship.anm`; the port put it at priority 0, under the idle's weight shift (2), so
+Guybrush slid along at the right speed (~2.3 m/s, as the real game) with his legs still. Fixed in 7b8aa69, but that
+fix ranked it too high (+70000 in the end, over every chore), so when the end cut-scene moved Guybrush onto the plank
+his walking stride beat the cut-scene's floating pose. Now it has the walk's own height (-599: over the idles and the
+moods, under every chore). Some animations, such as the real run `sk20_move_guybrushrun.anm`, are made only of
+`KeyframedValue<Transform>` tracks; the port reads those too now.
 
 Two more rules:
 
@@ -498,6 +525,14 @@ the wrong way for two reasons:
   The port added the hand's animation, 81 degrees (`ChoreLookAt::on_top`; `TOMI_LOOKAT_ALWAYS_ON_TOP=1`: as before).
   Nearly all others, heads and eyes, have true (the module's default).
 
+**The target "cam" is the camera in use** (patch 0106). No place has a thing of that name, so these look-ats did
+nothing. In 21 scenes of chapters 1 to 4 somebody looks there: Guybrush when he tries two things together that don't
+go together (`guybrush_genericcombine.chore`), with the bottle of hemlock, out of breath on the sea floor; the Voodoo
+Lady at the start of chapter 4's docks, Winslow, Moose. Checked against the original with the sea floor's: his whole
+body turns to the camera there. And the flames of the monkey at chapter 4's docks: their group (an `obj_dummy` with
+one bone) turns to the camera, and the eleven pictures of the flame hang on it. Without it they were seen edge-on: no
+fire at all (`TOMI_NO_LOOK_AT_CAMERA=1` / `no-look-at-camera.txt`: as before).
+
 ### Lip sync and moods
 
 - A voice line's animation has one value, **"Phoneme"**, that sets the speaker's mouth shape key
@@ -514,6 +549,11 @@ the wrong way for two reasons:
   Crimpdigit and De Singe. The port looked for a mood of that name, found none, and the speaker fell back to
   what he does when nobody talks to him. So **Nipperkin sat down at every choice and stood up at every
   line** (seen on the Vita, 2026-12-23). `TOMI_NO_USER_IDLES=1`: as before.
+- **A mood lasts as long as the conversation** (patch 0106). In the original "Style Idles On" of both speakers is true
+  from the first line to the last. What a line gave stays while the player chooses the next one, and in a line that
+  has no mood for one of the two; then both end together, and "Style Idle" is empty again (watched at chapter 5's raft
+  and in its club). The port ended a mood with the line's chore: everyone went back to his neutral stance while the
+  choices were up. `TOMI_MOOD_PER_LINE=1` / `mood-per-line.txt`: as before.
 
 ## 2.8 Walking, paths and triggers
 
@@ -529,11 +569,13 @@ the wrong way for two reasons:
   clamped at a minimum of 1 ("Forward Scale Min Clamp"); below a speed threshold the walk fades out.
   The original measures the movement against a transform kept from the *previous* frame; that may be
   why the real cycle gets ~0.06 s ahead of the port's at turns (still open).
-- **`AgentAttachToNode`** hangs an agent on a character's bone (effects in `fxcontainer.lua` use it).
-  It was only a name in the port until abcaaae. **`AgentGetWorldPos` and `AgentGetWorldRot` of such an
-  agent give the place at the bone** (patch 0027), where the last picture had it. Until then they gave
-  the character's feet, and the green glow around Guybrush's poxed hand rose from the ground between his
-  boots (`TOMI_NO_BONE_PLACES=1`: as before).
+- **`AgentAttachToNode`** hangs an agent on a character's bone (effects in `fxcontainer.lua` use it). It was only a
+  name in the port until abcaaae. **`AgentGetWorldPos` and `AgentGetWorldRot` of such an agent give the place at the
+  bone** (patch 0027), where the last picture had it. Until then they gave the character's feet, and the green glow
+  around Guybrush's poxed hand rose from the ground between his boots. Since patch 0112 every place and direction that
+  a script asks for is the one at the bone: `PathAgentGetUsePosition` too (the pry bar and the turtle on the merfolk's
+  display in chapter 2 are walked to at 70 and 85 cm of height, as measured in the original; 39 and 55 before), the
+  vectors, the turns, `AgentLocalToWorld` (`TOMI_NO_BONE_PLACES=1`: as before).
 - Walk speed comes from the walk animation itself: a value with flag `0x4000000` holds the speed
   (Guybrush's walk: 1.6 m/s), times "Walk Speed Scale". Some files hold it as keys and not as a single
   value, `sk20_move_guybrushwalk.anm` (1.6 m/s) and `sk20_move_guybrushrun.anm` (3.2 m/s) among them. The
@@ -593,8 +635,10 @@ camera over. Turning it further than designed shows unfinished backs of scenery.
 "look around" could only be a small nudge that springs back, an experiment at most.
 
 - The **view camera** is the front of the scene's camera list. Scripts push and pop cameras.
-- A chore that animates the scene agent creates a **camera layer**; its "Active Camera" key puts a
-  camera on that layer, newest layer wins. That is how cut-scenes take over the view.
+- A chore that animates the scene agent creates a **camera layer**; its "Active Camera" key puts a camera on that
+  layer. That is how cut-scenes take over the view. Of two such chores **the higher one's** camera counts, as with the
+  bones (2.6), and among equal ones the one started last (patch 0105). Tried in the original with a scene of chapter
+  5's finale played over a talk: at its usual height the talk's cameras stay, at 20000 its own are shown.
 - **A camera cut can name a scene that is not open:** the scene the chore was made in (`mChoreSceneFile`), not the one it
   plays in. The port used to drop such cuts, so the place's own camera stayed on: at the end of chapter 1 Winslow was
   never in the picture, up in the crow's nest or at the wheel. Now the cut goes to the scene its camera stands in (patch
@@ -606,6 +650,24 @@ camera over. Turning it further than designed shows unfinished backs of scenery.
 - **Nav cams** follow a target by choosing the time along their own camera chore at which the target
   is nearest the view's centre. Some have "NavCam - Always Active" and update every frame even when
   they are not the view camera; missing that put the camera 20 m away after a switch.
+- **How they move** (patch 0103, measured picture by picture at the beach and in the jungle of chapter 4, to 0.1 mm).
+  Modes 4 and 5: the camera goes from where it stands towards the best place on its track, by the frame's time × the
+  dampening in each picture. The port let the *time* on the track follow like that: the same on an even track, a jump
+  where a stretch is short in space and long in time (`TOMI_NAVCAM_EASE_TIME=1`). Mode 7: it stands where the scene
+  has it, whatever its animation (`TOMI_NAVCAM_SEVEN_MOVES=1`). Some tracks key the width of the view as well, 13
+  cameras in the five chapters; it follows by 0.9 of the same step (`TOMI_NAVCAM_OWN_FOV=1`). The target can be a
+  **bone** ("NavCam - Target Agent Node": "root", "spine2"): the sword fight in chapter 4's club is shown that way,
+  and the port looked at the fighters' feet (`TOMI_NAVCAM_NO_BONE=1`). While the target is out of sight all along the
+  track, the best of the coarse steps counts, without the finer search (`TOMI_NAVCAM_FINE_ANY=1`). All five switches:
+  as before.
+- **A camera can hang on a bone** ("Scene: Attach Node"), and so can what a nav cam looks at. Four do: three on the
+  plate of De Singe's examination table in chapter 1, one on Guybrush in chapter 5's finale. The port put them at
+  their owner's feet: while Guybrush lies strapped to the table, some fifty lines showed his legs and a hand, not his
+  face, and in the finale "Whoaaaa!" showed his boots. The lab's own camera (mode 2) looks at `obj_lookAtCamera` on
+  the same plate, so it turns with the table; here it looked at the table's foot all the time. The drawing poses the
+  camera's owner first, so that the camera stands where the bone is in that very picture; clicks and screen positions
+  take the bone as last drawn. Until a bone has been drawn once, a nav cam does not count as started and so stands
+  right at once (patch 0112). `no-bone-camera.txt`: as before.
 - **A keyed field of view lasts only while its chore plays.** Every camera goes back to its own
   field of view and near / far planes (its scene values, or what `CameraSetFOV` set) at the start of
   each frame, before idles, chores and animations key them again. The finale's camera kept a field
@@ -759,6 +821,25 @@ Three rules for see-through models that chapters 4 and 5 showed (2026-12-26, 971
 - **`mUVGenMode` 1**: the picture lies on the screen about the model's centre, not on the model (Stan's coat in
   chapter 4, the rips in chapter 5; no model of chapters 1 to 3). `no-screen-uv.txt`: on the model, as before.
 
+**A change of "Render Layer" puts a thing behind all others of its new layer**, also one that is changed back at once.
+Its model, its opacity, hiding and showing it, or the same number again don't (tried at chapter 5's raft, eight
+times). `ghost_on.prop` does it, so Guybrush's ghost comes after the rip and the Ferryman's jar (patch 0108;
+`Agent::turn`; `TOMI_LAYER_KEEPS_PLACE=1` / `layer-keeps-place.txt`: as before).
+
+**Which parts leave depth** (measured in every picture of chapters 2 to 5, and right for chapter 1; patch 0108):
+
+- solid parts and those with alpha test: yes. Blended ones (mode 1): never, not even when the picture has no holes and
+  the part is drawn solid.
+- a thing with "Render Force As Alpha" (chapter 5's rips): all its parts do, whatever "Render Depth Write" says. What
+  fills a rip hides the wisps behind it.
+- a thing with "Render Constant Alpha" *given* and no "Render 3D Alpha": none, although it is 1 and looks solid (the
+  bottom of chapter 2's cliff, faded in once). `TOMI_FORCED_NO_DEPTH=1` / `forced-no-depth.txt`: both as before.
+
+**Parts out of the picture are not drawn, one by one.** The original tests each part's own sphere; the port drew a
+model whole as soon as some of it was in view (over chapter 5's places 55,194 parts, the original 35,679). Now it
+leaves out the parts whose corners are all beyond one side of the view, a body's by where its bones are (patch 0110;
+`TOMI_DRAW_WHOLE=1` / `draw-whole.txt`: whole; the pictures are the same).
+
 **Order inside a frame matters.** The real game runs the scripts *before* the chores, so a value a
 chore keys wins over one a script sets each frame. Example: the prologue sets the rain holder's
 world rotation to zero every frame, but in the real game the rain's idle chore then turns it 91.6°
@@ -790,6 +871,28 @@ walking: LeChuck turned his back and Guybrush walked off to the mast on his own.
   has a negative colour).
 - **Lights at zero intensity must be kept.** If dropped, a part finds no light in its group and falls
   back to a full-strength default light: white logos, white rain.
+- **A group that no light of the place has gets the lights of the group "default"** (tried with chapter 5's rips:
+  `light_ripColor`, switched off, turns what is behind them dark), but not a part with a light map: it has its light
+  map alone (45 parts of chapter 4's docks, group "meshesC"). If there is no default light either, a solid part is
+  dark, or as its own ambient colour says: the paper that the wind blows over chapter 4's night beach shone white in
+  the port. A see-through one keeps its full light. `no-default-lights.txt`, `TOMI_ALONE_BRIGHT=1`.
+- **A lamp's distances** (tried with a candle in the Voodoo Lady's hut, eight pairs; right for every lamp of all five
+  chapters): first the far one is taken, but not under the near one that the lamp has (1 m for a new lamp), then the
+  near one, not over the far one. The light falls off by 1 / max(far − near, 0.001). So every lamp reaches 1 m at
+  least (the hut's shrine, given 0.7), and one with both the same gives full light as far as that and nothing beyond:
+  the port had no end there, and a row of bright dots ran along the sail's hem in the manatee's mouth.
+  `lamp-no-end.txt`.
+- **An ambient light takes no notice of "Light Dimmer"** (the wreck's figurehead in chapter 3's belly stood in the
+  dark). `ambient-dimmer.txt`.
+- **A part that shines by itself** (`mbSelfIlluminated`: eight parts in all five chapters, LeChuck's and the
+  Ferryman's eyes, the glass of Winslow's lantern, the cannon's sparks) takes no light at all: its picture as it is,
+  times 1 (the port's stand-in light for parts without any, 0.6 to 1 by its direction, made LeChuck's eyes dull until
+  patch 0113). `self-lit-lamps.txt`.
+- **A lamp may take light away:** the light of the prologue's island (`light_islandFill`) has a red of −5. The
+  original sends it as it is, and only the sum stops at 0; the port cut each lamp off at 0 (until patch 0113).
+  `no-negative-light.txt`.
+- **Pictures that lie on the screen** (Stan's coat, the rips) take light up to 1, no more. `TOMI_SCREEN_LIGHT_FULL=1`.
+  (All from patch 0107, if no other is named; each switch: as before.)
 - Lightmapped parts: texture × (2 × lightmap × lightmap alpha + clamped lights), plus bump-mapped
   variants that use a lookup table the engine builds at start-up.
 - **A part with a light map is lit only by lights marked "Dynamic on LightMap"**, the ambient one too
@@ -874,10 +977,30 @@ Chapters 2 and 5 since patch 0095: chapter 2's two sea maps have scenes of their
 `ui_mapIslandsJerkbait`), and chapter 5's places take their names from `DialogGetText("ui_saveload", "Map Location -
 Script")`. Chapter 4 has chapter 1's map, chapter 3 none.
 
+### The glow
+
+> **Spoiler warning:** names characters and places of chapters 4 and 5.
+
+Parts with a glow intensity are drawn once more into a picture of their own: their colours, then their strength into
+its alpha. Both are blurred, and picture + 5 × colour × strength comes out. As both are blurred, the glow grows with
+the *square* of the share that can be seen of a glowing thing. Measured in chapters 2 to 5 (patch 0111):
+
+- **"Render Depth Test Function" is the test of the glow's colours, nothing else.** "Less" for chapter 5's ghosts
+  (`ghost_on.prop`, Kevin, Ted, Morgan, Bill): their own depth is there already, so they have no glow; the port gave
+  them a halo. "Equal" for the moon over chapter 4's docks, which leaves no depth: none either.
+- **A see-through part's strength is blended by its picture's alpha**, all others' is the same all over. So the fog
+  (0.2) glows next to nothing.
+- What stands before a glowing part hides its glow, too: only thin strips shine between the shutters of De Singe's
+  balcony door.
+
+What the Vita does instead is in [Porting to the PS Vita](Porting-to-the-PS-Vita#74-gpu-lessons-the-expensive-ones),
+lesson 9.
+
 ### Blend modes, culling, mip maps
 
-- Alpha modes: 0 opaque, 1 blend, 2 alpha test + blend, 3 test only, 4 inverse test, 5 **source ×
-  alpha + destination**, 6 multiply, 8 additive, 9 reverse subtract (the vignette).
+- Alpha modes: 0 opaque, 1 blend, 2 alpha test + blend, 3 test only, 4 inverse test, 5 **source + destination**, and
+  source × alpha + destination only while the thing is faded (its constant alpha under 1; until patch 0108 always,
+  `mode5-alpha.txt`), 6 multiply, 8 additive, 9 reverse subtract (the vignette).
 - Parts that are not double-sided are **back-face culled**; mirrored parts (negative scale) cull the
   other side. Without culling, the sky dome's near wall hid a whole shot.
 - PC textures store only the top mip level but say they are mip-mapped: **the engine builds the mip
@@ -1010,11 +1133,13 @@ so the inventory never opened (fixed in fea5e60).
   library, which differs: the PC writes `12/17/26 07:19:53`, the Vita's library a long English form,
   and the Vita's library knows no time zone. The port now always writes the PC's form, and on the
   Vita takes the local time from the system clock settings (56ede72, `src/lua/loslib.c`).
-- **The autosave is written in the background** since 2c986c8: the save is gathered on the frame
-  (~2 ms) and written to the card by a thread of its own (one write at a time; quitting waits for
-  it). The write alone took ~1.1 s on the Vita. The file is byte for byte the same. Since patch 0074 nobody else waits
-  for the card: what is still to be written is a list in memory (`src/platform/save_later.h`) that every reader looks
-  into first.
+- **The autosave is written in the background** since 2c986c8: the save is gathered on the frame (~2 ms) and written
+  to the card by a thread of its own (one write at a time; quitting waits for it). The write alone took ~1.1 s on the
+  Vita. The file is byte for byte the same. Since patch 0074 nobody else waits for the card: what is still to be
+  written is a list in memory (`src/platform/save_later.h`) that every reader looks into first. And since patch 0097
+  the names of the files in the save folder are known in memory after one look: right after a save the scripts list
+  all saved games and ask for each of them, and the busy card let them stand for up to a second (`TOMI_SAVE_LOOK=1` on
+  the PC: as before).
 - **Quitting.** Quit → Yes in the menu runs `Game_Quit`, which fades out and calls `EngineQuit`.
   Without it the screen stayed black and the game ran on; since 065a947 the game ends at the next
   frame (on the Vita: back to the home screen).
@@ -1030,20 +1155,22 @@ so the inventory never opened (fixed in fea5e60).
   dialog (`Game_GetPlayerDialog`, `guybrush.dlg`), hidden agents that a playing chore will show,
   reflection maps, and, a little each frame afterwards, the hidden scenes (inventory, examine,
   title cards). The real PC game stalls ~1 s at some of these points too.
-- **When the port's loading screen ends.** The original's ends when loading is done. The port loads
-  in the background as well, so its loading screen stays until the new place has been drawn and then
-  waits for smooth frames: a second of frames under 70 ms at first; on the Vita the frames under the
-  loading screen were slower than the same frames after it, so every load ran into the 4 s limit
-  (cfd1848). Since 2952024 it ends 1.5 s after the new place is drawn when no frame of the last half
-  second took over 250 ms, and since fb350cb half a second of frames under 70 ms is enough
-  (`TOMI_LOADING_SECOND=1`: a whole second, as before). The 4 s limit stays.
+- **When the port's loading screen ends.** The original's ends when loading is done. The port loads in the background
+  as well, so its loading screen stays until the new place has been drawn and then waits for smooth frames: a second
+  of frames under 70 ms at first; on the Vita the frames under the loading screen were slower than the same frames
+  after it, so every load ran into the 4 s limit (cfd1848). Since 2952024 it ends 1.5 s after the new place is drawn
+  when no frame of the last half second took over 250 ms, and since fb350cb half a second of frames under 70 ms is
+  enough (`TOMI_LOADING_SECOND=1`: a whole second, as before). Since patch 0100 three frames in a row under 100 ms are
+  enough (`loading-half.txt`: half a second of them). The 4 s limit stays.
 - **The port's loading screen recognises a new location by its number** (`Scene::number`: each scene
   opened gets the next one), not by its address in memory: Flotsam's beach could be given the memory
   the ship's scene had just freed, the port took it for the old scene, and the loading screen never
   ended (9b68f21).
-- **At a location change the port frees what the new place doesn't use** (models, pictures, and when
-  memory is short, animations) - once the new place's scene is there and says what it uses; what both
-  need stays. That is the Vita's memory story: [chapter 8.9](Vita-performance#89-memory-running-out-of-room).
+- **At a location change the port frees what there is no room for** (models, pictures, and when
+  memory is short, animations), once the new place's scene is there and says what it uses; what both
+  need stays, and since patch 0100 also what the places nearby show, as far as it fits
+  ([chapter 8.10](Vita-performance#810-loading-what-is-read-when)). That is the Vita's memory story:
+  [chapter 8.9](Vita-performance#89-memory-running-out-of-room).
 
 ---
 

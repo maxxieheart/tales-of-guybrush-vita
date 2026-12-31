@@ -50,6 +50,12 @@ Title id **TOMI00001**. Link details that matter (all in `CMakeLists.txt`, each 
 - **`-Wl,--whole-archive -lpthread`**: libstdc++ refers to the pthread mutex functions only weakly.
   Without the whole archive, **every `std::mutex` lock was silently a no-op on the Vita**: the sound
   mixer raced the game and crashed. Nothing warns you about this.
+- **`src/platform/vita/static_guard_vita.c`** (version 1.3) is a source of `tomi_game` itself, not of a library: the
+  port's own lock for the `static`s inside functions, so that it wins over libstdc++'s (7.5, [chapter
+  10.3](Mistakes-and-lessons)). After the link `arm-vita-eabi-nm tomi_game` must show `__cxa_guard_acquire` exactly
+  once.
+- **No `<sstream>`, `<iostream>`, `<fstream>`, `<regex>`** in what the Vita links: a single `std::istringstream`
+  brought C++'s streams and all its locales along, 0.4 MB of program. `arm-vita-eabi-size tomi_game` shows it at once.
 - **`tools/vita/text_gap.ld`** (from an earlier port): keeps a gap between code and data, or
   `vita-elf-create` crashes.
 - A wrap of vitaGL's shader compiler call to choose shader precision.
@@ -72,6 +78,23 @@ Title id **TOMI00001**. Link details that matter (all in `CMakeLists.txt`, each 
   compiled for each of the ten shader variants; nothing draws through it yet. With `fine-timers.txt`
   timers inside the patched vitaGL's draw show where its ~8.5 µs a draw go (a11d726).
 
+**The same program from another machine** (2026-12-31). Version 1.3 was linked on Linux, with VitaSDK built from its
+sources (`vitasdk/buildscripts`). Two installs of VitaSDK can hold different library versions, and what has been
+played on a Vita for hours is worth more than what is newest. So the versions were read off the installed `eboot.bin`:
+unpacked to an ELF, each function of each library looked for in it, with all addresses left out ([Reverse
+engineering](Reverse-engineering), 4.8). They are: GCC 15.2.0; newlib 6cba981 with `--enable-newlib-mb` (newlib 4.6
+came after); pthread-embedded 11d2e57; zlib 1.3.2; SceShaccCgExt 1.0.1; libogg 1.3.6; libvorbis 1.3.7; vitaShaRK 1.7;
+vitaGL 2bdbe89 with the port's patch. With these the version that was installed came out with every function the same,
+the port's own and the libraries'. Before a program goes to a Vita:
+
+- the functions that it asks the system for (its import table) against the last one that ran there: 243, the same ones;
+- `param.sfo` (`ATTRIBUTE2 = 12`, the title id) and what is in the `.vpk`;
+- `nm`, for the lock above.
+
+**A `.vpk` without the game's own pictures** (one that must hold no game data): `tools/vita/plain_pictures.py <build
+folder>/sce_sys` draws simple ones for the bubble and the LiveArea. Leaving them out altogether is worse: the bubble
+is blank, and a LiveArea that was once installed without its files does not come back with a later package.
+
 The Vita needs once: `ur0:data/libshacccg.suprx` (the system shader compiler, vitaGL compiles shaders
 on the console) and "Enable Unsafe Homebrew" in HENkaku Settings. See
 [docs/vita-testing.md](https://github.com/maxxieheart/tales-of-guybrush-vita/blob/main/docs/vita-testing.md) for the install steps. Install the `.vpk` once with VitaShell (for the extended
@@ -90,16 +113,16 @@ with the built one after each install.
   data in `ux0:data/tomi/` as a fallback (`use-ipad.txt` forces it), saves in `ux0:data/TOMI00001_pc/`
   (also the game's settings, `prefs.prop`, since 17f0b40), log in `ux0:data/tomi_pc/log.txt` (the
   runs before: `log-previous.txt`, `log-previous2.txt` ... `log-previous4.txt`).
-- **Several chapters** (`src/app/episodes.cpp`, patches 0063 and 0064; on the Vita since
-  2026-12-24, all five chapters since 2026-12-26; chapter 2 has been played there for about 1.5 hours, no play of 3 to 5 is recorded yet). Each chapter is a game of its own: chapter 1 in `ux0:data/tomi_pc/`
-  as always, chapter 2 in `ux0:data/tomi_pc2/` ... chapter 5 in `tomi_pc5/`, each with its archives and
-  its exe; saves in `ux0:data/TOMI00001_pc/`, `TOMI00001_pc2/` ... `TOMI00001_pc5/`. With chapter 1 alone the game starts
-  at once, as before. With more, the main menu's wooden frame is shown for each chapter with its own
-  title (from the player's own files): d-pad, stick, L / R or a finger drawn across to go through them,
-  CROSS, START or a tap to play, CIRCLE to leave. It begins with the one played last
-  (`port-chapter.txt`). The compiled shaders, the port's own settings (`port-*.txt`, `resolution.txt`)
-  and the log are shared and stay in the first chapter's folders (`plat_set_shared_roots`). On the PC:
-  `tomi --chapters <chapter 1's folder>`.
+- **Several chapters** (`src/app/episodes.cpp`, patches 0063 and 0064; on the Vita since 2026-12-24, all five chapters
+  since 2026-12-26; chapter 2 has been played there for about three hours, no play of 3 to 5 is recorded yet). Each
+  chapter is a game of its own: chapter 1 in `ux0:data/tomi_pc/` as always, chapter 2 in `ux0:data/tomi_pc2/` ...
+  chapter 5 in `tomi_pc5/`, each with its archives and its exe; saves in `ux0:data/TOMI00001_pc/`, `TOMI00001_pc2/`
+  ... `TOMI00001_pc5/`. With chapter 1 alone the game starts at once, as before. With more, the main menu's wooden
+  frame is shown for each chapter with its own title (from the player's own files): d-pad, stick, L / R or a finger
+  drawn across to go through them, CROSS, START or a tap to play, CIRCLE to leave. It begins with the one played last
+  (`port-chapter.txt`). The compiled shaders, the port's own settings (`port-*.txt`, `resolution.txt`) and the log are
+  shared and stay in the first chapter's folders (`plat_set_shared_roots`). On the PC: `tomi --chapters <chapter 1's
+  folder>`.
 - **Quit** in the game's menu ends the program; on the Vita `main` returns and the console goes back
   to its home screen (065a947). With several chapters it goes back to the choice: the system starts the
   program anew (`sceAppMgrLoadExec`), so nothing of the chapter stays in memory.
@@ -137,6 +160,13 @@ clicks.
 
 The Vita has no mouse pointer, and the port draws none on the PC either. The one exception is a held
 inventory item, which the game shows as the cursor: the port draws it at the last touch (6b3d737).
+
+**The hints fit the Vita** (patch 0114). Chapter 1 tells the player how to walk, choose, open the inventory, combine
+things and turn De Singe's table: "click and drag your mouse", "using A and D". Its archives have the same hints for
+the iPad (`ui_text_ipad.dlg`: "hold and drag", "tap it") and for a pad (`ui_text_ps3.dlg`: "the left stick") too, in
+files that the PC's scripts never ask for. `DialogGetText` takes those on the Vita where they exist in the chosen
+language: English all of them; German the walk and the table; French and Russian only the table (their pad texts speak
+of the Wii). `mouse-hints.txt`: the PC's.
 
 ### Switch files instead of environment variables
 
@@ -202,16 +232,22 @@ which were active. **Leftover switch files silently change later runs.**
 7. **PC textures stay DXT-compressed** on the Vita; decoding to RGBA would not fit in memory.
 8. **GLSL ES**: a uniform used by both vertex and fragment shader must have the same precision
    (`highp`).
-9. **Screen copies are expensive**: the full glow after-effect (two screen copies; on vitaGL each copy
-   waits for the frame drawn so far) took the title card to 6 fps, and depth of field (`dof-on.txt`)
-   drops the opening to 13.7 fps and ran out of video memory for a texture. Without any glow,
-   LeChuck's green voodoo rings in the sky were hard bright lines. Since 0ef7235 the Vita has
-   a **lite glow** (`render/glow.h`): no screen copies; the glowing parts are drawn straight into the
-   first small blur target (256 wide at 1024; no depth there, so a glowing part behind something
-   glows a little through it), blurred as before and added onto the picture. On the PC it looks
-   close to the full glow (the rings' area: full (63, 114, 94), lite (73, 126, 95), none (44, 89,
-   92)). `glow-on.txt`: the full glow, `glow-off.txt`: none; the PC shows the lite one with
-   `TOMI_GLOW_LITE=1`. Its cost on the Vita is not measured yet.
+9. **Screen copies are expensive**: the full glow after-effect (two screen copies; on vitaGL each copy waits for the
+   frame drawn so far) took the title card to 6 fps, and depth of field (`dof-on.txt`) drops the opening to 13.7 fps
+   and ran out of video memory for a texture. Without any glow, LeChuck's green voodoo rings in the sky were hard
+   bright lines. Since 0ef7235 the Vita has a **lite glow** (`render/glow.h`): no screen copies; the glowing parts are
+   drawn straight into the first small blur target (256 wide at 1024), blurred as before and added onto the picture.
+   On the PC it looks close to the full glow (the rings' area: full (63, 114, 94), lite (73, 126, 95), none (44, 89,
+   92)). `glow-on.txt`: the full glow, `glow-off.txt`: none; the PC shows the lite one with `TOMI_GLOW_LITE=1` or
+   `TOMI_LIKE_VITA=1`. Its cost on the Vita is not measured yet. **Hidden by what stands before it** (patch 0111):
+   until then it was added over everything, so lamps shone through walls, masts and people. Now the glow is made
+   **before** the picture (lesson 14: the Vita loses a picture's depth when the target changes in the middle of it)
+   and added at its end as a **net of triangles that stands where the glowing parts stand**, with the depth test: what
+   is nearer hides it. A box around each piece of a glowing part, made when the model is loaded, says where. Faint
+   glows over much of the view (the fog) don't bring a lamp's glow nearer. And up to 16 small solid parts right before
+   the strongest glows go into the small target first, their depth alone (a rip's filling, the shutters of a balcony
+   door). `glow-through.txt`: over everything, as before; `glow-same.txt`: without the original's rules of [chapter
+   2.12](How-Telltale-Tool-works#the-glow).
 10. **Lighting moved per pixel** for bump-mapped lightmaps on the PC; the Vita uses a lighter
     per-vertex shader variant (`TOMI_SHADER_LITE` shows it on the PC). `shader-full.txt` gives the Vita
     the PC's shaders, to measure what they cost. Since 7be276f the Vita does not even load the bump
@@ -250,20 +286,20 @@ which were active. **Leftover switch files silently change later runs.**
     keeps the `discard` (variant 9: no lightmap, not skinned; for cut-outs without lightmap, bump,
     reflection or specular) draws them (the Vita's lighter shader only; `plain-cutout-off.txt` turns
     it off). The new speed on the Vita is still to be measured.
-17. **New shading paths are built on the PC first, then need the Vita.** Specular highlights are
-    summed per vertex in the Vita's lighter shader (per pixel on the PC), and reflection maps use a
-    fourth texture unit. vitaGL compiles the shaders on the console itself, so read the log's shader
-    lines on the first Vita run after such a change.
-    **Specular on the Vita is now for characters only** (skinned meshes; 6bb4458). It cost ~22 ms of
-    the beach's 38 ms GPU frame. Taking it off lightmapped parts first (1703c0f) didn't help, because
-    Flotsam's buildings are not lightmapped in the port yet (their HDR lightmaps aren't read) and took
-    it as lit parts. A side effect to remember: the lightmapped `_vnd` rule sends the ambient as 0
-    *because* those parts get the point lights' specular; with no specular, Flotsam's Club 41 and
-    courthouse came out **black**. So on the Vita lightmapped parts kept their ambient unless their
-    specular was drawn (0ef7235). That was too much: it made the docks half as bright again as the real game's. Since
-    2026-12-25 only the lights marked "Dynamic on LightMap" light such a part, the ambient one too, as on the PC
-    ([How Telltale Tool works](How-Telltale-Tool-works), 2.12). `spec-lm.txt` (lightmapped parts too) and `spec-all.txt` (everything,
-    the PC's way) bring it back; `no-spec.txt` / `no-env.txt` turn specular / reflection maps off.
+17. **New shading paths are built on the PC first, then need the Vita.** Specular highlights are summed per vertex in
+    the Vita's lighter shader (per pixel on the PC), and reflection maps use a fourth texture unit. vitaGL compiles
+    the shaders on the console itself, so read the log's shader lines on the first Vita run after such a change.
+    **Specular on the Vita is now for characters only** (skinned meshes; 6bb4458). It cost ~22 ms of the beach's 38 ms
+    GPU frame. Taking it off lightmapped parts first (1703c0f) didn't help, because Flotsam's buildings are not
+    lightmapped in the port yet (their HDR lightmaps aren't read) and took it as lit parts. A side effect to remember:
+    the lightmapped `_vnd` rule sends the ambient as 0 *because* those parts get the point lights' specular; with no
+    specular, Flotsam's Club 41 and courthouse came out **black**. So on the Vita lightmapped parts kept their ambient
+    unless their specular was drawn (0ef7235). That was too much: it made the docks half as bright again as the real
+    game's. Since 2026-12-25 only the lights marked "Dynamic on LightMap" light such a part, the ambient one too, as
+    on the PC ([How Telltale Tool works](How-Telltale-Tool-works), 2.12). One thing beside the characters shines since
+    patch 0109: the glass over chapter 4's idols, some 300 triangles that look empty without (`glass-dull.txt`: as
+    before). `spec-lm.txt` (lightmapped parts too) and `spec-all.txt` (everything, the PC's way) bring it back;
+    `no-spec.txt` / `no-env.txt` turn specular / reflection maps off.
 18. **Tell the GPU library each draw's vertex range** (0c39d1a). With `glDrawElements` vitaGL scans
     every index of the draw to find the highest vertex; `glDrawRangeElements` with each part's known
     range skips that (`draw-no-range.txt`: the old call). Together with light sets kept from frame to
@@ -290,6 +326,13 @@ which were active. **Leftover switch files silently change later runs.**
     player can choose 720 × 408 in Settings > Graphics > Resolution > Performance (saved as
     `resolution.txt` in the save folder). The size is fixed when vitaGL starts, so the choice applies
     from the next start (chapter 8.8).
+21. **Handing a compressed picture over costs 14 ms a megabyte**, because the processor writes into memory that it
+    does not cache. Since patch 0100 the background thread does it for pictures of 64 KB and more: the main thread
+    asks vitaGL for the memory (`gfx_gl_texture_dxt_begin`), the other one fills it (`_fill`), and only then does the
+    main thread give the picture to the renderer (`_end`), so nothing can free it while it is being filled.
+    `fill-here.txt`: as before.
+22. **How much graphics memory is free is a dear question**: `vglMemFree` goes through every block. Ask once a second
+    and before giving up on room, not in every frame.
 
 ## 7.5 Threads and cores (current layout)
 
@@ -300,7 +343,7 @@ which were active. **Leftover switch files silently change later runs.**
 | Posing helpers | 1-2 | character poses and bone palettes |
 | Audio (`plat_audio`) | 2 | mixing and decoding; priority above the helpers |
 | Log writer | 1 | low priority |
-| Read-ahead (`tomi_read_ahead`, `anim/read_ahead`) | 1-2 | low priority (0x10000110), 512 KB stack: reads the chores and animations of dialogs and places ahead, and since 2026-12-23 also the models and pictures shown later (`render/later_loads.h`) and music files; it steps back while the game itself reads |
+| Read-ahead (`tomi_read_ahead`, `anim/read_ahead`) | 1-2 | low priority (0x10000110), 512 KB stack: reads the chores and animations of dialogs and places ahead, and since 2026-12-23 also the models and pictures shown later (`render/later_loads.h`) and music files; it steps back while the game itself reads. In version 1.3 also a chapter's small files at the start, what the next places need (chapter 8.10), the filling of pictures (lesson 21), and taking old animations apart |
 | Archive reader (`render/load_many.cpp`) | — | only while a new place loads: reads a few runs of chunks ahead of the cores that unpack them (f6a2c65) |
 | Save writer | — | writes a save file (one at a time) |
 
@@ -311,6 +354,11 @@ which were active. **Leftover switch files silently change later runs.**
   The read-ahead thread made the Vita's way crashed at its first wait
   (`pte_osSemaphoreCancellablePend`); Vita3K did not show it. Now it is a pthread whose priority and
   cores are set from inside the thread (1b043ed).
+- **The same wait hides in the C++ library.** When two threads come to a `static` inside a function for the first time
+  at the same moment, one sets it up and the other waits in `__cxa_guard_acquire`, on a pthread condition variable.
+  The posing helpers are kernel threads without pthread data, so the game crashed there, once in five plays
+  (2026-12-30). The port has its own `__cxa_guard_acquire` since version 1.3, which waits with the kernel (7.2;
+  [chapter 10.3](Mistakes-and-lessons)).
 - **The audio thread's high priority on core 2 makes whatever else lands there wait.** In a 2026-12-23
   play log 195 of 267 frames over 70 ms had 20 ms and more of "pose jobs": the posing piece on core 2
   waited for a sound thread that had too much to do (the old places' looping sounds, never ended, each
@@ -360,6 +408,10 @@ Good for: boot, menus, script logic, logs. **Not** the Vita: it hides the GPU ro
 some PVRTC textures as flat bands (the script decodes them on the CPU unless `-GpuPvrtc`), draws the
 depth-of-field composite black, and its timings vary up to 2× between runs. All performance numbers in
 this wiki are from the real console unless they say otherwise.
+
+For what the PC forgives and the Vita's processor does not (crooked addresses, `char` without a sign, 32-bit sizes)
+there is a quicker way than the emulator: the game's own code as ARM code under `qemu-arm` ([Checking against the real
+game](Checking-against-the-real-game), 5.2).
 
 It **is** good for memory: the dock's `std::bad_alloc` happened in Vita3K exactly as on the Vita, so
 memory fixes were tried there first. A second copy of the emulator in the project's `tmp/vita3k-e`

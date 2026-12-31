@@ -11,7 +11,8 @@ chapters have sections of their own at the end. Names are the game's agent and f
 is reproduced.
 
 6.1 to 6.9 are chapter 1; 6.10 is chapter 2 ("The Siege of Spinner Cay"), 6.11 chapter 3 ("Lair of the Leviathan"),
-6.12 chapter 4 ("The Trial and Execution of Guybrush Threepwood"), 6.13 chapter 5 ("Rise of the Pirate God").
+6.12 chapter 4 ("The Trial and Execution of Guybrush Threepwood"), 6.13 chapter 5 ("Rise of the Pirate God"), 6.14 what
+holding all five chapters against the original brought.
 
 ---
 
@@ -319,15 +320,16 @@ showed the part after the explosion still differed. What was wrong and what fixe
 - The original shows a loading ring (three `ui_loading` pictures cycled by `System_Loading` in
   `_system.lua`) while resources load after New Game. The port shows it only **after New Game**
   (not at start-up), once 30 smooth frames have run, and at every change of place.
-- It ends when the newly opened **location scene** (not `ui_`, `logic`, `fx_`, inventory) has been
-  drawn and then half a second of frames under 70 ms (a whole one before fb350cb), or 1.5 s
-  after it was first drawn when no frame of the last half second took 250 ms, **or at the latest 4 s
-  after the location was first drawn** (cfd1848). Without that limit the loading screen never went on Flotsam's beach, where the
-  Vita's frames take ~100 ms (a Vita log: the beach drawn at 1,054 s, still hidden at 1,235 s).
-  Under the loading screen the Vita's frames were slower than the same frames after it (~100 ms
-  against ~33 in the jungle), so every load in one 2026-12-23 play ran the full 4 s; the 1.5 s rule
-  (2952024) and the half second (fb350cb) came from that.
-  Earlier rules (a draw count) hid the Telltale card shot.
+- It ends when the newly opened **location** has been drawn and then three frames in a row took under 100 ms (half a
+  second of frames under 70 ms before patch 0100, a whole one before fb350cb; `loading-half.txt`), or 1.5 s after it
+  was first drawn when no frame of the last half second took 250 ms, **or at the latest 4 s after the location was
+  first drawn** (cfd1848). A location is a scene that was opened by itself (`Scene::place`), whatever its name: until
+  patch 0100 `ui_legal` and `ui_menu` did not count, and back from the credits the ring turned for 16 s before the
+  title menu (`TOMI_LOADING_NAMES_ONLY=1`: as before). Without the 4 s limit the loading screen never went on
+  Flotsam's beach, where the Vita's frames take ~100 ms (a Vita log: the beach drawn at 1,054 s, still hidden at 1,235
+  s). Under the loading screen the Vita's frames were slower than the same frames after it (~100 ms against ~33 in the
+  jungle), so every load in one 2026-12-23 play ran the full 4 s; the 1.5 s rule (2952024) and the half second
+  (fb350cb) came from that. Earlier rules (a draw count) hid the Telltale card shot.
 - Under it the game clock counts at most 1/30 s per frame, as the original's stops while loading.
 - **The places have much in common.** The jungle's thirteen are built from the same trees, rocks and
   bushes: going from one to another, a half to nine tenths of the models and pictures stay the same
@@ -336,6 +338,9 @@ showed the part after the explosion still differed. What was wrong and what fixe
 - **The scripts begin anew with every change of place** (`ScriptManager::initialize`): about 40 of the 69
   script files were read and decrypted again each time. Their text (0.5 MB for all) now stays in memory
   (004b7e4).
+- **What the next places need is loaded while the player is still here** (patch 0100): the table of the ways between the
+  places is in `src/app/next_places.cpp`; how it all fits together is in
+  [chapter 8.10](Vita-performance#810-loading-what-is-read-when).
 - **The ring's three pictures** stay loaded, compressed as their files have them (3 × 0.5 MB). Unpacked
   they were 12 MB of the Vita's 58 MB of video memory at the very time a place's pictures came, and
   were read again every time (976606b).
@@ -343,7 +348,9 @@ showed the part after the explosion still differed. What was wrong and what fixe
   2026-12-22 the beach took 46.1 s and the dock 46.2 s; with the extended memory and loading on all
   cores (play of 2026-12-23) the beach took 12.3 s, the dock 14.3 s and a jungle screen 8 to 9 s. The
   changes of 2026-12-24 (what both places use stays, reads of up to 512 KB, a reader thread, NEON mip
-  maps, half a smooth second) brought it to 1.5 to 6 s (play8, 115 changes of place; chapter 8.10).
+  maps, half a smooth second) brought it to 1.5 to 6 s (play8, 115 changes of place; chapter 8.11). In version 1.2
+  (2026-12-30, chapter 2, 113 changes of place) it was 1.5 s on average in the jungle and 3.2 s elsewhere, 8.2 s at the
+  longest (Spinner Cay). What version 1.3 does about it is in chapter 8.10; it has been measured on the PC only.
 
 ## 6.6 What the Wii version shows
 
@@ -364,7 +371,7 @@ Measured with the oracle's `timing` line: about **6 ms of work per frame** on th
 glow. The port on the same PC does the same frame in about 2.4 ms of CPU with half the draws. The
 original leans on a strong GPU; none of the releases shows a cheaper way to pose or mix characters.
 
-## 6.8 Still open (as of 2026-12-27)
+## 6.8 Still open (as of 2026-12-31)
 
 > **Spoiler warning:** mentions scenes from all of chapter 1, its finale among them.
 
@@ -435,10 +442,11 @@ original leans on a strong GPU; none of the releases shows a cheaper way to pose
   0072, chapter 8.9). The next one, f5654e18, showed the heap's lock (play9, chapter 8.7), and there CIRCLE no longer
   skipped spoken lines: since 22663b2 a line sequence whose chore no longer plays is dropped, but the cause on the Vita
   is not proven. In a later play (chapter 2, the code of version 1.0) CIRCLE skipped
-  lines again. Of version 1.1 only 3 minutes in chapter 2 are recorded there, of 1.2 nothing yet.
+  lines again. Version 1.2 was played there for 85 minutes (chapter 2, 2026-12-30): 0 script errors and one crash, on
+  arriving at Spinner Cay (chapter 10.3), fixed in version 1.3. No play of 1.3 there is recorded yet.
 - After a turn the port's step is up to 0.15 s behind the real one's (on the stairs).
-- The engine's own priorities of the walk animator, moods, triggers (-999) and glances (-597) are not
-  known; they were put in an order that fits every recording (chapter 2.7).
+- ~~The engine's own priorities of the walk animator, moods, triggers and glances are not known~~: measured in the
+  original on 2026-12-30 (patch 0105, chapter 2.7).
 - One 1,086 ms frame in "scripts" just after the loading screen in jungle 5 (play of 2026-12-23) is
   not explained.
 - **Flotsam's Voodoo Lady and lab interactions**: only 16 and 5 run in a row so far (the
@@ -542,6 +550,11 @@ handles, old chores, thread handles). What has been learned there:
     outside the picture (patch 0088, chapter 2.9). Twelve more of the chapter's scenes got their cameras back. Open: while
     the picture fades out afterwards, the dock's own camera is seen for a moment; whether the real game does that too is
     not known.
+  - *De Singe's lab was shown from the wrong places* (2026-12-30, patch 0112): three cameras hang on the examination
+    table to which Guybrush is strapped, and the port had them at its foot. Some fifty lines showed his legs and a
+    hand instead of his face, and the lab's own camera did not turn with the table (6.14, chapter 2.9).
+  - *The hints speak of the touch screen and the stick on the Vita* (2026-12-30, patch 0114), not of a mouse and the
+    keys W, A, S and D ([Porting to the PS Vita](Porting-to-the-PS-Vita), 7.3).
   - *Two files the game asks for and does not have* (2026-12-27, patch 0093): `flotsamjungleday.lua` wants the merfolk's
     tool open once the idols are, but by a name that no file has; and Morgan's sword at the end mirrors a sunset that only the
     later chapters' data hold. The port opens the tool, and takes the picture from chapter 2 where that is installed. Both
@@ -570,14 +583,15 @@ handles, old chores, thread handles). What has been learned there:
 
 > **Spoiler warning:** the story of chapter 2 and how its puzzles are solved.
 
-**Where it stands:** the same program plays chapter 2 from New Game to the credits with the PC data of
-that chapter, by itself (the automatic player, 135,000 updates, 75 minutes) and with 0 script errors,
-on the PC. **On the real Vita it has been played for about 1.5 hours, up to Spoon Isle and
-Roe Island** (2026-12-27, the code of version 1.0): 0 script errors, no crash, but frames of 1 to 3.7 s when a place opens (its
-files in `ux0:data/tomi_pc2/`). What was checked: a picture
-every 100 updates of the whole run, looked at; the memory checker over the whole chapter and the
-thread checker through seven of its places, no finding; 119 saved games loaded, compared and played on
-from; graphics memory, C heap and work per place against chapter 1 (chapter 8.9).
+**Where it stands:** the same program plays chapter 2 from New Game to the credits with the PC data of that chapter,
+by itself (the automatic player, 135,000 updates, 75 minutes) and with 0 script errors, on the PC. **On the real Vita
+it has been played for about 1.5 hours, up to Spoon Isle and Roe Island** (2026-12-27, the code of version 1.0): 0
+script errors, no crash, but frames of 1 to 3.7 s when a place opens (its files in `ux0:data/tomi_pc2/`); **and for 85
+minutes more, on to the sea battle with McGillicutty** (2026-12-30, version 1.2): 0 script errors, 32 pictures a
+second on average, one crash on arriving at Spinner Cay, fixed in version 1.3 (chapter 10.3). What was checked: a
+picture every 100 updates of the whole run, looked at; the memory checker over the whole chapter and the thread
+checker through seven of its places, no finding; 119 saved games loaded, compared and played on from; graphics memory,
+C heap and work per place against chapter 1 (chapter 8.9).
 
 **What it needs:** the four archives `1_...102_pc_data`, `2_..._voice`, `3_..._ms`, `4_..._tx` and
 `MonkeyIsland102.exe` (about 200 MB) in a folder of its own, `ux0:data/tomi_pc2/`. `0_..._shaders` and
@@ -623,11 +637,12 @@ one is when a log or a save says something):
    Anemone's rubber mast, the battle again, the merfolk leader's summoning ball, *Spinner Cay*'s sea.
 8. *The finale* and the credits, then the main menu.
 
-**Changed on 2026-12-27:** ten scenes, LeChuck's entrance among them, have their own cameras back (patch 0088, chapter 2.9).
-The waterfalls of Spinner Cay and the muttering in the throne room are as loud as in the original (patch 0092, chapter 2.11), and
-the hotspot key names the islands on both sea maps (patch 0095, chapter 2.12).
+**Changed on 2026-12-27:** ten scenes, LeChuck's entrance among them, have their own cameras back (patch 0088, chapter
+2.9). The waterfalls of Spinner Cay and the muttering in the throne room are as loud as in the original (patch 0092,
+chapter 2.11), and the hotspot key names the islands on both sea maps (patch 0095, chapter 2.12). **On 2026-12-30**
+the whole chapter was held against the original: 6.14.
 
-**Open:** the rest of the chapter on the real Vita, and its long frames; a save made through the menu by
+**Open:** the end of the chapter on the real Vita; version 1.3's loading there; a save made through the menu by
 a person.
 
 ## 6.11 Chapter 3, Lair of the Leviathan (2026-12-25)
@@ -659,7 +674,8 @@ in `ux0:data/tomi_pc3/`.
 **Changed on 2026-12-27:** the manatees sing in English and German too: 67 lines, Guybrush's answers in their language
 among them, were silent because only the French and the Russian text name their recordings (patch 0090;
 `TOMI_MANATEES_SILENT=1`). Morgan shouts in the finale, which she does not in the original because of a slip in its script
-(patch 0086; `TOMI_MORGAN_SILENT=1`). More in [Hidden content](Hidden-content), 16.4.
+(patch 0086; `TOMI_MORGAN_SILENT=1`). More in [Hidden content](Hidden-content), 16.4. What the comparison of 2026-12-30
+brought is in 6.14.
 
 **Open:** a run on the real Vita: speed, and above all loading, since each piece of the data archive has to be
 decrypted.
@@ -697,7 +713,7 @@ patch 0085), and twelve scenes, De Singe's flight among them, have their own cam
 The jungle's thirteen clearings (`FlotsamJungleNight_1` to `_13`) are joined differently for each way the menu, used as
 a map, is folded; `paths()` in `player_4.lua` has the table.
 
-**Open:** the places held against the real game's pictures (taken, not compared yet); Stan's coat beside the real one;
+**On 2026-12-30** every place was held against the original from all of its cameras, Stan's coat too: 6.14. **Open:**
 the Vita.
 
 ## 6.13 Chapter 5, Rise of the Pirate God (2026-12-26)
@@ -732,8 +748,44 @@ in `ux0:data/tomi_pc5/`. Not encrypted.
    blindfold) and the chewing gum.
 5. *The finale* on the ship, going from station to station (`nCurrentStation`), and the credits.
 
-**Open:** the rips' haze and the lamps look a little too bright; how the real game draws
-`obj_ripcrossroadsbackgroundscreen` (two notes in `RECON.md` disagree, neither proven); the Vita.
+**On 2026-12-30** the whole chapter was held against the original (6.14). The rips' haze and the lamps, a little too
+bright until then, follow its rules now, and what is behind the rips takes its light from the group "default" (chapter
+2.12). **Open:** whether `obj_ripcrossroadsbackgroundscreen` has a shader of its own in the real game; the Vita.
+
+## 6.14 All five chapters held against the original (2026-12-30)
+
+> **Spoiler warning:** places and moments of all five chapters, the finale of the game among them.
+
+Every place of the five chapters from all of its cameras, every draw call of these pictures, and the conversations
+(how: [chapter 5.5](Checking-against-the-real-game#55-both-games-side-by-side-chapter-by-chapter-2026-12-30)). What
+was different and is as in the original since version 1.3:
+
+- **Chapter 1:** **De Singe's lab.** Three cameras hang on the examination table, on which Guybrush lies strapped;
+  some fifty lines are shown by them. The port had them at the table's foot: his legs and a hand while he speaks. And
+  the lab's own camera turns with the table as the player turns and tilts it; here it stood still, with the skeleton
+  and its key outside the picture. The walking cameras at the third idol, at the jail and on the ship near the end
+  stand where they should. The rock island of the opening is a little less red.
+- **Chapter 2:** the bottom of the cliff at Spoon Isle left depth where the original has none; the cameras at the
+  blockade; the shrine's candles.
+- **Chapter 3:** the wreck's figurehead in the belly was dark; a row of bright dots along the sail's hem and the
+  railing in the manatee's mouth (the lantern on the deck shone without end); LeChuck's eyes and the glass of
+  Winslow's lantern shine by themselves; the camera at the bottom of the sea while Guybrush is out of the manatee's
+  sight.
+- **Chapter 4:** the chest in the jungle closed again after it had fallen open; the sword fight in the club, filmed at
+  the fighters' feet; McGee and Hardtack in the courtroom looked straight ahead; the flying paper on the night beach
+  shone white; the moon over the docks had a glow; De Singe's balcony door was one white spot; **the monkey at the
+  docks spits fire** (nothing was to be seen of it); the glass over the idols shines on the Vita too.
+- **Chapter 5:** "Whoaaaa!" in the finale shows Guybrush's face, not his boots; the ghosts had a glow around them;
+  Guybrush's ghost was drawn before the rips and the Ferryman's jar, not after; what is behind the rips had no light
+  of its own; the rips' edges glowed through what fills them.
+- **All chapters:** moods end with the conversation, not with each line; Guybrush and others look at the player where
+  they should; how strongly gestures, moods and idles count against each other; following cameras glide as the
+  original's; lamps no longer shine through walls, masts and people on the Vita.
+
+**Still different, on purpose** (the Vita's lighter picture): light per corner, not per pixel, no relief, only
+characters shine, no blurred background. **Still different, small:** Guybrush sets off about 0.3 s later in the
+original after a click; for a yes / no or a text keyed by two chores of the same height the older one wins there; a
+chore that stands still and is given another time shows it here only when it goes on.
 
 ---
 

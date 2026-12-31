@@ -93,6 +93,23 @@ nobody has to repeat them. Each line: what happened → the real cause → the f
 - **`std::mutex` did nothing on the Vita** → weak pthread linking → `--whole-archive -lpthread`.
 - **A thread made with `sceKernelCreateThread`** crashed at once in `std::condition_variable::wait`
   on the Vita (Vita3K did not show it) → threads that use the C++ library's waits are made as pthreads.
+- **A `static` inside a function crashed the game** (2026-12-30, version 1.2, on arriving at Spinner Cay, once in five
+  plays) → two helper threads and the main thread came to the same `static const bool ... = getenv(...)` for the first
+  time at the same moment. C++ lets one of them set it up; the others wait in libstdc++'s `__cxa_guard_acquire`, and
+  that waits with `pthread_cond_wait`. A thread made with `sceKernelCreateThread` has no pthread data, so
+  `pte_osSemaphoreCancellablePend` read address 8: the bullet above once more, in a place where nobody had written a
+  wait. There are more than 300 such statics in the port → since version 1.3 it has its own `__cxa_guard_acquire`
+  (`src/platform/vita/static_guard_vita.c`), which waits with the kernel (chapter 7.2 says how to see that it is the
+  one in use). The rule behind it: **a thread made with `sceKernelCreateThread` may lock a `std::mutex`, but never
+  wait on a condition variable, a `std::future` or a join.**
+- **One `std::istringstream` made the program 0.4 MB bigger** (2026-12-31, at the first link for the Vita): it brings
+  C++'s streams and all its locales along, and nothing else here uses them → the line was taken apart by hand. Look at
+  `arm-vita-eabi-size` when a new library header comes in; `<sstream>`, `<iostream>`, `<fstream>` and `<regex>` stay
+  out of what the Vita links.
+- **Two installs of the same tools are not the same tools** (2026-12-31): the newest VitaSDK packages on another
+  machine had a newer C library, zlib and `SceShaccCgExt` than the program that had been played for hours. It would
+  have been a new program in a hundred places at once → the versions were read off the installed program and built
+  again (chapters 4.8 and 7.2). Change one thing at a time.
 - **r55 froze on the Vita only** → a waiting job could run a job that depended on it, on the same
   thread; the PC has no helpers → waits that only wait.
 - **r38 crashed at script load** → loading-screen Lua ran and drew from deep inside a resource load,
@@ -167,6 +184,11 @@ nobody has to repeat them. Each line: what happened → the real cause → the f
   stayed off in an older game loaded later, and a game saved in the bait shop could not be finished
   (2026-12-24). Load games into a program that has played already, compare the picture before saving
   and after loading, and play on from the saved games, not only from the beginning.
+- **Some forty differences that nobody had reported** (2026-12-30). All five chapters could be won, they had been
+  looked at, and chapters 1 and 2 had been played on a Vita for hours. Only with the original beside the port, place
+  by place and from every camera, did it show that a chest closed again, that the camera showed a pair of boots
+  instead of a face, that a monkey spat no fire. Hardly one of them looks like a fault by itself: a shot of an empty
+  table looks like a shot. What is right can only be seen beside the original (chapters 5.5 and 6.14).
 - **"The gangplank is missing after the fire"** → the game's own swap of the plank for a burnt one.
   Check the scripts before calling a disappearance a fault.
 
@@ -360,7 +382,16 @@ Each of these was missing at first and broke something visible:
   without a node of its own setting the bone instead of adding to it;
 - dialog choices that stand in when nothing else is left; clicks and triggers finding what hangs on a bone; attaching
   to "nothing" meaning to let go;
-- lights chosen for each part, by the part's own sphere; see-through parts in the order their agents were made.
+- lights chosen for each part, by the part's own sphere; see-through parts in the order their agents were made;
+- chores, moods, idles and walks each at a height of their own, and each controller mixed by itself before it meets
+  the others;
+- poses that stand: what fades out leaves a bone where it is; a mood that lasts as long as the conversation, not as
+  long as the line;
+- "cam" as the camera in use; cameras and use positions that hang on a bone; following cameras that glide in space;
+- a lamp's two distances, the lights of the group "default" for a part without any, lamps that take light away, parts
+  that shine by themselves;
+- a change of layer putting a thing behind the others of its new layer; which see-through parts leave depth; what may
+  glow and what hides it.
 
 The bone and the look-ats had been wrong from the start and the automatic player won the chapter all the same: it asks
 the scripts for the idol wheels' state and knows the way. **What a player has to read off the picture (a puzzle's faces,
