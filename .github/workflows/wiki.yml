@@ -1,0 +1,50 @@
+# Copies the pages in wiki/ into this project's GitHub wiki: whenever one of them changes here, and by hand (Actions > Wiki > Run workflow).
+# GitHub keeps a wiki in a repository of its own. This job writes there with the permission that it gets for this one run; it needs no key.
+# To stop it, delete this file. The pages in the wiki stay as they are.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['wiki/**', '.github/workflows/wiki.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN: ${{ github.token }}
+    steps:
+      - name: Copy the pages into the wiki
+        shell: bash
+        run: |
+          set -euo pipefail
+          git() { command git -c credential.helper='!f() { echo username=x-access-token; echo "password=$TOKEN"; }; f' "$@"; }
+          cd "$RUNNER_TEMP"
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" project
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.wiki.git" wiki
+
+          # A page that somebody changed in the wiki itself is in no version of wiki/: stop, so that the change is not lost.
+          git -C project rev-list --objects HEAD -- wiki | cut -d' ' -f1 | sort -u > known
+          for page in project/wiki/*.md; do
+            there="wiki/$(basename "$page")"
+            if [ -f "$there" ] && ! grep -qx "$(git hash-object "$there")" known; then
+              echo "::error::$(basename "$page") was changed in the wiki itself. Put that change into the folder wiki/ first."
+              exit 1
+            fi
+          done
+
+          cp project/wiki/*.md wiki/
+          git -C wiki add -A
+          if git -C wiki diff --cached --quiet; then echo "The wiki is up to date."; exit 0; fi
+          git -C wiki -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "$(git -C project log -1 --format=%B -- wiki)"
+          git -C wiki push -q
+          git -C wiki show --stat --format='%h %s' HEAD
