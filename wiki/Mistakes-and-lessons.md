@@ -197,10 +197,11 @@ nobody has to repeat them. Each line: what happened → the real cause → the f
 - **Which lights a part gets** was read three times from one case each (by strength, by the far distance, no reach when
   near and far are equal), and each reading failed in another place. Reading the program's own function again, whole,
   settled it (chapter 2.12, "Lighting").
-- **Walk-idle rank -1, then -3, then -30000**: -3 was pinned by a real-game case that the opening chore
-  itself explained. Look for a second case that could prove the rule wrong.
-- **The tree mixer** fixed LeChuck's hat but raised MonkeyB's hand: the original ranks all layers at one
-  level.
+- **Walk-idle rank -1, then -3, then -30000**: -3 was pinned by a real-game case that the opening chore itself
+  explained. Look for a second case that could prove the rule wrong. (In the end it was measured: -1000, patch 0105.)
+- **The tree mixer** fixed LeChuck's hat but raised MonkeyB's hand, so all layers of all controllers went into one
+  row. That was wrong as well: in the original each controller is mixed on its own and then enters at its height
+  (measured on 2026-12-30, patch 0105, chapter 2.7).
 - **"Hold the first frame of the upcoming block"** is right for node animations, wrong for bones (bent
   LeChuck's wrists). A narrower form was right for bones: only for an agent **none** of whose
   animations in the chore has started or ended yet (Marshall waiting on the beach). It was checked

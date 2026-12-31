@@ -178,6 +178,16 @@ As of 2026-12-31:
   The next big step looked at is handing the draws to the chip directly through GXM (estimated ~6 ms
   saved). Step 1 is done: `render/gxm_direct` reads what vitaGL compiled for each renderer variant
   through the port's vitaGL hooks; nothing draws through it yet.
+- **Finished drawing programs instead of a compiler on the console** (an idea, tried on a PC only).
+  [vita-shaderc](https://github.com/nas-t/vita-shaderc) (MIT, first published on 2026-12-27) translates GLSL into the
+  format of the Vita's graphics chip. On 2026-12-31 it was given the port's own shaders: all 42 (21 pairs) were
+  translated, and in that project's software model of the chip each one gave the same results as its source, for 200
+  random inputs. vitaGL loads such files (`vglShaderGxpBinary`). It could make `libshacccg.suprx` unnecessary for this
+  game and shorten the first start after an update by the time the console compiles, about half a minute. Before that:
+  the loading screens, the choice of the chapter and the frame counter still draw with OpenGL's fixed functions
+  (`gfx_gl_draw_quad`), for which vitaGL needs Sony's compiler; and in the three scene programs with `discard` the
+  pictures for the shine and the reflection have to be read before the branch, not behind it, because that has stopped
+  the chip there. How fast the results draw beside Sony's is not known.
 - **Flotsam's beach on the Vita**: the specular (~22 of 38 ms of GPU) is on characters only; measure
   the beach again with that, the vertex ranges and light-set cache, the lite glow and the
   Performance resolution (720 × 408).

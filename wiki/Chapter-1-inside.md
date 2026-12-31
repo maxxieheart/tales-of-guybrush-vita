@@ -148,7 +148,7 @@ holding all five chapters against the original brought.
   faces Elaine.
 - **"The monkey looks wrong"** was reported several times and had three causes, fixed in turn: layers
   applied in start order instead of priority; two equal-ranked layers averaged; the walk idle ranked
-  too high (final rule: walk idles at -30000, under every chore).
+  too high (it belongs under every chore; its height, -1000, was measured later: chapter 2.7).
 - The monkey's **clouded eyes** (`fx_cloudedEyes_monkeyA`) are a mesh with no vertex weights that
   borrows MonkeyA's skeleton ("Render Share Skeleton With Agent"): each part follows one bone whole.
 - In the monkey close-up the camera is **inside LeChuck's hat** in both games; a pose 10 cm too crouched

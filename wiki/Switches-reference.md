@@ -291,7 +291,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_BONES_NEED_SKIN=1` | things without a skin have no bones that move (before patch 0104) |
 | `TOMI_POSE_STEPS=n` | each picture stands for n of the original's (default: by the time that has gone, 1 to 8) |
 | `TOMI_MIX_OLD`, `TOMI_MIX_BY_GROUP`, `TOMI_POSE_ROUNDTRIP`, `TOMI_TIME_BY_CLIP` | older mixing rules |
-| `TOMI_IDLE_BASE=n` | another rank for walk idles (default -30000) |
+| `TOMI_IDLE_BASE=n` | another rank for walk idles (default -30000); since patch 0105 only together with `TOMI_OLD_HEIGHTS=1` or `TOMI_MIX_FLAT=1` |
 | `TOMI_IDLE_GAME_CLOCK`, `TOMI_IDLE_PROPS_ONLY`, `TOMI_IDLE_NO_HIDE_STOP`, `TOMI_IDLE_SPEED_ONE`, `TOMI_IDLE_START_ZERO`, `TOMI_NO_IDLE_PROPS`, `TOMI_IDLE_LOG=agent` | idle variants / log |
 | `TOMI_NESTED_WINDOWS`, `TOMI_NO_NESTED_PROPS`, `TOMI_BLOCKING_FULL`, `TOMI_NODE_OVER`, `TOMI_PROPS_FROM_FIRST_KEY` | older chore rules |
 | `TOMI_NO_ANIM_VISIBLE=1` | animations' "Runtime: Visible" and "Field of View" tracks ignored (old) |
@@ -300,7 +300,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_NO_NESTED_BLOCKING=1` | nested chores don't place agents (before b4a0dd1) |
 | `TOMI_WALK_TURN_AT_ONCE=1` | walkers face each new leg at once (old way) |
 | `TOMI_WALKCLOCK_LOG=agent` | print the walk cycle's clock (and the forward value and clip) |
-| `TOMI_BARE_FORWARD_PRIO0=1` | a bare forward (walk / run) animation at priority 0, under the idle (before 7b8aa69) |
+| `TOMI_BARE_FORWARD_PRIO0=1` | a bare forward (walk / run) animation at priority 0, under the idle (before 7b8aa69); since patch 0105 only together with `TOMI_OLD_HEIGHTS=1` |
 | `TOMI_BLOCKING_FLAG1=1`, `TOMI_BLOCKING_FLAG1_LOG=1` | use blocking tracks with flag bit 0 (before 6d934be) / list the skipped ones |
 | `TOMI_NESTED_LINES_OFF=1` | nested chores' spoken lines not played (before 35673e7) |
 | `TOMI_BOOL_LOG=1` | list the yes/no tracks as animations load |
@@ -344,7 +344,7 @@ Retired (no longer read): `finish.txt`, `late-order.txt`, `late-sync.txt`, `uplo
 | `TOMI_DEFAULT_LOST=1` | a chore's bone animations for "default" move nobody (before patch 0022: no moods for the pirates) |
 | `TOMI_BY_BLOCKS=1` | animations count inside their blocks only, with the rules for held poses (before patch 0023). `TOMI_HOLD_*`, `TOMI_NO_LOOP_HOLD` and `TOMI_NO_FIRST_FRAME_HOLD` work only with it |
 | `TOMI_END_WRAPS=1` | a clip at its very end shows its first frame (before patch 0023) |
-| `TOMI_NEST_SUM=1`, `TOMI_NEST_LINEAR=1` | a chore inside a chore: its priorities added up / its contribution counted once (both before patch 0023) |
+| `TOMI_NEST_SUM=1`, `TOMI_NEST_LINEAR=1` | a chore inside a chore: its priorities added up / its contribution counted once (both before patch 0023). The first one since patch 0105 only together with `TOMI_OLD_HEIGHTS=1` or `TOMI_MIX_FLAT=1` |
 | `TOMI_NESTED_ONCE=1` | keyed values of inner chores: each chore once and one level deep (before patch 0024) |
 | `TOMI_KEYS_HELD=1` | keyed colours and vectors held until the next key, keyed models left out (before patch 0024) |
 | `TOMI_NO_ANIM_SCALE=1` | animations don't change sizes (before patch 0024) |
